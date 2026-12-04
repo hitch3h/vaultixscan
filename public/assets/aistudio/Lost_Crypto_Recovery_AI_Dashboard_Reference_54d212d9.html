@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost Crypto Recovery AI — Dashboard UI Reference</title>
+<style>
+:root{
+ --bg:#080d18;--panel:#101827;--panel2:#131f31;--line:#223149;--text:#edf3ff;
+ --muted:#91a2bd;--cyan:#35d5e8;--blue:#638cff;--green:#35d49a;--amber:#ffbd59;
+ --red:#ff6f7d;--purple:#a78bfa;--shadow:0 18px 50px rgba(0,0,0,.25)
+}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#14213a 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:rgba(10,17,30,.94);border-left:1px solid var(--line);padding:24px 17px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 22px;border-bottom:1px solid var(--line)}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#35d5e8,#5274ff);display:grid;place-items:center;color:#07111e;font-weight:900;font-size:20px;box-shadow:0 8px 25px #35d5e833}
+.brand strong{display:block;font-size:14px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.4px}
+.nav-label{color:#62748f;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px 8px}
+.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9eacc2;text-align:right;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px}
+.nav button .ico{width:20px;text-align:center;color:#8295b4;font-size:16px}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#1c3650,#14253a);color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--cyan)}.nav button.active .ico{color:var(--cyan)}
+.sidebar-foot{margin-top:auto;border:1px solid var(--line);background:#0e1928;border-radius:14px;padding:14px}.secure{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;font-weight:700}.sidebar-foot p{font-size:11px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.main{min-width:0;padding:26px 30px 40px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px}.heading h1{font-size:25px;margin:6px 0 4px}.heading p{color:var(--muted);font-size:12px;margin:0}
+.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);color:#c9d6eb;border-radius:12px;position:relative}
+.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#314c78,#1c9ab0);display:grid;place-items:center;font-size:12px;font-weight:800}
+.status-pill{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #245846;background:#102b27;border-radius:30px;color:#75e3b8;font-size:11px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 21px;border:1px solid #25445a;border-radius:17px;background:linear-gradient(110deg,#10263a,#12213a 55%,#18264a);margin-bottom:19px;box-shadow:var(--shadow)}
+.banner h2{font-size:16px;margin:0 0 6px}.banner p{font-size:11px;color:#a9bad0;margin:0;line-height:1.7}.banner-tag{white-space:nowrap;color:#9eeaf0;font-size:10px;border:1px solid #286276;padding:8px 11px;border-radius:9px}
+.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
+.card{background:linear-gradient(145deg,rgba(18,29,46,.98),rgba(13,23,38,.98));border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);min-width:0}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#1c3148;color:var(--cyan);font-size:16px}
+.stat-value{font-size:25px;font-weight:750;margin:14px 0 5px;letter-spacing:-.5px}.stat-foot{font-size:10px;color:var(--muted)}.up{color:var(--green)}
+.content-grid{grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);margin-bottom:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.card-head h3{font-size:14px;margin:0}.card-head p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.subtle{font-size:10px;color:var(--muted)}.engine-state{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--green)}
+.control-panel{background:#0d1b2b;border:1px solid #243c55;border-radius:13px;padding:16px}
+.control-main{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.control-main h4{font-size:13px;margin:0 0 5px}.control-main p{font-size:10px;color:var(--muted);margin:0}
+.actions{display:flex;gap:8px}.btn{border:1px solid transparent;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:750}
+.btn-start{background:linear-gradient(135deg,#20bf91,#31d8b0);color:#05251d}.btn-stop{background:#321c2a;border-color:#633044;color:#ff9ba8}.btn:disabled{opacity:.4;cursor:not-allowed}
+.engine-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.metric{background:#111f31;border-radius:9px;padding:10px}.metric span{display:block;color:var(--muted);font-size:9px;margin-bottom:6px}.metric strong{font-size:14px}
+.network-list{display:grid;gap:10px}.network{display:flex;align-items:center;justify-content:space-between;font-size:11px}.network-left{display:flex;align-items:center;gap:9px}.coin{width:27px;height:27px;border-radius:9px;background:#1b2c43;display:grid;place-items:center;font-size:10px;font-weight:800;color:#9bddeb}.net-status{font-size:9px;color:var(--green);background:#123127;padding:5px 8px;border-radius:20px}.net-status.warn{color:var(--amber);background:#352a18}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:590px}th{text-align:right;color:#71839e;font-size:10px;font-weight:600;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #1b2a3e;font-size:11px;color:#d7e2f2}tr:last-child td{border-bottom:0}
+.asset-name{display:flex;align-items:center;gap:9px}.asset-logo{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#233754;font-size:10px;font-weight:800;color:#bdebf4}
+.badge{display:inline-flex;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:700}.b-green{background:#12382e;color:#70e0b4}.b-amber{background:#3a2c18;color:#ffd184}.b-blue{background:#172e4c;color:#8bbcff}.b-red{background:#3b202b;color:#ff9aa8}
+.link{color:#72cfe5;text-decoration:none}.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:11px}
+.lower-grid{grid-template-columns:1.1fr .9fr}.chain-bars{display:grid;gap:13px}.chain-row{display:grid;grid-template-columns:95px 1fr 34px;gap:10px;align-items:center;font-size:10px;color:#b4c2d7}.bar{height:7px;border-radius:20px;background:#1d2c40;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#35d5e8,#638cff);border-radius:20px}
+.activity{display:grid;gap:13px}.activity-item{display:flex;gap:10px;align-items:flex-start}.activity-mark{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:4px;box-shadow:0 0 10px #35d5e866}.activity-item strong{display:block;font-size:10px;margin-bottom:4px}.activity-item small{color:var(--muted);font-size:9px}
+.footer-note{color:#62748e;font-size:9px;text-align:center;padding:22px 0 0}
+.toast{position:fixed;bottom:22px;left:22px;background:#15283a;border:1px solid #31536b;color:#d9f7fa;border-radius:10px;padding:12px 16px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}
+@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.main{padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{display:none}.main{padding:18px 13px}.topbar{align-items:flex-start}.heading h1{font-size:20px}.top-actions .status-pill{display:none}.banner{align-items:flex-start}.banner-tag{display:none}.content-grid,.lower-grid{grid-template-columns:1fr}.control-main{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}.engine-metrics{grid-template-columns:repeat(3,1fr)}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">L</div><div><strong>LOST CRYPTO</strong><small>RECOVERY INTELLIGENCE</small></div></div>
+ <div><div class="nav-label">القائمة الرئيسية</div><nav class="nav">
+  <button class="active" data-section="overview"><span class="ico">▦</span>لوحة التحكم</button>
+  <button data-section="assets"><span class="ico">◈</span>العملات المستعادة</button>
+  <button data-section="search"><span class="ico">⌕</span>التحكم في البحث</button>
+  <button data-section="cases"><span class="ico">◎</span>حالات الاستعادة</button>
+  <button data-section="wallet"><span class="ico">▣</span>المحفظة</button>
+  <button data-section="destinations"><span class="ico">⇢</span>عناوين الاستقبال</button>
+ </nav></div>
+ <div><div class="nav-label">النظام</div><nav class="nav">
+  <button data-section="networks"><span class="ico">⌘</span>الشبكات</button>
+  <button data-section="activity"><span class="ico">≋</span>سجل النشاط</button>
+  <button data-section="settings"><span class="ico">⚙</span>الإعدادات</button>
+ </nav></div>
+ <div class="sidebar-foot"><div class="secure">◇ اتصال آمن — واجهة مرجعية</div><p>هذه معاينة تصميمية. يجب ربط جميع المؤشرات والأزرار ببيانات وخدمات Backend حقيقية قبل اعتمادها.</p></div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div class="heading"><div class="eyebrow">BLOCKCHAIN INTELLIGENCE PLATFORM</div><h1>لوحة التحكم الرئيسية</h1><p>مراقبة الشبكات وتحليل الأصول وإدارة عمليات الاستعادة</p></div>
+  <div class="top-actions"><div class="status-pill"><i class="dot"></i> حالة الواجهة: معاينة</div><button class="icon-btn" title="الإشعارات">♧</button><div class="avatar">AI</div></div>
+ </header>
+ <section class="banner"><div><h2>مركز استخبارات واستعادة الأصول الرقمية</h2><p>تحليل شفاف للمعاملات على شبكات البلوكشين، مع الفصل بين الأصول المكتشفة والمحتملة والمستعادة والمؤكدة.</p></div><div class="banner-tag">SECURITY FIRST · VERIFIED ON-CHAIN</div></section>
+ <section class="grid stats">
+  <div class="card"><div class="stat-top"><span>الشبكات المهيأة</span><div class="stat-icon">⌘</div></div><div class="stat-value">13</div><div class="stat-foot">شبكة ضمن إعدادات المشروع</div></div>
+  <div class="card"><div class="stat-top"><span>مهام البحث النشطة</span><div class="stat-icon">⌕</div></div><div class="stat-value" id="activeJobs">—</div><div class="stat-foot">تُعرض بعد الربط بالخادم</div></div>
+  <div class="card"><div class="stat-top"><span>حالات قيد التحقيق</span><div class="stat-icon">◎</div></div><div class="stat-value">—</div><div class="stat-foot">لا توجد بيانات Backend في هذه المعاينة</div></div>
+  <div class="card"><div class="stat-top"><span>أصول مستعادة مؤكدة</span><div class="stat-icon">◇</div></div><div class="stat-value">—</div><div class="stat-foot">لا يُحتسب الأصل إلا بعد تأكيد الشبكة</div></div>
+ </section>
+ <section class="grid content-grid">
+  <div class="card">
+   <div class="card-head"><div><h3>التحكم في البحث على البلوكشين</h3><p>Blockchain Search Control · Backend Worker</p></div><span class="engine-state" id="engineState"><i class="dot" style="background:var(--amber)"></i> غير متصل</span></div>
+   <div class="control-panel">
+    <div class="control-main"><div><h4>محرك البحث والتحليل</h4><p id="engineMessage">اربط الأزرار بخدمة العامل الخلفي قبل استخدامها فعلياً.</p></div><div class="actions"><button class="btn btn-start" id="startBtn">▶ ابدأ البحث</button><button class="btn btn-stop" id="stopBtn" disabled>■ توقف عن البحث</button></div></div>
+    <div class="engine-metrics"><div class="metric"><span>حالة المحرك</span><strong id="stateValue">غير متصل</strong></div><div class="metric"><span>المهام النشطة</span><strong>—</strong></div><div class="metric"><span>آخر Checkpoint</span><strong>—</strong></div></div>
+   </div>
+   <div style="display:flex;justify-content:space-between;margin-top:14px"><span class="subtle">آخر تحديث: —</span><span class="subtle">المصدر: Backend مطلوب</span></div>
+  </div>
+  <div class="card">
+   <div class="card-head"><div><h3>حالة الشبكات</h3><p>Network connectivity overview</p></div><span class="badge b-blue">13 شبكة مهيأة</span></div>
+   <div class="network-list">
+    <div class="network"><div class="network-left"><span class="coin">₿</span>Bitcoin</div><span class="net-status">يتطلب فحصاً حياً</span></div>
+    <div class="network"><div class="network-left"><span class="coin">Ξ</span>Ethereum</div><span class="net-status">يتطلب فحصاً حياً</span></div>
+    <div class="network"><div class="network-left"><span class="coin">BNB</span>BNB Smart Chain</div><span class="net-status">يتطلب فحصاً حياً</span></div>
+    <div class="network"><div class="network-left"><span class="coin">TRX</span>Tron</div><span class="net-status">يتطلب فحصاً حياً</span></div>
+    <div class="network"><div class="network-left"><span class="coin">◎</span>Solana</div><span class="net-status warn">تحقق من RPC</span></div>
+    <div class="network"><div class="network-left"><span class="coin">＋</span>شبكات أخرى</div><span class="net-status">9 شبكات</span></div>
+   </div>
+  </div>
+ </section>
+ <section class="card" style="margin-bottom:16px" id="recovered">
+  <div class="card-head"><div><h3>العملات المستعادة — Recovered Assets</h3><p>لا تظهر هنا إلا الأصول المؤكدة فعلياً على البلوكشين</p></div><span class="badge b-green">Confirmed only</span></div>
+  <div class="table-wrap"><table><thead><tr><th>الأصل</th><th>الشبكة</th><th>الكمية المؤكدة</th><th>تاريخ الاستعادة</th><th>حالة التأكيد</th><th>المعاملة</th></tr></thead><tbody><tr><td colspan="6"><div class="empty">لا توجد بيانات مستعادة معروضة في المعاينة.<br>سيتم ملء هذا الجدول من قاعدة البيانات بعد التحقق من المعاملات المؤكدة.</div></td></tr></tbody></table></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn btn-start" id="sendBtn" style="opacity:.55" title="يتطلب ربط المحفظة والرصيد الحقيقي">إرسال العملات المستعادة ⇢</button></div>
+ </section>
+ <section class="grid lower-grid">
+  <div class="card"><div class="card-head"><div><h3>توزيع مهام الفحص حسب الشبكة</h3><p>يعرض بيانات فعلية بعد ربط محرك التحليل</p></div></div>
+   <div class="chain-bars"><div class="chain-row"><span>Bitcoin</span><div class="bar"><i style="width:0%"></i></div><span>—</span></div><div class="chain-row"><span>Ethereum</span><div class="bar"><i style="width:0%"></i></div><span>—</span></div><div class="chain-row"><span>BNB Chain</span><div class="bar"><i style="width:0%"></i></div><span>—</span></div><div class="chain-row"><span>Tron</span><div class="bar"><i style="width:0%"></i></div><span>—</span></div><div class="chain-row"><span>Solana</span><div class="bar"><i style="width:0%"></i></div><span>—</span></div></div>
+  </div>
+  <div class="card"><div class="card-head"><div><h3>سجل النشاط الأخير</h3><p>Audit trail · أحداث موثقة من الخادم</p></div></div>
+   <div class="activity"><div class="activity-item"><i class="activity-mark"></i><div><strong>بانتظار الاتصال بالخادم</strong><small>لا يتم إنشاء سجلات نشاط وهمية في وضع المعاينة</small></div></div><div class="activity-item"><i class="activity-mark" style="background:var(--purple)"></i><div><strong>حالة الأصول: غير متاحة</strong><small>يجب جلب الحالات من قاعدة البيانات</small></div></div><div class="activity-item"><i class="activity-mark" style="background:var(--amber)"></i><div><strong>فحص الشبكات: مطلوب</strong><small>لا يُعد إعداد الشبكة دليلاً على اتصالها</small></div></div></div>
+  </div>
+ </section>
+ <div class="footer-note">LOST CRYPTO RECOVERY AI · UI REFERENCE ONLY · NO LIVE WALLET OR BLOCKCHAIN CONNECTION</div>
+</main>
+</div>
+<div class="toast" id="toast">هذه معاينة واجهة فقط. اربط الإجراء بالـ Backend قبل التشغيل.</div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ const name=b.textContent.trim();notify('قسم «'+name+'» — يلزم ربطه بالصفحة والخدمة الفعلية في التطبيق.');
+}));
+document.getElementById('startBtn').addEventListener('click',()=>notify('واجهة مرجعية فقط: اربط Start Search بطلب Backend موثّق لتشغيل العامل واستئناف Checkpoints.'));
+document.getElementById('stopBtn').addEventListener('click',()=>notify('واجهة مرجعية فقط: اربط Stop Search بإيقاف الجدولة وحفظ Checkpoints بأمان.'));
+document.getElementById('sendBtn').addEventListener('click',()=>notify('الإرسال غير مفعّل في المعاينة. يجب التحقق من الملكية والرصيد والرسوم والتأكيد قبل البث.'));
+</script>
+</body>
+</html>
