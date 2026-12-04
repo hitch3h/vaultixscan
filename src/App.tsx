@@ -257,8 +257,8 @@ export default function App() {
     setMarketsError(null);
     try {
       const res = await inspectorApi.getMarketsOverview();
-      setMarketAssets(res.assets);
-      setMarketsUpdatedAt(res.updatedAt || new Date().toISOString());
+      setMarketAssets(res?.assets ?? []);
+      setMarketsUpdatedAt(res?.updatedAt || new Date().toISOString());
     } catch (err) {
       if (!silent) {
         setMarketsError(err instanceof Error ? err.message : vt.markets.errorBanner);
