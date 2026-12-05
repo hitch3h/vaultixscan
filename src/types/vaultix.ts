@@ -12,6 +12,7 @@ export type SupportedLanguage =
 export type AppRoute =
   | 'home'
   | 'security'
+  | 'wallet'
   | 'articles'
   | 'about'
   | 'privacy'

@@ -1,6 +1,7 @@
 import { TRANSLATIONS } from '../src/i18n/index.ts';
 import { getPwaStrings } from '../src/i18n/pwaStrings.ts';
 import { getSharedLinkStrings } from '../src/i18n/sharedLinkLabels.ts';
+import { getWalletCheckerStrings } from '../src/i18n/walletCheckerLabels.ts';
 
 const LOCALE_CODES = ['en', 'ar', 'fr', 'es', 'tr', 'de', 'ru', 'hi', 'zh'];
 
@@ -119,8 +120,19 @@ const ok2 = validateRegistry(
 
 const ok3 = validateRegistry('PWA Install Strings', (code) => getPwaStrings(code));
 
-if (!ok1 || !ok2 || !ok3) {
+const ok4 = validateRegistry(
+  'Wallet Checker Strings',
+  (code) => getWalletCheckerStrings(code),
+  (code, localeObj, enObj) => {
+    if (code !== 'en' && localeObj.subtitle === enObj.subtitle) {
+      return `subtitle fell back to English ("${localeObj.subtitle}")`;
+    }
+    return null;
+  }
+);
+
+if (!ok1 || !ok2 || !ok3 || !ok4) {
   process.exit(1);
 }
 
-console.log(`\nAll 3 VAULTIX frontend i18n registries verified 100% across all ${LOCALE_CODES.length} languages.`);
+console.log(`\nAll 4 VAULTIX frontend i18n registries verified 100% across all ${LOCALE_CODES.length} languages.`);

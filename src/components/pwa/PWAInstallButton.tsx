@@ -18,7 +18,7 @@ export const PWAInstallButton: React.FC<{ lang: SupportedLanguage }> = ({ lang }
       <button
         type="button"
         onClick={() => void install()}
-        className="h-9 px-3 rounded-lg border border-[#35d5e8]/40 bg-[#0a1020] text-xs font-semibold text-[#35d5e8] hover:bg-[#35d5e8]/10 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+        className="h-9 px-3 rounded-lg border border-sky-200 bg-sky-50 text-xs font-semibold text-sky-700 hover:bg-sky-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
       >
         <Download className="w-3.5 h-3.5 shrink-0" />
         <span className="hidden sm:inline">{ps.installApp}</span>
@@ -32,34 +32,34 @@ export const PWAInstallButton: React.FC<{ lang: SupportedLanguage }> = ({ lang }
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="h-9 px-3 rounded-lg border border-[#35d5e8]/40 bg-[#0a1020] text-xs font-semibold text-[#35d5e8] hover:bg-[#35d5e8]/10 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+          className="h-9 px-3 rounded-lg border border-sky-200 bg-sky-50 text-xs font-semibold text-sky-700 hover:bg-sky-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
         >
           <Download className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden sm:inline">{ps.installIos}</span>
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-            <div className="w-full max-w-sm rounded-2xl border border-[#223149] bg-[#0a1020] p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+            <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl space-y-4">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-bold text-[#eef4ff]">{ps.iosTitle}</h3>
+                <h3 className="text-base font-bold text-slate-900">{ps.iosTitle}</h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  className="p-1 text-[#93a7c7] hover:text-[#eef4ff] cursor-pointer"
+                  className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
                   aria-label={ps.close}
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="space-y-2 text-xs sm:text-sm text-[#c7d6ee] leading-relaxed">
+              <div className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                 <p>{ps.iosStep1}</p>
                 <p>{ps.iosStep2}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full py-2.5 rounded-lg bg-[#35d5e8] text-[#060913] text-xs font-semibold hover:bg-[#5ce0f0] cursor-pointer transition-colors"
+                className="w-full py-2.5 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 cursor-pointer transition-colors"
               >
                 {ps.close}
               </button>

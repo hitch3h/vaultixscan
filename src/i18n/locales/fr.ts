@@ -3,7 +3,7 @@ import type { VaultixTranslations } from '../types';
 export const fr: VaultixTranslations = {
   meta: {
     brandName: 'VAULTIX',
-    slogan: 'Stay Ahead of Digital Threats.',
+    slogan: 'Gardez une longueur d’avance sur les menaces numériques.',
     languageName: 'Français',
     directionLabel: 'LTR',
   },
@@ -82,7 +82,7 @@ export const fr: VaultixTranslations = {
     adSlotBody: 'Cet espace discret est réservé aux annonces partenaires vérifiées et reste strictement séparé des boutons et résultats d’analyse.',
   },
   footer: {
-    tagline: 'Stay Ahead of Digital Threats.',
+    tagline: 'Gardez une longueur d’avance sur les menaces numériques.',
     privacy: 'Politique de confidentialité',
     terms: 'Conditions d’utilisation',
     about: 'À propos',

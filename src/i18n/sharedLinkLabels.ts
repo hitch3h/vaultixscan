@@ -7,6 +7,7 @@ import type {
 import type { SupportedLanguage } from '../types/vaultix';
 
 export interface SharedLinkScannerStrings {
+  navTitle: string;
   badgeTitle: string;
   title: string;
   subtitle: string;
@@ -71,10 +72,30 @@ export interface SharedLinkScannerStrings {
   };
   privacyNoticeTitle: string;
   privacyNoticeBody: string;
+  destinationNotes: {
+    unshortened: string;
+    shortenedUnverified: string;
+    direct: string;
+  };
+  rdapUnavailableNote: string;
+  providerStatusNotes: {
+    checked: string;
+    flagged: string;
+    failed: string;
+    unavailable: string;
+  };
+  providerPrivacyNotes: {
+    localFeed: string;
+    goplus: string;
+    doh: string;
+    rdap: string;
+    unshorten: string;
+  };
   reasonTitles: Record<LinkThreatCode, string>;
 }
 
 const EN_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'Link Scanner',
   badgeTitle: 'Link & Website Security Scanner',
   title: 'Link & Website Security Scanner',
   subtitle: 'Check any link before opening it, and uncover phishing, scams, and dangerous websites.',
@@ -170,6 +191,26 @@ const EN_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: '100% Client-Side Privacy & Provider Disclosure',
   privacyNoticeBody:
     'VAULTIX scans links strictly in your browser with no login and no database logging. Public threat lists (OpenPhish, ScamSniffer, MetaMask, Phishing.Database) are downloaded locally to check your link in memory. When checking a link, the URL or hostname is sent via browser CORS requests to GoPlus Security API, Cloudflare/Google DNS-over-HTTPS, public TLD RDAP servers (when supported), and Unshorten.me (only for shortened URLs). Services requiring secret keys or private backends (such as Google Safe Browsing and VirusTotal) are intentionally omitted in frontend-only mode.',
+  destinationNotes: {
+    unshortened: 'Shortened URL resolved cleanly from browser.',
+    shortenedUnverified:
+      'Shortened URL destination could not be expanded safely via browser CORS (target page was never opened).',
+    direct: 'Direct URL normalized locally in your browser without opening the site.',
+  },
+  rdapUnavailableNote: 'Public TLD RDAP lookup is unavailable or restricted in browser CORS for this domain.',
+  providerStatusNotes: {
+    checked: 'Checked cleanly against this verification source with no risk flags.',
+    flagged: 'Matched a phishing, blocklist, or risk indicator in this source.',
+    failed: 'Unavailable from browser due to network or CORS rate limits.',
+    unavailable: 'Registry data unavailable directly from browser.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'Public blocklist downloaded to browser memory; your link stays local.',
+    goplus: 'Queries only the target URL via HTTPS against GoPlus public Web3 API.',
+    doh: 'Resolves hostname only via encrypted Cloudflare/Google DNS-over-HTTPS.',
+    rdap: 'Queries only the apex domain against its public TLD registry.',
+    unshorten: 'Resolves shortened URL destination via Unshorten.me without loading content.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'Listed in OpenPhish Live Phishing Feed',
     SCAMSNIFFER_LISTED: 'Listed in ScamSniffer Malicious Domain Blacklist',
@@ -201,8 +242,9 @@ const EN_STRINGS: SharedLinkScannerStrings = {
 };
 
 const AR_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'فحص الروابط',
   badgeTitle: 'أداة فحص الروابط والمواقع',
-  title: 'أداة فحص الروابط والمواقع — Link & Website Security Scanner',
+  title: 'أداة فحص الروابط والمواقع',
   subtitle: 'افحص أي رابط قبل فتحه، واكتشف مؤشرات الاحتيال والمواقع الخطرة.',
   supportedAppsHint:
     'ألصق أي رابط يصلك من WhatsApp أو Telegram أو Facebook أو Messenger أو Instagram أو SMS أو البريد الإلكتروني أو Discord — سواء كان رابطاً طويلاً أو مختصراً أو رسالة كاملة.',
@@ -240,22 +282,22 @@ const AR_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'لم تُكتشف مؤشرات خطر',
       summary:
         'لم يتم العثور على مؤشرات خطر معروفة في المصادر المفحوصة. هذا لا يعني ضماناً بنسبة 100%؛ تحقق دائماً من النطاق قبل إدخال كلمات المرور أو ربط محفظتك.',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'مشبوه — يُنصح بالحذر',
       summary:
         'تم العثور على مؤشرات تستدعي الحذر. تحقق من اسم النطاق الفعلي بشكل مستقل وتجنب إدخال بيانات الدخول أو رموز التحقق أو توقيع المعاملات.',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'خطير — موقع احتيالي',
       summary:
         'تم العثور على مؤشرات خطر قوية أو تطابق مع مصدر تهديد موثوق. لا تفتح هذا الرابط ولا تحمّل أي ملف ولا تدخل بياناتك السرية.',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'غير معروف',
       summary:
         'لا توجد معلومات كافية للحكم على الرابط (مثلاً: تعذر حل سجلات DNS أو لم تستجب مصادر كافية من المتصفح).',
     },
@@ -292,9 +334,29 @@ const AR_STRINGS: SharedLinkScannerStrings = {
     skipped: 'غير مطلوب',
     unavailable: 'غير متاح لهذا النطاق',
   },
-  privacyNoticeTitle: 'الخصوصية والعمل الكامل من المتصفح (Frontend-only)',
+  privacyNoticeTitle: 'الخصوصية والعمل الكامل من المتصفح',
   privacyNoticeBody:
     'يتم الفحص مباشرة من متصفحك بدون حساب وبدون تخزين الروابط في أي خادم أو قاعدة بيانات. يتم تحميل قوائم OpenPhish وScamSniffer وMetaMask وPhishing.Database محلياً للمقارنة داخل المتصفح، بينما يُرسل الرابط أو اسم النطاق عبر طلبات المتصفح إلى GoPlus Security وCloudflare/Google DNS-over-HTTPS وخوادم RDAP العامة (عند توفرها) وخدمة Unshorten.me (للروابط المختصرة فقط). لم تُضمّن خدمات تتطلب مفاتيح سرية أو خادماً وسيطاً مثل Google Safe Browsing وVirusTotal التزاماً بالبنية الأمامية الخالصة.',
+  destinationNotes: {
+    unshortened: 'تم فك الرابط المختصر والتحقق من وجهته من المتصفح بأمان.',
+    shortenedUnverified:
+      'تعذر كشف الوجهة النهائية للرابط المختصر عبر المتصفح بسبب قيود CORS (لم يتم فتح الصفحة الهدف).',
+    direct: 'تم تحليل الرابط المباشر محلياً داخل المتصفح دون فتح الموقع.',
+  },
+  rdapUnavailableNote: 'بيانات عمر النطاق (RDAP) غير متاحة لهذا الامتداد أو مقيدة عبر المتصفح.',
+  providerStatusNotes: {
+    checked: 'تم الفحص عبر هذا المصدر دون رصد مؤشرات خطر.',
+    flagged: 'تم العثور على تطابق في قائمة التصيد أو مؤشر خطر لدى هذا المصدر.',
+    failed: 'تعذر الوصول للمصدر من المتصفح بسبب الشبكة أو قيود CORS.',
+    unavailable: 'البيانات غير متاحة مباشرة عبر المتصفح.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'قائمة تهديدات عامة محمّلة داخل الذاكرة؛ الرابط يبقى في جهازك.',
+    goplus: 'استعلام مباشر للرابط عبر HTTPS من واجهة GoPlus العامة.',
+    doh: 'فحص اسم النطاق فقط عبر DNS-over-HTTPS المشفر.',
+    rdap: 'فحص النطاق الرئيسي فقط لدى سجل RDAP العام عند دعمه.',
+    unshorten: 'كشف الوجهة المختصرة عبر Unshorten.me دون تحميل الصفحة.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'مدرج في تغذية التصيد الحية OpenPhish',
     SCAMSNIFFER_LISTED: 'مدرج في القائمة السوداء لـ ScamSniffer',
@@ -326,6 +388,7 @@ const AR_STRINGS: SharedLinkScannerStrings = {
 };
 
 const FR_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'Scanner liens',
   badgeTitle: 'Scanner de liens & sites web',
   title: 'Scanner de Sécurité des Liens et Sites Web',
   subtitle:
@@ -366,22 +429,22 @@ const FR_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'AUCUN INDICATEUR DE DANGER',
       summary:
         'Aucun indicateur de risque connu détecté dans les sources vérifiées. Cela ne garantit pas une sécurité à 100 % : vérifiez toujours le domaine avant toute connexion.',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'SUSPECT',
       summary:
         'Des signaux de prudence ont été détectés. Vérifiez la destination exacte et évitez de saisir mots de passe, codes OTP ou signatures.',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'DANGEREUX',
       summary:
         "Forts indicateurs de danger ou correspondance dans une source de menaces fiable. N'ouvrez pas ce lien et ne téléchargez aucun fichier.",
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'INCONNU',
       summary:
         'Informations insuffisantes pour juger ce lien en toute fiabilité (DNS introuvable ou trop peu de sources disponibles).',
     },
@@ -422,6 +485,26 @@ const FR_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: 'Confidentialité 100 % navigateur & transparence des sources',
   privacyNoticeBody:
     'VAULTIX analyse les liens uniquement dans votre navigateur sans compte ni base de données. Les listes publiques (OpenPhish, ScamSniffer, MetaMask, Phishing.Database) sont téléchargées localement. L’URL ou le domaine est envoyé via CORS à GoPlus Security, Cloudflare/Google DoH, aux serveurs RDAP publics et à Unshorten.me (uniquement pour les liens courts). Google Safe Browsing et VirusTotal sont volontairement omis sans backend.',
+  destinationNotes: {
+    unshortened: 'Lien raccourci résolu proprement depuis le navigateur.',
+    shortenedUnverified:
+      'La destination du lien raccourci n’a pas pu être étendue via CORS (page cible jamais ouverte).',
+    direct: 'URL directe analysée localement sans charger le site.',
+  },
+  rdapUnavailableNote: 'L’âge du domaine (RDAP) est indisponible ou restreint via CORS pour ce TLD.',
+  providerStatusNotes: {
+    checked: 'Vérifié auprès de cette source sans indicateur de menace.',
+    flagged: 'Correspondance détectée dans cette source de menaces.',
+    failed: 'Indisponible depuis le navigateur (réseau ou limite CORS).',
+    unavailable: 'Données non disponibles directement depuis le navigateur.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'Liste publique chargée en mémoire ; votre lien reste local.',
+    goplus: 'Interroge uniquement l’URL cible via HTTPS sur GoPlus.',
+    doh: 'Résout uniquement le nom d’hôte via DNS-over-HTTPS chiffré.',
+    rdap: 'Interroge uniquement le domaine principal sur le registre RDAP public.',
+    unshorten: 'Résout la cible du lien raccourci via Unshorten.me sans charger la page.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'Présent dans le flux OpenPhish en direct',
     SCAMSNIFFER_LISTED: 'Présent dans la liste noire ScamSniffer',
@@ -453,6 +536,7 @@ const FR_STRINGS: SharedLinkScannerStrings = {
 };
 
 const ES_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'Escáner Enlaces',
   badgeTitle: 'Escáner de Enlaces y Sitios Web',
   title: 'Escáner de Seguridad de Enlaces y Sitios Web',
   subtitle:
@@ -493,22 +577,22 @@ const ES_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'SIN INDICADORES DE RIESGO',
       summary:
         'No se detectaron indicadores de riesgo conocidos en las fuentes consultadas. No es una garantía al 100 %: verifica siempre el dominio antes de ingresar claves.',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'SOSPECHOSO',
       summary:
         'Se detectaron señales de precaución. Verifica el destino final de forma independiente y evita ingresar contraseñas o aprobar transacciones.',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'PELIGROSO',
       summary:
         'Se encontraron fuertes señales de riesgo o coincidencia en una fuente confiable de amenazas. NO abras este enlace ni descargues archivos.',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'DESCONOCIDO',
       summary:
         'No hay suficiente información verificada para juzgar este enlace (p. ej., DNS no resuelto o pocas fuentes disponibles).',
     },
@@ -549,6 +633,26 @@ const ES_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: 'Privacidad 100 % en el navegador y transparencia',
   privacyNoticeBody:
     'VAULTIX analiza enlaces directamente en tu navegador sin cuentas ni base de datos. Las listas públicas (OpenPhish, ScamSniffer, MetaMask, Phishing.Database) se descargan localmente. El dominio/URL se consulta mediante CORS en GoPlus Security, Cloudflare/Google DoH, servidores RDAP públicos y Unshorten.me (solo enlaces cortos). Google Safe Browsing y VirusTotal se omiten intencionalmente sin backend.',
+  destinationNotes: {
+    unshortened: 'Enlace acortado resuelto de forma segura desde el navegador.',
+    shortenedUnverified:
+      'No se pudo expandir el destino del enlace corto por CORS (nunca se abrió la página).',
+    direct: 'URL directa normalizada localmente sin cargar el sitio.',
+  },
+  rdapUnavailableNote: 'La antigüedad del dominio (RDAP) no está disponible o está restringida por CORS.',
+  providerStatusNotes: {
+    checked: 'Verificado correctamente sin indicadores de amenaza.',
+    flagged: 'Coincidencia detectada en esta fuente de amenazas o riesgo.',
+    failed: 'No disponible desde el navegador por red o límite CORS.',
+    unavailable: 'Datos del registro no disponibles desde el navegador.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'Lista pública descargada en memoria; tu enlace permanece local.',
+    goplus: 'Consulta únicamente la URL mediante HTTPS en la API pública de GoPlus.',
+    doh: 'Resuelve solo el dominio mediante DNS-over-HTTPS cifrado.',
+    rdap: 'Consulta únicamente el dominio principal en el registro RDAP público.',
+    unshorten: 'Resuelve el destino del enlace corto vía Unshorten.me sin abrir el sitio.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'Incluido en el feed en vivo de OpenPhish',
     SCAMSNIFFER_LISTED: 'Incluido en la lista negra de ScamSniffer',
@@ -580,6 +684,7 @@ const ES_STRINGS: SharedLinkScannerStrings = {
 };
 
 const TR_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'Bağlantı Tarayıcı',
   badgeTitle: 'Bağlantı ve Web Sitesi Tarayıcısı',
   title: 'Bağlantı ve Web Sitesi Güvenlik Tarayıcısı',
   subtitle:
@@ -620,22 +725,22 @@ const TR_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'TEHLİKE GÖSTERGESİ YOK',
       summary:
         'Kontrol edilen listelerde bilinen bir risk göstergesi bulunmadı. %100 garanti değildir; şifre girmeden veya cüzdan bağlamadan önce alan adını doğrulayın.',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'ŞÜPHELİ',
       summary:
         'Dikkat gerektiren göstergeler tespit edildi. Hedef alan adını bağımsız olarak doğrulayın ve şifre/OTP/imza vermeyin.',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'TEHLİKELİ',
       summary:
         'Güçlü tehlike göstergeleri veya güvenilir bir tehdit kaynağında eşleşme tespit edildi. Bu bağlantıyı AÇMAYIN ve dosya indirmeyin.',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'BİLİNMİYOR',
       summary:
         'Bu bağlantıyı güvenle değerlendirmek için yeterli doğrulanmış bilgi yok (ör. DNS çözülemedi veya yeterli kaynak yanıt vermedi).',
     },
@@ -675,6 +780,26 @@ const TR_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: '%100 Tarayıcı İçi Gizlilik ve Kaynak Açıklaması',
   privacyNoticeBody:
     'VAULTIX taramaları giriş gerektirmeden ve sunucu veritabanına kaydetmeden doğrudan tarayıcınızda yapar. OpenPhish, ScamSniffer, MetaMask ve Phishing.Database listeleri yerel olarak indirilir; URL/alan adı ise yalnızca GoPlus, Cloudflare/Google DoH, genel RDAP ve Unshorten.me (sadece kısa linkler) servislerine CORS üzerinden gönderilir. Gizli anahtar gerektiren Google Safe Browsing ve VirusTotal ön uç mimarisi gereği hariç tutulmuştur.',
+  destinationNotes: {
+    unshortened: 'Kısaltılmış bağlantı tarayıcıdan güvenli şekilde çözüldü.',
+    shortenedUnverified:
+      'Kısaltılmış bağlantının hedefi CORS kısıtı nedeniyle çözülemedi (sayfa açılmadı).',
+    direct: 'Doğrudan URL tarayıcı içinde yerel olarak incelendi.',
+  },
+  rdapUnavailableNote: 'Bu alan adı için genel RDAP kayıt yaşı tarayıcıdan alınamıyor.',
+  providerStatusNotes: {
+    checked: 'Bu kaynakta risk göstergesi olmadan kontrol edildi.',
+    flagged: 'Bu kaynakta oltalama veya risk eşleşmesi tespit edildi.',
+    failed: 'Ağ veya CORS kısıtlaması nedeniyle tarayıcıdan erişilemedi.',
+    unavailable: 'Kayıt verisi doğrudan tarayıcıdan alınamıyor.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'Genel liste belleğe indirildi; bağlantınız cihazınızda kalır.',
+    goplus: 'Yalnızca hedef URL HTTPS üzerinden GoPlus API’sine sorgulanır.',
+    doh: 'Yalnızca alan adı şifreli DNS-over-HTTPS üzerinden sorgulanır.',
+    rdap: 'Yalnızca kök alan adı genel RDAP kaydında sorgulanır.',
+    unshorten: 'Kısa bağlantı hedefi içerik yüklenmeden Unshorten.me ile çözülür.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'OpenPhish Canlı Oltalama Listesinde Kayıtlı',
     SCAMSNIFFER_LISTED: 'ScamSniffer Kara Listesinde Kayıtlı',
@@ -706,6 +831,7 @@ const TR_STRINGS: SharedLinkScannerStrings = {
 };
 
 const DE_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'Link-Scanner',
   badgeTitle: 'Link- & Website-Scanner',
   title: 'Link- & Website-Sicherheitsscanner',
   subtitle:
@@ -746,22 +872,22 @@ const DE_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'KEINE RISIKOHINWEISE',
       summary:
         'Keine bekannten Risikoindikatoren in den geprüften Quellen gefunden. Dies ist keine 100-%-Garantie – prüfen Sie stets die Domain vor Eingabe von Zugangsdaten.',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'VERDÄCHTIG',
       summary:
         'Vorsichtshinweise erkannt. Prüfen Sie das genaue Ziel unabhängig und geben Sie keine Passwörter, OTP-Codes oder Wallet-Freigaben ein.',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'GEFÄHRLICH',
       summary:
         'Starke Risikoindikatoren oder Treffer in einer vertrauenswürdigen Bedrohungsquelle gefunden. Öffnen Sie diesen Link NICHT und laden Sie keine Dateien herunter.',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'UNBEKANNT',
       summary:
         'Nicht genügend verifizierte Informationen für eine sichere Bewertung (z. B. kein DNS-Eintrag oder zu wenige Antworten externer Quellen).',
     },
@@ -802,6 +928,26 @@ const DE_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: '100 % Browser-Datenschutz & Quellenoffenlegung',
   privacyNoticeBody:
     'VAULTIX prüft Links direkt im Browser ohne Login und ohne Datenbank-Speicherung. Öffentliche Listen (OpenPhish, ScamSniffer, MetaMask, Phishing.Database) werden lokal geladen. URL bzw. Hostname gehen per CORS nur an GoPlus, Cloudflare/Google DoH, öffentliche RDAP-Server und Unshorten.me (nur bei Kurzlinks). Google Safe Browsing und VirusTotal werden im reinen Frontend-Modus bewusst nicht verwendet.',
+  destinationNotes: {
+    unshortened: 'Kurzlink sicher im Browser aufgelöst.',
+    shortenedUnverified:
+      'Ziel des Kurzlinks konnte per Browser-CORS nicht aufgelöst werden (Seite wurde nie geöffnet).',
+    direct: 'Direkte URL lokal im Browser normalisiert ohne Website-Aufruf.',
+  },
+  rdapUnavailableNote: 'Öffentliche RDAP-Abfrage für diese Domain per Browser-CORS nicht verfügbar.',
+  providerStatusNotes: {
+    checked: 'Ohne Risiko-Treffer über diese Quelle geprüft.',
+    flagged: 'Phishing- oder Risikoeintrag in dieser Quelle gefunden.',
+    failed: 'Aus dem Browser wegen Netzwerk oder CORS nicht erreichbar.',
+    unavailable: 'Registrierungsdaten nicht direkt im Browser verfügbar.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'Öffentliche Sperrliste im Arbeitsspeicher; Ihre URL bleibt lokal.',
+    goplus: 'Fragt nur die Ziel-URL per HTTPS über die öffentliche GoPlus-API ab.',
+    doh: 'Löst nur den Hostnamen verschlüsselt über DNS-over-HTTPS auf.',
+    rdap: 'Fragt nur die Hauptdomain beim öffentlichen RDAP-Register ab.',
+    unshorten: 'Löst Kurzlink-Ziele über Unshorten.me auf ohne Inhalte zu laden.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'Im Live-Feed von OpenPhish gelistet',
     SCAMSNIFFER_LISTED: 'Auf der ScamSniffer-Sperrliste',
@@ -833,6 +979,7 @@ const DE_STRINGS: SharedLinkScannerStrings = {
 };
 
 const RU_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'Сканер ссылок',
   badgeTitle: 'Сканер ссылок и сайтов',
   title: 'Сканер безопасности ссылок и сайтов',
   subtitle:
@@ -873,22 +1020,22 @@ const RU_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'УГРОЗ НЕ ОБНАРУЖЕНО',
       summary:
         'В проверенных источниках известных признаков риска не найдено. Это не 100% гарантия — всегда сверяйте домен перед вводом паролей или подключением кошелька.',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'ПОДОЗРИТЕЛЬНО',
       summary:
         'Обнаружены признаки, требующие осторожности. Независимо проверьте конечный домен и не вводите пароли или коды подтверждения.',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'ОПАСНО',
       summary:
         'Обнаружены серьёзные признаки угрозы или совпадение с надёжным источником угроз. НЕ открывайте ссылку и не скачивайте файлы.',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'НЕИЗВЕСТНО',
       summary:
         'Недостаточно подтверждённых данных для оценки ссылки (например, DNS не разрешён или слишком мало источников ответило).',
     },
@@ -929,6 +1076,26 @@ const RU_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: '100% приватность в браузере и раскрытие источников',
   privacyNoticeBody:
     'VAULTIX проверяет ссылки только в браузере без авторизации и серверной базы данных. Публичные списки (OpenPhish, ScamSniffer, MetaMask, Phishing.Database) загружаются локально. URL или домен отправляется по CORS только в GoPlus, Cloudflare/Google DoH, публичный RDAP и Unshorten.me (только для коротких ссылок). Google Safe Browsing и VirusTotal намеренно не используются без бэкенда.',
+  destinationNotes: {
+    unshortened: 'Короткая ссылка безопасно раскрыта прямо в браузере.',
+    shortenedUnverified:
+      'Не удалось раскрыть конечный адрес короткой ссылки через CORS (сайт не открывался).',
+    direct: 'Прямой URL проанализирован локально без открытия целевой страницы.',
+  },
+  rdapUnavailableNote: 'Данные возраста домена (RDAP) недоступны через CORS для этого домена.',
+  providerStatusNotes: {
+    checked: 'Проверено по этому источнику — угроз не найдено.',
+    flagged: 'Обнаружено совпадение с фишингом или базой угроз.',
+    failed: 'Источник недоступен из браузера (сеть или ограничения CORS).',
+    unavailable: 'Данные реестра недоступны напрямую из браузера.',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'Публичный список загружен в память браузера; ссылка остаётся локальной.',
+    goplus: 'Передаёт только проверяемый URL по HTTPS в публичный API GoPlus.',
+    doh: 'Разрешает только имя хоста через зашифрованный DNS-over-HTTPS.',
+    rdap: 'Запрашивает только основной домен в публичном реестре RDAP.',
+    unshorten: 'Определяет цель короткой ссылки через Unshorten.me без загрузки страницы.',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'Включён в живую базу фишинга OpenPhish',
     SCAMSNIFFER_LISTED: 'Включён в чёрный список ScamSniffer',
@@ -960,6 +1127,7 @@ const RU_STRINGS: SharedLinkScannerStrings = {
 };
 
 const HI_STRINGS: SharedLinkScannerStrings = {
+  navTitle: 'लिंक स्कैनर',
   badgeTitle: 'लिंक और वेबसाइट सुरक्षा स्कैनर',
   title: 'लिंक और वेबसाइट सुरक्षा स्कैनर',
   subtitle:
@@ -1000,22 +1168,22 @@ const HI_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: 'कोई जोखिम संकेतक नहीं मिला',
       summary:
         'जांचे गए स्रोतों में कोई ज्ञात जोखिम संकेतक नहीं मिला। यह 100% गारंटी नहीं है — पासवर्ड या वॉलेट जोड़ने से पहले डोमेन अवश्य जांचें।',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: 'संदिग्ध',
       summary:
         'सावधानी वाले संकेतक मिले हैं। अंतिम गंतव्य को स्वतंत्र रूप से जांचें और पासवर्ड, OTP या वॉलेट स्वीकृति न दें।',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: 'ख़तरनाक',
       summary:
         'मजबूत खतरे के संकेतक या विश्वसनीय थ्रेट स्रोत से मिलान मिला है। इस लिंक को न खोलें और कोई फ़ाइल डाउनलोड न करें।',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: 'अज्ञात',
       summary:
         'इस लिंक का सुरक्षित निर्णय लेने के लिए पर्याप्त सत्यापित जानकारी उपलब्ध नहीं है (जैसे DNS हल न होना)।',
     },
@@ -1055,6 +1223,26 @@ const HI_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: '100% ब्राउज़र गोपनीयता और स्रोत प्रकटीकरण',
   privacyNoticeBody:
     'VAULTIX बिना लॉगिन और बिना डेटाबेस लॉगिंग के सीधे आपके ब्राउज़र में लिंक स्कैन करता है। OpenPhish, ScamSniffer, MetaMask और Phishing.Database सूचियां स्थानीय रूप से जांची जाती हैं। URL/डोमेन केवल GoPlus, Cloudflare/Google DoH, सार्वजनिक RDAP और Unshorten.me (केवल शॉर्ट लिंक के लिए) को CORS से भेजा जाता है। गुप्त कुंजी वाले Google Safe Browsing व VirusTotal को फ्रंटएंड-ओनली नियम के तहत छोड़ा गया है।',
+  destinationNotes: {
+    unshortened: 'शॉर्ट लिंक को ब्राउज़र से सुरक्षित रूप से हल किया गया।',
+    shortenedUnverified:
+      'CORS सीमा के कारण शॉर्ट लिंक का अंतिम गंतव्य नहीं खुल सका (साइट कभी खोली नहीं गई)।',
+    direct: 'सीधे URL को साइट खोले बिना ब्राउज़र में स्थानीय रूप से जांचा गया।',
+  },
+  rdapUnavailableNote: 'इस डोमेन के लिए सार्वजनिक RDAP आयु जानकारी ब्राउज़र से उपलब्ध नहीं है।',
+  providerStatusNotes: {
+    checked: 'बिना किसी जोखिम संकेत के सफलतापूर्वक जांचा गया।',
+    flagged: 'इस स्रोत में फ़िशिंग या जोखिम मिलान पाया गया।',
+    failed: 'नेटवर्क या CORS सीमा के कारण ब्राउज़र से अनुपलब्ध।',
+    unavailable: 'रजिस्ट्री डेटा सीधे ब्राउज़र से उपलब्ध नहीं है।',
+  },
+  providerPrivacyNotes: {
+    localFeed: 'सार्वजनिक सूची ब्राउज़र मेमोरी में लोड हुई; आपका लिंक स्थानीय रहता है।',
+    goplus: 'केवल लक्ष्य URL को GoPlus सार्वजनिक API पर HTTPS से जांचता है।',
+    doh: 'एन्क्रिप्टेड DNS-over-HTTPS द्वारा केवल होस्टनाम हल करता है।',
+    rdap: 'सार्वजनिक RDAP रजिस्ट्री से केवल मुख्य डोमेन की जांच करता है।',
+    unshorten: 'पृष्ठ लोड किए बिना Unshorten.me द्वारा शॉर्ट लिंक गंतव्य जांचता है।',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: 'OpenPhish लाइव फ़िशिंग फ़ीड में सूचीबद्ध',
     SCAMSNIFFER_LISTED: 'ScamSniffer ब्लैकलिस्ट में सूचीबद्ध',
@@ -1086,6 +1274,7 @@ const HI_STRINGS: SharedLinkScannerStrings = {
 };
 
 const ZH_STRINGS: SharedLinkScannerStrings = {
+  navTitle: '链接检测',
   badgeTitle: '链接与网站安全检测器',
   title: '链接与网站安全检测器',
   subtitle: '打开前先检测任何链接，发现钓鱼、诈骗与危险网站迹象。',
@@ -1125,22 +1314,22 @@ const ZH_STRINGS: SharedLinkScannerStrings = {
   },
   verdicts: {
     SAFE_INDICATORS_NOT_DETECTED: {
-      label: 'SAFE INDICATORS NOT DETECTED',
+      label: '未发现已知威胁指标',
       summary:
         '在已检测的情报源中未发现已知风险指标。这不代表 100% 安全保证——在输入密码或连接钱包前请务必核对域名。',
     },
     SUSPICIOUS: {
-      label: 'SUSPICIOUS',
+      label: '可疑 — 请谨慎核实',
       summary:
         '检测到需要警惕的异常指标。请独立核实最终目标域名，避免输入密码、验证码或签署钱包授权。',
     },
     DANGEROUS: {
-      label: 'DANGEROUS',
+      label: '危险 — 高风险网站',
       summary:
         '检测到高危风险信号或命中可信威胁情报库。请勿打开此链接、下载文件或输入任何敏感凭据。',
     },
     UNKNOWN: {
-      label: 'UNKNOWN',
+      label: '未知',
       summary:
         '缺乏足够的已验证信息来判断该链接的安全性（例如 DNS 未解析或可用情报源不足）。',
     },
@@ -1180,6 +1369,25 @@ const ZH_STRINGS: SharedLinkScannerStrings = {
   privacyNoticeTitle: '100% 纯前端隐私保护与数据源说明',
   privacyNoticeBody:
     'VAULTIX 完全在浏览器内执行检测，无需登录且不写入服务器数据库。OpenPhish、ScamSniffer、MetaMask 与 Phishing.Database 黑名单下载至本地比对；URL 或域名仅通过 CORS 请求发送至 GoPlus、Cloudflare/Google DoH、公开 RDAP 服务及 Unshorten.me（仅限短链接）。因纯前端架构限制，未引入需要私钥的 Google Safe Browsing 与 VirusTotal。',
+  destinationNotes: {
+    unshortened: '已直接在浏览器内安全解析短链接目标。',
+    shortenedUnverified: '受浏览器 CORS 限制，无法展开短链接目标（未打开目标页面）。',
+    direct: '已在浏览器本地规范化直链，未访问目标网站。',
+  },
+  rdapUnavailableNote: '该域名的公开 RDAP 注册时长在浏览器跨域模式下暂不可用。',
+  providerStatusNotes: {
+    checked: '已通过该情报源核验，未发现风险标记。',
+    flagged: '在该情报源中命中钓鱼或风险记录。',
+    failed: '因网络或浏览器 CORS 限制暂不可访问。',
+    unavailable: '浏览器无法直接获取该注册局数据。',
+  },
+  providerPrivacyNotes: {
+    localFeed: '公开黑名单仅下载至浏览器内存；您的链接保留在本地。',
+    goplus: '仅通过 HTTPS 向 GoPlus 公开接口查询目标网址。',
+    doh: '仅通过加密的 DNS-over-HTTPS 解析主机名。',
+    rdap: '仅向公开 RDAP 注册局查询主域名注册信息。',
+    unshorten: '通过 Unshorten.me 解析短链接去向，不加载网页内容。',
+  },
   reasonTitles: {
     OPENPHISH_LISTED: '已被 OpenPhish 实时钓鱼情报收录',
     SCAMSNIFFER_LISTED: '已被 ScamSniffer 恶意域名黑名单收录',

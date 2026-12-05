@@ -3,7 +3,7 @@ import type { VaultixTranslations } from '../types';
 export const zh: VaultixTranslations = {
   meta: {
     brandName: 'VAULTIX',
-    slogan: 'Stay Ahead of Digital Threats.',
+    slogan: '领先一步防范数字安全威胁。',
     languageName: '简体中文',
     directionLabel: 'LTR',
   },
@@ -82,7 +82,7 @@ export const zh: VaultixTranslations = {
     adSlotBody: '此非打扰式区域预留给未来经审核的合作伙伴信息，并与安全检测按钮及结果保持严格隔离。',
   },
   footer: {
-    tagline: 'Stay Ahead of Digital Threats.',
+    tagline: '领先一步防范数字安全威胁。',
     privacy: '隐私政策',
     terms: '使用条款',
     about: '关于我们',

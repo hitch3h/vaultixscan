@@ -49,8 +49,8 @@ export default defineConfig(() => {
           short_name: 'VaultixScan',
           description:
             'Free global browser-based link & dApp URL security scanner with phishing detection and safety guides.',
-          theme_color: '#060913',
-          background_color: '#060913',
+          theme_color: '#f8fafc',
+          background_color: '#f8fafc',
           display: 'standalone',
           start_url: '/',
           scope: '/',

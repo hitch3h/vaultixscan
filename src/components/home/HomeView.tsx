@@ -12,10 +12,12 @@ import {
   Mail,
   Search,
   ShieldCheck,
+  Wallet,
   Zap,
 } from 'lucide-react';
 import heroShieldArt from '../../assets/images/vaultix_hero_shield_1796371997930.jpg';
 import { getSharedLinkStrings } from '../../i18n/sharedLinkLabels';
+import { getWalletCheckerStrings } from '../../i18n/walletCheckerLabels';
 import type { VaultixTranslations } from '../../i18n/types';
 import type { AppRoute, SupportedLanguage } from '../../types/vaultix';
 
@@ -25,6 +27,7 @@ interface HomeViewProps {
   isRtl: boolean;
   onQuickInspectUrl: (url: string) => void;
   onOpenScanner: () => void;
+  onOpenWalletChecker: () => void;
   onOpenArticle: (articleId?: string | null) => void;
   onNavigate: (route: AppRoute) => void;
 }
@@ -35,11 +38,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
   isRtl,
   onQuickInspectUrl,
   onOpenScanner,
+  onOpenWalletChecker,
   onOpenArticle,
   onNavigate,
 }) => {
   const [quickInput, setQuickInput] = useState('');
   const ls = getSharedLinkStrings(lang);
+  const ws = getWalletCheckerStrings(lang);
   const ArrowDir = isRtl ? ArrowLeft : ArrowRight;
 
   const featuredArticles = useMemo(() => {
@@ -77,41 +82,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner matching VAULTIX visual centerpiece */}
-      <section className="relative overflow-hidden rounded-2xl border border-[#223149] bg-[#0a1020]">
+      {/* Hero Banner in Clean Bright Clair Surface */}
+      <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center space-y-5 z-10">
             <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#35d5e8]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky-700">
                 <Link2 className="w-4 h-4 shrink-0" />
                 <span>{ls.badgeTitle}</span>
               </div>
-              <h1 className="balance-text text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#eef4ff] leading-tight">
+              <h1 className="balance-text text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-tight">
                 {vt.hero.title}
               </h1>
-              <p className="text-sm sm:text-base text-[#93a7c7] max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
                 {ls.subtitle}
               </p>
             </div>
 
             {/* Clean unboxed trust indicators */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#c7d6ee]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5">
-                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <Zap className="w-3.5 h-3.5 text-amber-600" />
                 <span>{vt.hero.pillFastScan}</span>
               </span>
-              <span className="text-[#394b6b]" aria-hidden="true">
+              <span className="text-slate-300" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>{vt.hero.pillTrustedData}</span>
               </span>
-              <span className="text-[#394b6b]" aria-hidden="true">
+              <span className="text-slate-300" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-[#35d5e8]" />
+                <Globe className="w-3.5 h-3.5 text-sky-600" />
                 <span>{vt.hero.pillAlwaysFree}</span>
               </span>
             </div>
@@ -127,12 +132,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 value={quickInput}
                 onChange={(e) => setQuickInput(e.target.value)}
                 placeholder={ls.inputPlaceholder}
-                className="flex-1 h-11 rounded-lg border border-[#223149] bg-[#060913]/90 px-4 text-xs sm:text-sm font-mono text-[#eef4ff] placeholder:text-[#6f84a6] focus:border-[#35d5e8] focus:outline-none"
+                className="flex-1 h-11 rounded-lg border border-slate-300 bg-white px-4 text-xs sm:text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/15"
               />
               <button
                 type="submit"
                 disabled={!quickInput.trim()}
-                className="h-11 px-5 rounded-lg bg-[#35d5e8] text-[#060913] text-sm font-semibold hover:bg-[#5ce0f0] disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="h-11 px-5 rounded-lg bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700 disabled:opacity-50 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <Search className="w-4 h-4" />
                 <span>{ls.checkButton}</span>
@@ -140,59 +145,63 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </form>
 
             {/* Quick Sample Links */}
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#93a7c7]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span>{ls.examplesLabel}</span>
               {illustrativeSamples.map((ex) => (
                 <button
                   key={ex.label}
                   type="button"
                   onClick={() => onQuickInspectUrl(ex.value)}
-                  className="px-2.5 py-1 rounded border border-[#223149] bg-[#060913]/80 hover:border-[#35d5e8]/60 hover:text-[#eef4ff] text-[11px] cursor-pointer transition-colors"
+                  className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800 text-slate-700 text-[11px] cursor-pointer transition-colors"
                 >
                   {ex.label}
                 </button>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={onOpenScanner}
-                className="px-4 py-2 rounded-lg border border-[#35d5e8]/40 bg-[#35d5e8]/10 text-[#35d5e8] text-xs font-semibold hover:bg-[#35d5e8]/20 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-lg border border-sky-200 bg-sky-50 text-sky-700 text-xs font-semibold hover:bg-sky-100 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <Link2 className="w-3.5 h-3.5" />
-                <span>{vt.home.secCards.urlScannerTitle}</span>
+                <span>{ls.navTitle}</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenWalletChecker}
+                className="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-800 text-xs font-semibold hover:border-sky-300 hover:text-sky-700 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              >
+                <Wallet className="w-3.5 h-3.5 text-sky-600" />
+                <span>{ws.navTitle}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenArticle(null)}
-                className="px-4 py-2 rounded-lg border border-[#223149] bg-[#0d1526] text-[#eef4ff] text-xs font-medium hover:border-[#35d5e8]/50 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:border-slate-300 hover:text-slate-900 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
-                <BookOpen className="w-3.5 h-3.5 text-[#35d5e8]" />
+                <BookOpen className="w-3.5 h-3.5 text-sky-600" />
                 <span>{vt.articles.pageTitle}</span>
               </button>
             </div>
           </div>
 
-          {/* Right/End Visual Panel */}
-          <div className="lg:col-span-5 relative min-h-[220px] lg:min-h-[340px] overflow-hidden bg-[#060913]">
-            <img
-              src={heroShieldArt}
-              alt="VAULTIX Security Shield"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center opacity-95"
-            />
-            <div
-              className={`absolute inset-0 pointer-events-none ${
-                isRtl
-                  ? 'bg-gradient-to-l from-[#0a1020] via-transparent to-transparent'
-                  : 'bg-gradient-to-r from-[#0a1020] via-transparent to-transparent'
-              }`}
-            />
-            <div className="absolute bottom-4 inset-x-5 flex items-center justify-between text-xs text-[#93a7c7] pointer-events-none">
-              <span className="font-mono tracking-wide text-[#35d5e8]" dir="ltr">
-                {vt.meta.slogan}
-              </span>
+          {/* Right/End Framed Visual Panel */}
+          <div className="lg:col-span-5 p-4 lg:p-5 flex items-stretch bg-slate-50/70 border-t lg:border-t-0 lg:border-s border-slate-200">
+            <div className="relative w-full min-h-[220px] lg:min-h-[320px] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-xs">
+              <img
+                src={heroShieldArt}
+                alt={`${vt.meta.brandName} — ${vt.hero.title}`}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs pointer-events-none">
+                <span className="font-semibold tracking-wide text-white drop-shadow-xs">
+                  {vt.meta.slogan}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -200,15 +209,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Browser-Based Security Engine & Privacy Guarantees */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 vaultix-glass rounded-2xl border border-[#35d5e8]/30 p-6 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-7 vaultix-glass rounded-2xl p-6 flex flex-col justify-between space-y-4">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#35d5e8]/10 border border-[#35d5e8]/30 flex items-center justify-center text-[#35d5e8] shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-[#35d5e8]">{ls.title}</h2>
-                <p className="text-xs text-[#93a7c7] mt-0.5">{ls.supportedAppsHint}</p>
+                <h2 className="text-lg font-bold text-slate-900">{ls.title}</h2>
+                <p className="text-xs text-slate-600 mt-0.5">{ls.supportedAppsHint}</p>
               </div>
             </div>
           </div>
@@ -222,47 +231,55 @@ export const HomeView: React.FC<HomeViewProps> = ({
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-[#223149] bg-[#0a1020]/90 p-3.5 space-y-1"
+                className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1"
               >
-                <div className="font-semibold text-[#eef4ff] flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#35d5e8] shrink-0" />
+                <div className="font-semibold text-slate-900 flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0" />
                   <span>{item.title}</span>
                 </div>
-                <p className="text-[#93a7c7] leading-relaxed">{item.desc}</p>
+                <p className="text-slate-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="pt-1">
+          <div className="pt-1 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onOpenScanner}
-              className="px-4 py-2.5 rounded-lg bg-[#35d5e8] text-[#060913] text-xs font-bold hover:bg-[#5ce0f0] inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-4 py-2.5 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <span>{vt.home.openTool}</span>
               <ArrowDir className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenWalletChecker}
+              className="px-4 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 text-xs font-semibold hover:border-sky-300 hover:text-sky-700 inline-flex items-center gap-2 cursor-pointer transition-colors"
+            >
+              <Wallet className="w-3.5 h-3.5 text-sky-600" />
+              <span>{ws.navTitle}</span>
             </button>
           </div>
         </div>
 
         <div className="lg:col-span-5 vaultix-glass rounded-2xl p-6 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5 text-sm font-bold text-[#eef4ff]">
-              <Lock className="w-4 h-4 text-[#35d5e8] shrink-0" />
+            <div className="flex items-center gap-2.5 text-sm font-bold text-slate-900">
+              <Lock className="w-4 h-4 text-sky-600 shrink-0" />
               <span>{vt.security.safetyBannerTitle}</span>
             </div>
-            <p className="text-xs sm:text-sm text-[#c7d6ee] leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {vt.security.safetyBannerBody}
             </p>
-            <div className="rounded-xl border border-[#223149] bg-[#060913]/80 p-3.5 space-y-1.5 text-xs">
-              <div className="font-semibold text-[#eef4ff]">{ls.privacyNoticeTitle}</div>
-              <p className="text-[#93a7c7] leading-relaxed">{ls.privacyNoticeBody}</p>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1.5 text-xs">
+              <div className="font-semibold text-slate-900">{ls.privacyNoticeTitle}</div>
+              <p className="text-slate-600 leading-relaxed">{ls.privacyNoticeBody}</p>
             </div>
           </div>
 
           {safeSources.length > 0 && (
-            <div className="text-xs text-[#93a7c7] pt-2 border-t border-[#223149]/80">
-              <div className="font-semibold text-[#eef4ff] mb-1.5">{vt.pages.about.sourcesTitle}</div>
+            <div className="text-xs text-slate-600 pt-3 border-t border-slate-200">
+              <div className="font-semibold text-slate-900 mb-1">{vt.pages.about.sourcesTitle}</div>
               <div className="line-clamp-2">{safeSources[0]}</div>
             </div>
           )}
@@ -274,16 +291,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-[#eef4ff] flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-[#35d5e8]" />
+              <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-sky-600" />
                 <span>{vt.articles.pageTitle}</span>
               </h2>
-              <p className="text-xs text-[#93a7c7] mt-0.5">{vt.articles.pageSubtitle}</p>
+              <p className="text-xs text-slate-600 mt-0.5">{vt.articles.pageSubtitle}</p>
             </div>
             <button
               type="button"
               onClick={() => onOpenArticle(null)}
-              className="text-xs font-semibold text-[#35d5e8] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-sky-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
               <span>{vt.articles.pageTitle}</span>
               <ArrowDir className="w-3.5 h-3.5" />
@@ -298,19 +315,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="vaultix-glass vaultix-glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-3 cursor-pointer"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-[#93a7c7]">
-                    <span className="text-[#35d5e8]">{article.category}</span>
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                    <span className="font-medium text-sky-700">{article.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>
+                    <span className="tabular-nums">
                       {article.readMinutes} {vt.articles.readTimeSuffix}
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-[#eef4ff] leading-snug">{article.title}</h3>
-                  <p className="text-xs text-[#93a7c7] leading-relaxed line-clamp-3">
+                  <h3 className="text-sm font-bold text-slate-900 leading-snug">{article.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                     {article.excerpt}
                   </p>
                 </div>
-                <div className="text-xs font-semibold text-[#35d5e8] pt-2 border-t border-[#223149]/60 inline-flex items-center gap-1.5">
+                <div className="text-xs font-semibold text-sky-700 pt-2 border-t border-slate-100 inline-flex items-center gap-1.5">
                   <span>{vt.articles.readArticle}</span>
                   <ArrowDir className="w-3.5 h-3.5" />
                 </div>
@@ -334,13 +351,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
               key={item.route}
               type="button"
               onClick={() => onNavigate(item.route)}
-              className="vaultix-glass vaultix-glass-hover rounded-xl p-4 flex items-center justify-between gap-2 text-xs font-semibold text-[#eef4ff] cursor-pointer"
+              className="vaultix-glass vaultix-glass-hover rounded-xl p-4 flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 cursor-pointer"
             >
               <span className="inline-flex items-center gap-2 truncate">
-                <Icon className="w-4 h-4 text-[#35d5e8] shrink-0" />
+                <Icon className="w-4 h-4 text-sky-600 shrink-0" />
                 <span className="truncate">{item.label}</span>
               </span>
-              <ArrowDir className="w-3.5 h-3.5 text-[#93a7c7] shrink-0" />
+              <ArrowDir className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             </button>
           );
         })}

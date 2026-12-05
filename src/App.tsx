@@ -8,10 +8,12 @@ import {
   Mail,
   Menu,
   ShieldCheck,
+  Wallet,
   X,
 } from 'lucide-react';
 import { HomeView } from './components/home/HomeView';
 import { DappCheckView } from './components/inspector/DappCheckView';
+import { WalletCheckerView } from './components/wallet/WalletCheckerView';
 import {
   CookieConsentBanner,
   persistCookieConsent,
@@ -27,6 +29,7 @@ import {
 import { PWAInstallButton } from './components/pwa/PWAInstallButton';
 import { LANGUAGE_OPTIONS, TRANSLATIONS, getLanguageMeta } from './i18n';
 import { getSharedLinkStrings } from './i18n/sharedLinkLabels';
+import { getWalletCheckerStrings } from './i18n/walletCheckerLabels';
 import type { AppRoute, SupportedLanguage } from './types/vaultix';
 
 const LANG_STORAGE_KEY = 'chainguard_inspector_lang';
@@ -46,6 +49,7 @@ function readInitialLanguage(): SupportedLanguage {
 const ROUTE_PATHS: Record<AppRoute, string> = {
   home: '/',
   security: '/security',
+  wallet: '/wallet',
   articles: '/articles',
   about: '/about',
   privacy: '/privacy',
@@ -65,6 +69,9 @@ function resolveRouteFromLocation(): AppRoute {
       case '/scanner':
       case '/dapp':
         return 'security';
+      case '/wallet':
+      case '/wallet-checker':
+        return 'wallet';
       case '/articles':
         return 'articles';
       case '/about':
@@ -85,12 +92,12 @@ function resolveRouteFromLocation(): AppRoute {
 
 function VaultixLogoMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
   const [imgFailed, setImgFailed] = useState(false);
-  const dim = size === 'sm' ? 'w-8 h-8 rounded-lg' : 'w-10 h-10 rounded-xl';
+  const dim = size === 'sm' ? 'w-8 h-8 rounded-lg' : 'w-9 h-9 rounded-lg';
 
   if (imgFailed) {
     return (
       <div
-        className={`${dim} shrink-0 border border-[#35d5e8]/40 bg-[#080d18] flex items-center justify-center text-[#35d5e8]`}
+        className={`${dim} shrink-0 border border-sky-200 bg-sky-50 flex items-center justify-center text-sky-700`}
       >
         <ShieldCheck className={size === 'sm' ? 'w-4 h-4' : 'w-5 h-5'} />
       </div>
@@ -103,7 +110,7 @@ function VaultixLogoMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
       alt="VAULTIX"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
-      className={`${dim} shrink-0 object-cover border border-[#35d5e8]/30 bg-[#080d18]`}
+      className={`${dim} shrink-0 object-cover border border-slate-200 bg-slate-900`}
     />
   );
 }
@@ -123,6 +130,7 @@ export default function App() {
 
   const vt = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const ls = getSharedLinkStrings(lang);
+  const ws = getWalletCheckerStrings(lang);
   const langMeta = getLanguageMeta(lang);
   const isRtl = langMeta.dir === 'rtl';
 
@@ -135,6 +143,35 @@ export default function App() {
       // ignore
     }
   }, [lang, langMeta.dir]);
+
+  useEffect(() => {
+    const routeTitles: Record<AppRoute, string> = {
+      home: `${vt.meta.brandName} — ${vt.hero.title}`,
+      security: `${ls.title} — ${vt.meta.brandName}`,
+      wallet: `${ws.title} — ${vt.meta.brandName}`,
+      articles: `${vt.articles.pageTitle} — ${vt.meta.brandName}`,
+      about: `${vt.pages.about.title} — ${vt.meta.brandName}`,
+      privacy: `${vt.pages.privacy.title} — ${vt.meta.brandName}`,
+      terms: `${vt.pages.terms.title} — ${vt.meta.brandName}`,
+      contact: `${vt.pages.contact.title} — ${vt.meta.brandName}`,
+    };
+    const routeDescriptions: Record<AppRoute, string> = {
+      home: ls.subtitle,
+      security: ls.subtitle,
+      wallet: ws.subtitle,
+      articles: vt.articles.pageSubtitle,
+      about: vt.pages.about.subtitle,
+      privacy: vt.pages.privacy.subtitle,
+      terms: vt.pages.terms.subtitle,
+      contact: vt.pages.contact.subtitle,
+    };
+
+    document.title = routeTitles[route] || `${vt.meta.brandName} — ${vt.hero.title}`;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) {
+      descMeta.setAttribute('content', routeDescriptions[route] || ls.subtitle);
+    }
+  }, [lang, route, vt, ls.title, ls.subtitle, ws.title, ws.subtitle]);
 
   useEffect(() => {
     if (cookieConsent) {
@@ -186,23 +223,24 @@ export default function App() {
     icon: React.ComponentType<{ className?: string }>;
   }> = [
     { key: 'home', label: vt.nav.home, icon: Home },
-    { key: 'security', label: ls.badgeTitle, icon: Link2 },
+    { key: 'security', label: ls.navTitle, icon: Link2 },
+    { key: 'wallet', label: ws.navTitle, icon: Wallet },
     { key: 'articles', label: vt.nav.articles, icon: BookOpen },
     { key: 'about', label: vt.nav.about, icon: Info },
     { key: 'contact', label: vt.footer.contact, icon: Mail },
   ];
 
   return (
-    <div className="min-h-screen flex flex-col text-[#eef4ff]">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-[#223149] bg-[#060913]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md print:hidden">
         <div className="max-w-[1380px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Brand Mark & Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 -ms-2 text-[#93a7c7] hover:text-[#eef4ff] cursor-pointer"
+              className="lg:hidden p-2 -ms-2 text-slate-600 hover:text-slate-900 cursor-pointer rounded-lg hover:bg-slate-100 transition-colors"
               aria-label={mobileMenuOpen ? vt.nav.menuClose : vt.nav.menuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -214,14 +252,14 @@ export default function App() {
               className="flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <VaultixLogoMark size="md" />
-              <span className="text-lg font-bold tracking-[0.06em] text-[#35d5e8]">
+              <span className="text-lg font-bold tracking-[0.06em] text-slate-900">
                 {vt.meta.brandName}
               </span>
             </button>
           </div>
 
           {/* Zone 2: Single-Line Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-2 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-1.5 text-sm font-medium">
             {primaryNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = route === item.key;
@@ -233,13 +271,13 @@ export default function App() {
                     if (item.key === 'articles') setSelectedArticleId(null);
                     navigateRoute(item.key);
                   }}
-                  className={`px-3.5 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  className={`px-3 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     isActive
-                      ? 'bg-[#1d4ed8] text-white'
-                      : 'text-[#c7d6ee] hover:text-white hover:bg-[#0d1526]'
+                      ? 'bg-sky-50 text-sky-700 border border-sky-200 font-semibold'
+                      : 'text-slate-600 border border-transparent hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-600' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -248,16 +286,16 @@ export default function App() {
 
           {/* Zone 3: Language Switcher & PWA Install */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#223149] bg-[#0a1020] px-2.5 h-9">
-              <Languages className="w-4 h-4 text-[#93a7c7] shrink-0" />
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-slate-300 px-2.5 h-9 transition-colors">
+              <Languages className="w-4 h-4 text-slate-500 shrink-0" />
               <select
                 aria-label={vt.nav.language}
                 value={lang}
                 onChange={(e) => handleLanguageChange(e.target.value as SupportedLanguage)}
-                className="bg-transparent text-xs font-medium text-[#eef4ff] focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-medium text-slate-800 focus:outline-none cursor-pointer"
               >
                 {LANGUAGE_OPTIONS.map((item) => (
-                  <option key={item.code} value={item.code} className="bg-[#0a1020] text-[#eef4ff]">
+                  <option key={item.code} value={item.code} className="bg-white text-slate-900">
                     {item.nativeName}
                   </option>
                 ))}
@@ -270,7 +308,7 @@ export default function App() {
 
         {/* Mobile Drawer Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#223149] bg-[#060913] px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-sm">
             {primaryNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = route === item.key;
@@ -282,13 +320,13 @@ export default function App() {
                     if (item.key === 'articles') setSelectedArticleId(null);
                     navigateRoute(item.key);
                   }}
-                  className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2.5 cursor-pointer ${
+                  className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2.5 cursor-pointer transition-colors ${
                     isActive
-                      ? 'bg-[#1d4ed8] text-white'
-                      : 'text-[#c7d6ee] hover:bg-[#0d1526]'
+                      ? 'bg-sky-50 text-sky-700 border border-sky-200 font-semibold'
+                      : 'text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-600' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -306,12 +344,15 @@ export default function App() {
             isRtl={isRtl}
             onQuickInspectUrl={openUrlScannerFor}
             onOpenScanner={() => navigateRoute('security')}
+            onOpenWalletChecker={() => navigateRoute('wallet')}
             onOpenArticle={openArticle}
             onNavigate={navigateRoute}
           />
         )}
 
         {route === 'security' && <DappCheckView lang={lang} initialUrl={sharedUrl} />}
+
+        {route === 'wallet' && <WalletCheckerView lang={lang} />}
 
         {route === 'articles' && (
           <ArticlesView vt={vt} isRtl={isRtl} initialArticleId={selectedArticleId} />
@@ -345,15 +386,15 @@ export default function App() {
       </main>
 
       {/* Clean Quiet Footer */}
-      <footer className="border-t border-[#223149] bg-[#060913]/95 mt-10">
-        <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#93a7c7]">
+      <footer className="border-t border-slate-200 bg-white mt-10 print:hidden">
+        <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <span className="font-bold text-[#35d5e8]">VAULTIX</span>
-            <span className="text-[#394b6b]" aria-hidden="true">
+            <span className="font-bold text-sky-700">{vt.meta.brandName}</span>
+            <span className="text-slate-300" aria-hidden="true">
               ·
             </span>
-            <span dir="ltr">{vt.footer.tagline}</span>
-            <span className="text-[#394b6b]" aria-hidden="true">
+            <span>{vt.footer.tagline}</span>
+            <span className="text-slate-300" aria-hidden="true">
               ·
             </span>
             <span>{vt.footer.nonCustodialNotice}</span>
@@ -363,35 +404,35 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateRoute('terms')}
-              className="hover:text-[#eef4ff] cursor-pointer"
+              className="hover:text-slate-900 cursor-pointer transition-colors"
             >
               {vt.footer.terms}
             </button>
             <button
               type="button"
               onClick={() => navigateRoute('privacy')}
-              className="hover:text-[#eef4ff] cursor-pointer"
+              className="hover:text-slate-900 cursor-pointer transition-colors"
             >
               {vt.footer.privacy}
             </button>
             <button
               type="button"
               onClick={() => navigateRoute('about')}
-              className="hover:text-[#eef4ff] cursor-pointer"
+              className="hover:text-slate-900 cursor-pointer transition-colors"
             >
               {vt.footer.about}
             </button>
             <button
               type="button"
               onClick={() => navigateRoute('contact')}
-              className="hover:text-[#eef4ff] cursor-pointer"
+              className="hover:text-slate-900 cursor-pointer transition-colors"
             >
               {vt.footer.contact}
             </button>
             <button
               type="button"
               onClick={() => setCookieBannerOpen(true)}
-              className="hover:text-[#eef4ff] cursor-pointer"
+              className="hover:text-slate-900 cursor-pointer transition-colors"
             >
               {vt.footer.cookieSettings}
             </button>

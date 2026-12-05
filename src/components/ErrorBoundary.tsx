@@ -1,8 +1,88 @@
 import React from 'react';
+import type { SupportedLanguage } from '../types/vaultix';
 
 interface ErrorBoundaryState {
   hasError: boolean;
   message: string;
+}
+
+const ERROR_COPY: Record<
+  SupportedLanguage,
+  { title: string; body: string; reload: string; fallbackMsg: string; dir: 'ltr' | 'rtl' }
+> = {
+  en: {
+    title: 'VAULTIX — Interface Recovery',
+    body: 'An unexpected rendering error occurred. Reload to restore the workspace.',
+    reload: 'Reload Interface',
+    fallbackMsg: 'Unexpected rendering error',
+    dir: 'ltr',
+  },
+  ar: {
+    title: 'VAULTIX — استعادة الواجهة',
+    body: 'حدث خطأ غير متوقع أثناء العرض. أعد تحميل الصفحة لاستعادة المساحة.',
+    reload: 'إعادة تحميل الواجهة',
+    fallbackMsg: 'خطأ غير متوقع أثناء العرض',
+    dir: 'rtl',
+  },
+  fr: {
+    title: 'VAULTIX — Récupération de l’interface',
+    body: 'Une erreur d’affichage inattendue s’est produite. Rechargez pour restaurer l’espace.',
+    reload: 'Recharger l’interface',
+    fallbackMsg: 'Erreur d’affichage inattendue',
+    dir: 'ltr',
+  },
+  es: {
+    title: 'VAULTIX — Recuperación de la interfaz',
+    body: 'Se produjo un error inesperado al mostrar la página. Recarga para restaurarla.',
+    reload: 'Recargar interfaz',
+    fallbackMsg: 'Error inesperado al mostrar la página',
+    dir: 'ltr',
+  },
+  tr: {
+    title: 'VAULTIX — Arayüz Kurtarma',
+    body: 'Beklenmeyen bir görüntüleme hatası oluştu. Sayfayı yeniden yükleyin.',
+    reload: 'Arayüzü Yenile',
+    fallbackMsg: 'Beklenmeyen görüntüleme hatası',
+    dir: 'ltr',
+  },
+  de: {
+    title: 'VAULTIX — Oberflächenwiederherstellung',
+    body: 'Ein unerwarteter Darstellungsfehler ist aufgetreten. Laden Sie die Seite neu.',
+    reload: 'Oberfläche neu laden',
+    fallbackMsg: 'Unerwarteter Darstellungsfehler',
+    dir: 'ltr',
+  },
+  ru: {
+    title: 'VAULTIX — Восстановление интерфейса',
+    body: 'Произошла непредвиденная ошибка отображения. Перезагрузите страницу.',
+    reload: 'Перезагрузить',
+    fallbackMsg: 'Непредвиденная ошибка отображения',
+    dir: 'ltr',
+  },
+  hi: {
+    title: 'VAULTIX — इंटरफ़ेस रिकवरी',
+    body: 'अप्रत्याशित रेंडरिंग त्रुटि हुई। कार्यक्षेत्र पुनर्स्थापित करने के लिए रीलोड करें।',
+    reload: 'रीलोड करें',
+    fallbackMsg: 'अप्रत्याशित त्रुटि',
+    dir: 'ltr',
+  },
+  zh: {
+    title: 'VAULTIX — 界面恢复',
+    body: '发生意外渲染错误。请重新加载页面以恢复工作区。',
+    reload: '重新加载界面',
+    fallbackMsg: '意外渲染错误',
+    dir: 'ltr',
+  },
+};
+
+function getStoredLang(): SupportedLanguage {
+  try {
+    const val = localStorage.getItem('chainguard_inspector_lang') as SupportedLanguage | null;
+    if (val && val in ERROR_COPY) return val;
+  } catch {
+    // ignore storage denial
+  }
+  return 'en';
 }
 
 export class ErrorBoundary extends React.Component<
@@ -17,7 +97,7 @@ export class ErrorBoundary extends React.Component<
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return {
       hasError: true,
-      message: error?.message || 'Unexpected rendering error',
+      message: error?.message || '',
     };
   }
 
@@ -27,24 +107,27 @@ export class ErrorBoundary extends React.Component<
 
   override render() {
     if (this.state.hasError) {
+      const copy = ERROR_COPY[getStoredLang()];
       return (
-        <div className="min-h-screen bg-[#080d18] text-[#edf3ff] flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-lg border border-[#633044] bg-[#101827] p-6 space-y-4">
-            <div className="text-sm font-semibold text-[#ff6f7d]">
-              VAULTIX — Interface Recovery
-            </div>
-            <p className="text-xs text-[#91a2bd] leading-relaxed">
-              An unexpected rendering error occurred. Reload to restore the workspace.
-            </p>
-            <div className="p-3 rounded-md bg-[#080d18] border border-[#223149] font-mono text-[11px] text-[#d7e2f2] break-all">
-              {this.state.message}
+        <div
+          dir={copy.dir}
+          className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6"
+        >
+          <div className="max-w-md w-full rounded-xl border border-red-200 bg-white shadow-sm p-6 space-y-4">
+            <div className="text-sm font-semibold text-red-700">{copy.title}</div>
+            <p className="text-xs text-slate-600 leading-relaxed">{copy.body}</p>
+            <div
+              dir="ltr"
+              className="p-3 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[11px] text-slate-700 break-all"
+            >
+              {this.state.message || copy.fallbackMsg}
             </div>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 rounded-md text-xs font-semibold bg-[#35d5e8] text-[#080d18] hover:bg-[#5ce0f0] cursor-pointer"
+              className="px-4 py-2 rounded-lg text-xs font-semibold bg-sky-600 text-white hover:bg-sky-700 cursor-pointer transition-colors"
             >
-              Reload Interface
+              {copy.reload}
             </button>
           </div>
         </div>

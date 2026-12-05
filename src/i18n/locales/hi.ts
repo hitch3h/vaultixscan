@@ -3,7 +3,7 @@ import type { VaultixTranslations } from '../types';
 export const hi: VaultixTranslations = {
   meta: {
     brandName: 'VAULTIX',
-    slogan: 'Stay Ahead of Digital Threats.',
+    slogan: 'डिजिटल खतरों से हमेशा एक कदम आगे रहें।',
     languageName: 'हिन्दी',
     directionLabel: 'LTR',
   },
@@ -82,7 +82,7 @@ export const hi: VaultixTranslations = {
     adSlotBody: 'यह गैर-दखलअंदाज़ी स्थान सत्यापित साझेदार घोषणाओं के लिए आरक्षित है और सुरक्षा जांच बटनों व परिणामों से पूरी तरह अलग रखा गया है।',
   },
   footer: {
-    tagline: 'Stay Ahead of Digital Threats.',
+    tagline: 'डिजिटल खतरों से हमेशा एक कदम आगे रहें।',
     privacy: 'गोपनीयता नीति',
     terms: 'उपयोग की शर्तें',
     about: 'हमारे बारे में',
