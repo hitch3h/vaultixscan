@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-
-User-agent: Mediapartners-Google
-Allow: /
-
-Sitemap: https://vaultixscan.online/sitemap.xml
