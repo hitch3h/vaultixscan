@@ -1,6 +1,0 @@
-{
-  "name": "Lost Crypto Recovery AI",
-  "description": "Scientific, cryptographic, and AI-powered blockchain intelligence platform for analyzing lost digital assets and managing multi-chain recovery operations.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
