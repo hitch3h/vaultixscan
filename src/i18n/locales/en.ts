@@ -473,41 +473,34 @@ export const en: VaultixTranslations = {
     },
     privacy: {
       title: 'Privacy Policy',
-      subtitle: 'How VAULTIX (VaultixScan.online) handles browser storage, security lookups, optional accounts, and Google AdSense cookies.',
+      subtitle: 'How VAULTIX (VaultixScan.online) handles browser-local security checks, data privacy, and Google AdSense cookies.',
       lastUpdated: 'Effective Date: December 2026 · Domain: https://vaultixscan.online · Contact: hitch3h@gmail.com',
       sections: [
         {
-          heading: '1. Platform Scope & Privacy-First Processing',
-          body: 'VAULTIX (VaultixScan.online) provides free read-only wallet diagnostics, browser-local link scanning, and global market prices. We never ask for, collect, or store recovery seed phrases or private keys. Checked links in the Link & Website Security Scanner remain locally inside your browser without being saved to our servers. Optional authenticated accounts and VAULTIX PRO watchlist alerts store only account identifiers, alert rules, and subscription status.',
+          heading: '1. What Data We Collect',
+          body: 'We do NOT collect private keys, seed phrases, or wallet passwords. The Link Scanner and Wallet Checker run 100% directly inside your browser—we do NOT store your scanned links or wallet addresses on our server because there is no backend server. We use only Google AdSense cookies for advertising/basic analytics and essential browser storage for your selected language (chainguard_inspector_lang) and cookie consent choice (vaultix_cookie_consent_v1).',
         },
         {
-          heading: '2. Cookies & Local Browser Storage',
-          body: 'Essential local storage keys store your selected language (chainguard_inspector_lang), favorite assets (vaultix_market_favorites), local session identifier (chainguard_inspector_session_key), and your cookie consent choice (vaultix_cookie_consent_v1). You can clear browser storage at any time via your browser settings.',
+          heading: '2. Google AdSense & Advertising Cookies',
+          body: 'This site uses Google AdSense to show ads and keep our security tools free. Google and its partners use cookies to show personalized ads based on your interests and your previous visits to this site and other websites. Google may collect your IP address, browser type, and pages visited for ad personalization and ad measurement. You can opt out of personalized ads at https://www.google.com/settings/ads and https://www.google.com/ads/preferences, and you can accept or reject advertising cookies anytime using our cookie banner (Essential Only / Accept All) or the Cookie Settings link in the footer.',
         },
         {
-          heading: '3. Google AdSense & Third-Party Advertising Cookies',
-          body: 'To keep core security scanners free worldwide, VaultixScan.online may display third-party advertisements served through Google AdSense. Third-party vendors, including Google, use cookies (such as DoubleClick and advertising preference cookies) to serve ads based on a user’s prior visits to VaultixScan.online or other websites on the Internet. Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites across the Internet.',
+          heading: '3. Direct Public Blockchain & Threat Lookups',
+          body: 'When you run a check in your browser, your browser directly queries public third-party security lists or public blockchain RPC/explorer nodes (such as OpenPhish, ScamSniffer, GoPlus, Cloudflare DoH, IANA RDAP, LlamaRPC, Binance Smart Chain RPC, Polygon RPC, Blockstream, and TronScan) with no intermediate VaultixScan server.',
         },
         {
-          heading: '4. Consent Controls & Opting Out of Personalized Ads',
-          body: 'You may choose Essential Only or Accept All using our cookie banner or the Cookie Settings link in the footer at any time. Users may also opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or opt out of participating third-party vendors’ use of cookies for personalized advertising at https://optout.aboutads.info.',
+          heading: '4. Your Rights (GDPR / EEA / UK / CCPA) & Contact',
+          body: 'Visitors in the European Economic Area, United Kingdom, Switzerland, California, and worldwide can change or withdraw advertising cookie consent anytime via Cookie Settings, clear local browser storage, or contact hitch3h@gmail.com with privacy questions.',
         },
         {
-          heading: '5. External Public Data, Authentication & Payment Providers',
-          body: 'When scanning blockchain addresses or loading market feeds, requests query third-party public APIs (PublicNode, Blockscout, Mempool.space, TronGrid, GoPlus Labs, CoinGecko, Binance, Gold-API, DIA Data, Frankfurter). If you voluntarily sign in or subscribe to VAULTIX PRO, Firebase Authentication and Stripe handle authentication and payment processing under their own respective privacy policies; we never store raw payment card numbers.',
-        },
-        {
-          heading: '6. Regional Rights (GDPR / EEA / UK / CCPA) & Data Requests',
-          body: 'Visitors in the European Economic Area, United Kingdom, Switzerland, California, and worldwide have the right to withdraw advertising consent, request access to optional account records, or request account and watchlist deletion by emailing hitch3h@gmail.com.',
-        },
-        {
-          heading: '7. Children’s Privacy & Policy Updates',
-          body: 'VaultixScan.online is not intended for children under the age of 13 (or 16 where required by regional law) and does not knowingly collect personal information from minors. Any updates to this policy will be posted on this page with an updated effective date.',
+          heading: '5. Children’s Privacy & Policy Updates',
+          body: 'VaultixScan.online is not intended for children under the age of 13 (or 16 where required by regional law) and does not knowingly collect personal information from minors. Updates to this policy will be posted on this page with an updated effective date.',
         },
       ],
       resourcesTitle: 'Advertising & Privacy Opt-Out Resources',
       resources: [
-        { label: 'Google Ads Settings (Manage Ad Personalization)', url: 'https://adssettings.google.com' },
+        { label: 'Google Ads Settings (google.com/settings/ads)', url: 'https://www.google.com/settings/ads' },
+        { label: 'Google Ad Preferences (google.com/ads/preferences)', url: 'https://www.google.com/ads/preferences' },
         { label: 'How Google Uses Information from Partner Sites', url: 'https://policies.google.com/technologies/partner-sites' },
         { label: 'DAA WebChoices / AboutAds Opt-Out', url: 'https://optout.aboutads.info' },
       ],

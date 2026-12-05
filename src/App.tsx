@@ -110,7 +110,7 @@ function VaultixLogoMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
       alt="VAULTIX"
       referrerPolicy="no-referrer"
       onError={() => setImgFailed(true)}
-      className={`${dim} shrink-0 object-cover border border-slate-200 bg-slate-900`}
+      className={`${dim} shrink-0 object-cover border border-slate-600/80 bg-slate-900`}
     />
   );
 }
@@ -231,16 +231,16 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#e4ebf5] text-slate-900">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md print:hidden">
+      <header className="sticky top-0 z-40 border-b border-slate-700/80 bg-[#0f1b2e]/95 text-slate-100 backdrop-blur-md shadow-sm print:hidden">
         <div className="max-w-[1380px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Brand Mark & Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 -ms-2 text-slate-600 hover:text-slate-900 cursor-pointer rounded-lg hover:bg-slate-100 transition-colors"
+              className="lg:hidden p-2 -ms-2 text-slate-300 hover:text-white cursor-pointer rounded-lg hover:bg-slate-800 transition-colors"
               aria-label={mobileMenuOpen ? vt.nav.menuClose : vt.nav.menuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -252,7 +252,7 @@ export default function App() {
               className="flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
             >
               <VaultixLogoMark size="md" />
-              <span className="text-lg font-bold tracking-[0.06em] text-slate-900">
+              <span className="text-lg font-bold tracking-[0.06em] text-white">
                 {vt.meta.brandName}
               </span>
             </button>
@@ -273,11 +273,11 @@ export default function App() {
                   }}
                   className={`px-3 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     isActive
-                      ? 'bg-sky-50 text-sky-700 border border-sky-200 font-semibold'
-                      : 'text-slate-600 border border-transparent hover:text-slate-900 hover:bg-slate-100'
+                      ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40 font-semibold'
+                      : 'text-slate-300 border border-transparent hover:text-white hover:bg-slate-800/80'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-600' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-300' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -286,16 +286,16 @@ export default function App() {
 
           {/* Zone 3: Language Switcher & PWA Install */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-slate-300 px-2.5 h-9 transition-colors">
-              <Languages className="w-4 h-4 text-slate-500 shrink-0" />
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 hover:border-slate-500 px-2.5 h-9 transition-colors">
+              <Languages className="w-4 h-4 text-sky-300 shrink-0" />
               <select
                 aria-label={vt.nav.language}
                 value={lang}
                 onChange={(e) => handleLanguageChange(e.target.value as SupportedLanguage)}
-                className="bg-transparent text-xs font-medium text-slate-800 focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-medium text-slate-100 focus:outline-none cursor-pointer"
               >
                 {LANGUAGE_OPTIONS.map((item) => (
-                  <option key={item.code} value={item.code} className="bg-white text-slate-900">
+                  <option key={item.code} value={item.code} className="bg-slate-900 text-slate-100">
                     {item.nativeName}
                   </option>
                 ))}
@@ -308,7 +308,7 @@ export default function App() {
 
         {/* Mobile Drawer Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-sm">
+          <div className="lg:hidden border-t border-slate-800 bg-[#132238] px-4 py-3 space-y-1 shadow-md">
             {primaryNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = route === item.key;
@@ -322,11 +322,11 @@ export default function App() {
                   }}
                   className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2.5 cursor-pointer transition-colors ${
                     isActive
-                      ? 'bg-sky-50 text-sky-700 border border-sky-200 font-semibold'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40 font-semibold'
+                      : 'text-slate-200 hover:bg-slate-800'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-600' : 'text-slate-400'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-300' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
                 </button>
               );
@@ -386,15 +386,15 @@ export default function App() {
       </main>
 
       {/* Clean Quiet Footer */}
-      <footer className="border-t border-slate-200 bg-white mt-10 print:hidden">
-        <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="border-t border-slate-800 bg-[#0f1b2e] text-slate-300 mt-10 print:hidden">
+        <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-300">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <span className="font-bold text-sky-700">{vt.meta.brandName}</span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="font-bold text-sky-400">{vt.meta.brandName}</span>
+            <span className="text-slate-600" aria-hidden="true">
               ·
             </span>
             <span>{vt.footer.tagline}</span>
-            <span className="text-slate-300" aria-hidden="true">
+            <span className="text-slate-600" aria-hidden="true">
               ·
             </span>
             <span>{vt.footer.nonCustodialNotice}</span>
@@ -404,35 +404,35 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateRoute('terms')}
-              className="hover:text-slate-900 cursor-pointer transition-colors"
+              className="hover:text-white cursor-pointer transition-colors"
             >
               {vt.footer.terms}
             </button>
             <button
               type="button"
               onClick={() => navigateRoute('privacy')}
-              className="hover:text-slate-900 cursor-pointer transition-colors"
+              className="hover:text-white cursor-pointer transition-colors"
             >
               {vt.footer.privacy}
             </button>
             <button
               type="button"
               onClick={() => navigateRoute('about')}
-              className="hover:text-slate-900 cursor-pointer transition-colors"
+              className="hover:text-white cursor-pointer transition-colors"
             >
               {vt.footer.about}
             </button>
             <button
               type="button"
               onClick={() => navigateRoute('contact')}
-              className="hover:text-slate-900 cursor-pointer transition-colors"
+              className="hover:text-white cursor-pointer transition-colors"
             >
               {vt.footer.contact}
             </button>
             <button
               type="button"
               onClick={() => setCookieBannerOpen(true)}
-              className="hover:text-slate-900 cursor-pointer transition-colors"
+              className="hover:text-white cursor-pointer transition-colors"
             >
               {vt.footer.cookieSettings}
             </button>

@@ -473,41 +473,34 @@ export const fr: VaultixTranslations = {
     },
     privacy: {
       title: 'Politique de confidentialité',
-      subtitle: 'Comment VAULTIX (VaultixScan.online) gère le stockage local, les analyses, les comptes optionnels et les cookies Google AdSense.',
+      subtitle: 'Comment VAULTIX (VaultixScan.online) gère les vérifications locales, la protection des données et les cookies Google AdSense.',
       lastUpdated: 'Date d’effet : décembre 2026 · Domaine : https://vaultixscan.online · Contact : hitch3h@gmail.com',
       sections: [
         {
-          heading: '1. Portée de la plateforme et protection des données',
-          body: 'VAULTIX (VaultixScan.online) propose gratuitement des diagnostics de portefeuilles en lecture seule, un scanner d’URL local dans le navigateur et les cours mondiaux. Nous ne demandons ni ne stockons jamais de phrases secrètes ou clés privées. Les liens vérifiés dans le scanner d’URL restent sur votre navigateur. Les comptes optionnels et abonnements VAULTIX PRO enregistrent uniquement l’identifiant du compte, les règles d’alerte et le statut d’abonnement.',
+          heading: '1. Quelles données nous collectons',
+          body: 'Nous ne collectons JAMAIS de clés privées, phrases secrètes (seed phrases) ni mots de passe de portefeuille. Le scanner de liens et le vérificateur de portefeuille fonctionnent entièrement dans votre navigateur ; nous ne stockons pas vos adresses ou liens sur notre serveur (il n’existe aucun serveur). Nous utilisons uniquement les cookies Google AdSense pour les annonces et analyses de base, ainsi que le stockage local essentiel pour votre langue (chainguard_inspector_lang) et votre choix de cookies (vaultix_cookie_consent_v1).',
         },
         {
-          heading: '2. Cookies et stockage local du navigateur',
-          body: 'Le stockage local essentiel mémorise votre langue (chainguard_inspector_lang), vos actifs favoris (vaultix_market_favorites), votre identifiant de session local (chainguard_inspector_session_key) et votre choix de consentement (vaultix_cookie_consent_v1). Vous pouvez effacer ces données à tout moment dans votre navigateur.',
+          heading: '2. Google AdSense et cookies publicitaires',
+          body: 'Ce site utilise Google AdSense pour afficher des publicités et garder nos outils gratuits. Google et ses partenaires utilisent des cookies pour diffuser des annonces personnalisées en fonction de vos centres d’intérêt et de vos visites sur ce site et d’autres sites. Google peut collecter votre adresse IP, le type de navigateur et les pages visitées pour la personnalisation et la mesure des annonces. Vous pouvez désactiver la publicité personnalisée sur https://www.google.com/settings/ads et https://www.google.com/ads/preferences, et accepter ou refuser les cookies publicitaires à tout moment depuis la bannière (Essentiels uniquement / Tout accepter) ou via « Paramètres des cookies » en pied de page.',
         },
         {
-          heading: '3. Google AdSense et cookies publicitaires tiers',
-          body: 'Pour financer gratuitement nos outils de sécurité, VaultixScan.online peut afficher des annonces diffusées par Google AdSense. Des fournisseurs tiers, dont Google, utilisent des cookies (notamment les cookies DoubleClick) pour diffuser des annonces en fonction des visites antérieures de l’utilisateur sur VaultixScan.online ou sur d’autres sites Web. L’utilisation de cookies publicitaires par Google permet à Google et à ses partenaires d’afficher des annonces adaptées à votre navigation.',
+          heading: '3. Requêtes publiques directes depuis le navigateur',
+          body: 'Lors d’une vérification, votre navigateur interroge directement les listes publiques de sécurité et nœuds RPC/explorateurs publics (OpenPhish, ScamSniffer, GoPlus, Cloudflare DoH, IANA RDAP, LlamaRPC, BSC RPC, Polygon RPC, Blockstream, TronScan) sans serveur intermédiaire.',
         },
         {
-          heading: '4. Gestion du consentement et désactivation des annonces personnalisées',
-          body: 'Vous pouvez sélectionner « Essentiels uniquement » ou « Tout accepter » via la bannière ou via le lien « Paramètres des cookies » en pied de page. Vous pouvez également désactiver la publicité personnalisée via les Paramètres des annonces Google (https://adssettings.google.com) ou sur https://optout.aboutads.info.',
+          heading: '4. Vos droits (RGPD / EEE / Royaume-Uni / CCPA)',
+          body: 'Les visiteurs de l’EEE, du Royaume-Uni, de Suisse, de Californie et du monde entier peuvent retirer ou modifier leur consentement publicitaire à tout moment via les Paramètres des cookies, effacer le stockage du navigateur ou écrire à hitch3h@gmail.com.',
         },
         {
-          heading: '5. Sources publiques externes, authentification et paiement',
-          body: 'Les vérifications d’adresses et les cotations interrogent des API publiques externes (PublicNode, Blockscout, Mempool.space, TronGrid, GoPlus Labs, CoinGecko, Binance, Gold-API, DIA Data, Frankfurter). En cas de connexion volontaire ou d’abonnement VAULTIX PRO, Firebase Authentication et Stripe traitent l’authentification et le paiement selon leurs propres politiques de confidentialité ; nous ne stockons aucun numéro de carte bancaire.',
-        },
-        {
-          heading: '6. Vos droits (RGPD / Royaume-Uni / CCPA) et suppression',
-          body: 'Les utilisateurs de l’EEE, du Royaume-Uni, de Suisse, de Californie et du monde entier peuvent retirer leur consentement publicitaire ou demander l’accès et la suppression de leurs données de compte optionnel en écrivant à hitch3h@gmail.com.',
-        },
-        {
-          heading: '7. Mineurs et mises à jour de la politique',
+          heading: '5. Mineurs et mises à jour de la politique',
           body: 'VaultixScan.online ne s’adresse pas aux enfants de moins de 13 ans (ou 16 ans selon la loi applicable) et ne collecte pas sciemment leurs données. Toute modification sera publiée sur cette page avec sa date de mise à jour.',
         },
       ],
       resourcesTitle: 'Ressources de gestion publicitaire et confidentialité',
       resources: [
-        { label: 'Paramètres des annonces Google', url: 'https://adssettings.google.com' },
+        { label: 'Paramètres des annonces Google (google.com/settings/ads)', url: 'https://www.google.com/settings/ads' },
+        { label: 'Préférences publicitaires Google (google.com/ads/preferences)', url: 'https://www.google.com/ads/preferences' },
         { label: 'Utilisation des données par Google sur les sites partenaires', url: 'https://policies.google.com/technologies/partner-sites' },
         { label: 'Désactivation DAA / AboutAds', url: 'https://optout.aboutads.info' },
       ],

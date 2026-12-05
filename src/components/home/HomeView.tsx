@@ -82,8 +82,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Hero Banner in Clean Bright Clair Surface */}
-      <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      {/* Hero Banner in Balanced Slate-Pearl Surface */}
+      <section className="relative overflow-hidden rounded-2xl border border-slate-300/90 bg-gradient-to-br from-[#fafcff] via-[#f2f6fc] to-[#e9f0fa] shadow-md">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center space-y-5 z-10">
             <div className="space-y-2.5">
@@ -188,7 +188,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Right/End Framed Visual Panel */}
-          <div className="lg:col-span-5 p-4 lg:p-5 flex items-stretch bg-slate-50/70 border-t lg:border-t-0 lg:border-s border-slate-200">
+          <div className="lg:col-span-5 p-4 lg:p-5 flex items-stretch bg-[#e8eef7]/80 border-t lg:border-t-0 lg:border-s border-slate-300/80">
             <div className="relative w-full min-h-[220px] lg:min-h-[320px] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-xs">
               <img
                 src={heroShieldArt}
@@ -231,7 +231,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1"
+                className="rounded-xl border border-slate-200/90 bg-[#edf2f8] p-3.5 space-y-1"
               >
                 <div className="font-semibold text-slate-900 flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0" />
@@ -271,7 +271,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {vt.security.safetyBannerBody}
             </p>
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1.5 text-xs">
+            <div className="rounded-xl border border-slate-200/90 bg-[#edf2f8] p-3.5 space-y-1.5 text-xs">
               <div className="font-semibold text-slate-900">{ls.privacyNoticeTitle}</div>
               <p className="text-slate-600 leading-relaxed">{ls.privacyNoticeBody}</p>
             </div>

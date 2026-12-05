@@ -26,19 +26,19 @@ export function persistCookieConsent(choice: CookieConsentChoice): void {
   }
 
   try {
-    type AdsByGoogleQueue = unknown[] & { requestNonPersonalizedAds?: number };
+    type AdsByGoogleQueue = unknown[] & {
+      requestNonPersonalizedAds?: number;
+      pauseAdRequests?: number;
+    };
     const win = window as Window & {
       adsbygoogle?: AdsByGoogleQueue;
       __vaultixAdConsent?: CookieConsentChoice;
     };
     win.__vaultixAdConsent = choice;
-    if (choice === 'essential') {
-      const queue: AdsByGoogleQueue = win.adsbygoogle || [];
-      queue.requestNonPersonalizedAds = 1;
-      win.adsbygoogle = queue;
-    } else if (win.adsbygoogle) {
-      win.adsbygoogle.requestNonPersonalizedAds = 0;
-    }
+    const queue: AdsByGoogleQueue = win.adsbygoogle || [];
+    queue.requestNonPersonalizedAds = choice === 'essential' ? 1 : 0;
+    queue.pauseAdRequests = 0;
+    win.adsbygoogle = queue;
   } catch {
     // ignore global assignment issues
   }

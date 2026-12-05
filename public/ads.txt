@@ -1,4 +1,1 @@
-# Google AdSense Authorized Digital Sellers (ads.txt) for https://vaultixscan.online
-# Once Google AdSense issues your real Publisher ID, uncomment the line below
-# and replace pub-0000000000000000 with your actual 16-digit Google AdSense Publisher ID:
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-9245242586718358, DIRECT, f08c47fec0942fa0

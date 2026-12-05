@@ -473,41 +473,34 @@ export const tr: VaultixTranslations = {
     },
     privacy: {
       title: 'Gizlilik Politikası',
-      subtitle: 'VAULTIX (VaultixScan.online) yerel depolama, güvenlik sorguları, isteğe bağlı hesaplar ve Google AdSense çerezlerini nasıl yönetir.',
+      subtitle: 'VAULTIX (VaultixScan.online) tarayıcı içi güvenlik kontrollerini, veri gizliliğini ve Google AdSense çerezlerini nasıl yönetir.',
       lastUpdated: 'Yürürlük Tarihi: Aralık 2026 · Alan Adı: https://vaultixscan.online · İletişim: hitch3h@gmail.com',
       sections: [
         {
-          heading: '1. Platform Kapsamı ve Gizlilik Önceliği',
-          body: 'VAULTIX (VaultixScan.online) ücretsiz salt okunur cüzdan incelemesi, tarayıcı içi bağlantı taraması ve küresel piyasa verileri sunar. Asla kurtarma cümlesi veya özel anahtar istemez ve saklamayız. Bağlantı tarayıcısında denetlenen URL’ler sunucularımıza kaydedilmez. İsteğe bağlı hesaplar ve VAULTIX PRO abonelikleri yalnızca hesap kimliğini, izleme tercihlerini ve abonelik durumunu tutar.',
+          heading: '1. Hangi Verileri Topluyoruz',
+          body: 'Özel anahtarları, kurtarma cümlelerini (seed phrases) veya cüzdan şifrelerini ASLA toplamıyoruz. Bağlantı Tarayıcı ve Cüzdan Denetleyicisi tamamen tarayıcınızda çalışır; sunucumuz olmadığı için adreslerinizi veya bağlantılarınızı sunucumuzda saklamıyoruz. Yalnızca reklam ve temel analiz için Google AdSense çerezlerini ve seçtiğiniz dil (chainguard_inspector_lang) ile çerez onay tercihinizi (vaultix_cookie_consent_v1) saklamak üzere temel tarayıcı depolamasını kullanıyoruz.',
         },
         {
-          heading: '2. Çerezler ve Yerel Tarayıcı Depolaması',
-          body: 'Temel yerel depolama anahtarları seçilen dili (chainguard_inspector_lang), favori varlıkları (vaultix_market_favorites), yerel oturum kimliğini (chainguard_inspector_session_key) ve çerez onay tercihinizi (vaultix_cookie_consent_v1) saklar. İstediğiniz zaman tarayıcı ayarlarından silebilirsiniz.',
+          heading: '2. Google AdSense ve Reklam Çerezleri',
+          body: 'Bu site, reklam göstermek ve güvenlik araçlarımızı ücretsiz tutmak için Google AdSense kullanır. Google ve iş ortakları, ilgi alanlarınıza ve bu site ile diğer sitelere yaptığınız ziyaretlere dayalı kişiselleştirilmiş reklamlar göstermek için çerezleri kullanır. Google, reklam kişiselleştirme ve ölçüm amacıyla IP adresinizi, tarayıcı türünüzü ve ziyaret ettiğiniz sayfaları toplayabilir. Kişiselleştirilmiş reklamlardan https://www.google.com/settings/ads ve https://www.google.com/ads/preferences adreslerinden çıkabilir, çerez bildiriminden (Yalnızca Temel / Tümünü Kabul Et) veya alt bilgideki «Çerez Ayarları» bağlantısından reklam çerezlerini kabul edebilir veya reddedebilirsiniz.',
         },
         {
-          heading: '3. Google AdSense ve Üçüncü Taraf Reklam Çerezleri',
-          body: 'Temel güvenlik araçlarını ücretsiz sunabilmek için VaultixScan.online üzerinde Google AdSense reklamları gösterilebilir. Google dahil üçüncü taraf satıcılar, kullanıcının VaultixScan.online veya internetteki diğer sitelere yaptığı önceki ziyaretlere dayalı reklam sunmak için çerezler (DoubleClick çerezleri gibi) kullanır. Google’ın reklam çerezlerini kullanması, kendisinin ve iş ortaklarının kullanıcılara ziyaretlerine göre reklam göstermesini sağlar.',
+          heading: '3. Doğrudan Herkese Açık Blokzincir ve Tehdit Kontrolleri',
+          body: 'Tarayıcınızda bir kontrol başlattığınızda tarayıcınız arada hiçbir VaultixScan sunucusu olmadan doğrudan herkese açık güvenlik listelerine ve RPC/keşif düğümlerine (OpenPhish, ScamSniffer, GoPlus, Cloudflare DoH, IANA RDAP, LlamaRPC, BSC RPC, Polygon RPC, Blockstream ve TronScan) bağlanır.',
         },
         {
-          heading: '4. Onay Yönetimi ve Kişiselleştirilmiş Reklamlardan Çıkış',
-          body: 'Onay bildiriminden veya alt bilgideki Çerez Ayarları bağlantısından istediğiniz zaman "Yalnızca Temel" ya da "Tümünü Kabul Et" seçeneğini belirleyebilirsiniz. Ayrıca Google Reklam Ayarları (https://adssettings.google.com) veya https://optout.aboutads.info üzerinden kişiselleştirilmiş reklamlardan çıkabilirsiniz.',
+          heading: '4. Haklarınız (GDPR / AEA / İngiltere / CCPA) ve İletişim',
+          body: 'AEA, Birleşik Krallık, İsviçre, Kaliforniya ve tüm dünyadaki ziyaretçiler Çerez Ayarları üzerinden reklam onayını istedikleri zaman değiştirebilir veya geri çekebilir, yerel tarayıcı depolamasını temizleyebilir ya da gizlilik soruları için hitch3h@gmail.com adresine yazabilir.',
         },
         {
-          heading: '5. Harici Veri Sağlayıcılar, Kimlik Doğrulama ve Ödeme',
-          body: 'Blokzincir veya piyasa verileri sorgulanırken PublicNode, Blockscout, Mempool.space, TronGrid, GoPlus Labs, CoinGecko, Binance, Gold-API, DIA Data ve Frankfurter gibi açık API’ler kullanılır. Gönüllü oturum açma veya VAULTIX PRO aboneliğinde kimlik doğrulama ve ödeme işlemleri kendi gizlilik politikaları çerçevesinde Firebase Authentication ve Stripe tarafından yürütülür; kart numaraları tarafımızca saklanmaz.',
-        },
-        {
-          heading: '6. Bölgesel Haklar (GDPR / İngiltere / CCPA) ve Silme Talepleri',
-          body: 'AEA, Birleşik Krallık, İsviçre, Kaliforniya ve tüm dünyadaki kullanıcılar reklam onayını geri çekebilir veya hitch3h@gmail.com adresine yazarak isteğe bağlı hesap verilerine erişim ya da silme talebinde bulunabilir.',
-        },
-        {
-          heading: '7. Çocukların Gizliliği ve Güncellemeler',
+          heading: '5. Çocukların Gizliliği ve Güncellemeler',
           body: 'VaultixScan.online 13 yaş (veya yerel yasalara göre 16 yaş) altındaki çocuklara yönelik değildir ve bilerek kişisel veri toplamaz. Politika güncellemeleri yürürlük tarihi yenilenerek bu sayfada yayımlanır.',
         },
       ],
       resourcesTitle: 'Reklam ve Gizlilik Kontrol Bağlantıları',
       resources: [
-        { label: 'Google Reklam Ayarları', url: 'https://adssettings.google.com' },
+        { label: 'Google Reklam Ayarları (google.com/settings/ads)', url: 'https://www.google.com/settings/ads' },
+        { label: 'Google Reklam Tercihleri (google.com/ads/preferences)', url: 'https://www.google.com/ads/preferences' },
         { label: 'Google’ın İş Ortağı Sitelerinden Verileri Kullanımı', url: 'https://policies.google.com/technologies/partner-sites' },
         { label: 'DAA / AboutAds Reklam Çıkışı', url: 'https://optout.aboutads.info' },
       ],

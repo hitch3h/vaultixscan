@@ -18,7 +18,7 @@ export const PWAInstallButton: React.FC<{ lang: SupportedLanguage }> = ({ lang }
       <button
         type="button"
         onClick={() => void install()}
-        className="h-9 px-3 rounded-lg border border-sky-200 bg-sky-50 text-xs font-semibold text-sky-700 hover:bg-sky-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+        className="h-9 px-3 rounded-lg border border-sky-400/40 bg-sky-500/20 text-xs font-semibold text-sky-200 hover:bg-sky-500/30 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
       >
         <Download className="w-3.5 h-3.5 shrink-0" />
         <span className="hidden sm:inline">{ps.installApp}</span>
@@ -32,7 +32,7 @@ export const PWAInstallButton: React.FC<{ lang: SupportedLanguage }> = ({ lang }
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="h-9 px-3 rounded-lg border border-sky-200 bg-sky-50 text-xs font-semibold text-sky-700 hover:bg-sky-100 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+          className="h-9 px-3 rounded-lg border border-sky-400/40 bg-sky-500/20 text-xs font-semibold text-sky-200 hover:bg-sky-500/30 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
         >
           <Download className="w-3.5 h-3.5 shrink-0" />
           <span className="hidden sm:inline">{ps.installIos}</span>

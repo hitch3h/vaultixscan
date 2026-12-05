@@ -473,41 +473,34 @@ export const de: VaultixTranslations = {
     },
     privacy: {
       title: 'Datenschutzrichtlinie',
-      subtitle: 'Wie VAULTIX (VaultixScan.online) Browser-Speicher, Prüfungen, optionale Konten und Google AdSense-Cookies verarbeitet.',
+      subtitle: 'Wie VAULTIX (VaultixScan.online) browserbasierte Prüfungen, Datenschutz und Google AdSense-Cookies handhabt.',
       lastUpdated: 'Stand: Dezember 2026 · Domain: https://vaultixscan.online · Kontakt: hitch3h@gmail.com',
       sections: [
         {
-          heading: '1. Plattformumfang & datenschutzfreundliche Verarbeitung',
-          body: 'VAULTIX (VaultixScan.online) bietet kostenlose schreibgeschützte Wallet-Analysen, lokale Link-Prüfungen und globale Marktkurse. Wir fragen niemals nach Seed-Phrasen oder privaten Schlüsseln. Im Link-Scanner geprüfte URLs verlassen Ihren Browser nicht Richtung unserer Server. Optionale Konten und VAULTIX PRO Abonnements speichern lediglich Kontokennung, Überwachungsregeln und Abostatus.',
+          heading: '1. Welche Daten wir erfassen',
+          body: 'Wir erfassen KEINE privaten Schlüssel, Seed-Phrasen oder Wallet-Passwörter. Sowohl der Link-Scanner als auch der Wallet-Checker laufen vollständig in Ihrem Browser – wir speichern Ihre geprüften Links oder Wallet-Adressen nicht auf unserem Server, da es keinen Backend-Server gibt. Wir verwenden lediglich Google AdSense-Cookies für Werbung und Basisanalysen sowie essenziellen Browser-Speicher für Ihre Sprache (chainguard_inspector_lang) und Cookie-Einwilligung (vaultix_cookie_consent_v1).',
         },
         {
-          heading: '2. Cookies & lokaler Browser-Speicher',
-          body: 'Essenzielle LocalStorage-Einträge sichern Sprachauswahl (chainguard_inspector_lang), Markt-Favoriten (vaultix_market_favorites), lokale Sitzungs-ID (chainguard_inspector_session_key) und Ihre Cookie-Einwilligung (vaultix_cookie_consent_v1). Diese Daten können jederzeit im Browser gelöscht werden.',
+          heading: '2. Google AdSense & Werbe-Cookies',
+          body: 'Diese Website nutzt Google AdSense, um Anzeigen einzublenden und unsere Sicherheitstools kostenlos anzubieten. Google und seine Partner verwenden Cookies, um personalisierte Werbung basierend auf Ihren Interessen und Besuchen auf dieser und anderen Websites auszuspielen. Google kann IP-Adresse, Browsertyp und besuchte Seiten zur Anzeigenpersonalisierung und -messung erfassen. Sie können personalisierte Werbung unter https://www.google.com/settings/ads und https://www.google.com/ads/preferences deaktivieren und Werbe-Cookies jederzeit über unser Cookie-Banner („Nur essenzielle“ / „Alle akzeptieren“) oder über „Cookie-Einstellungen“ in der Fußzeile annehmen oder ablehnen.',
         },
         {
-          heading: '3. Google AdSense & Werbe-Cookies von Drittanbietern',
-          body: 'Um unsere Sicherheitsfunktionen weltweit kostenlos zu halten, kann VaultixScan.online Anzeigen über Google AdSense einblenden. Drittanbieter einschließlich Google verwenden Cookies (wie DoubleClick-Cookies), um Anzeigen basierend auf vorherigen Besuchen auf VaultixScan.online oder anderen Websites im Internet auszuspielen. Durch den Einsatz von Werbe-Cookies können Google und Partner passende Anzeigen bereitstellen.',
+          heading: '3. Direkte öffentliche Abfragen aus dem Browser',
+          body: 'Bei jeder Prüfung fragt Ihr Browser direkt öffentliche Sicherheitslisten und öffentliche Blockchain-RPCs bzw. Explorer (OpenPhish, ScamSniffer, GoPlus, Cloudflare DoH, IANA RDAP, LlamaRPC, BSC RPC, Polygon RPC, Blockstream und TronScan) ohne Zwischenserver ab.',
         },
         {
-          heading: '4. Einwilligungsverwaltung & Widerspruch gegen personalisierte Werbung',
-          body: 'Sie können jederzeit über das Banner oder über „Cookie-Einstellungen“ in der Fußzeile „Nur essenzielle“ oder „Alle akzeptieren“ wählen. Zudem lässt sich personalisierte Werbung über die Google-Anzeigeneinstellungen (https://adssettings.google.com) oder über https://optout.aboutads.info deaktivieren.',
+          heading: '4. Ihre Rechte (DSGVO / EWR / UK / CCPA)',
+          body: 'Besucher aus dem EWR, Großbritannien, der Schweiz, Kalifornien und weltweit können ihre Werbe-Einwilligung jederzeit über die Cookie-Einstellungen ändern oder widerrufen, den lokalen Browser-Speicher löschen oder sich an hitch3h@gmail.com wenden.',
         },
         {
-          heading: '5. Externe öffentliche APIs, Authentifizierung & Zahlung',
-          body: 'Für Blockchain- und Kursdaten werden öffentliche APIs abgefragt (PublicNode, Blockscout, Mempool.space, TronGrid, GoPlus Labs, CoinGecko, Binance, Gold-API, DIA Data, Frankfurter). Bei freiwilliger Anmeldung oder VAULTIX PRO Buchung verarbeiten Firebase Authentication und Stripe die Anmeldung bzw. Zahlung gemäß ihren eigenen Datenschutzrichtlinien; wir speichern keine Kartennummern.',
-        },
-        {
-          heading: '6. Ihre Rechte (DSGVO / UK / CCPA) & Löschung',
-          body: 'Besucher aus dem EWR, Großbritannien, der Schweiz, Kalifornien und weltweit können ihre Einwilligung widerrufen sowie Auskunft oder Löschung optionaler Kontodaten per E-Mail an hitch3h@gmail.com anfordern.',
-        },
-        {
-          heading: '7. Jugendschutz & Aktualisierungen',
+          heading: '5. Jugendschutz & Aktualisierungen',
           body: 'VaultixScan.online richtet sich nicht an Kinder unter 13 Jahren (bzw. 16 Jahren gemäß lokalem Recht) und erhebt wissentlich keine Daten Minderjähriger. Aktualisierungen erscheinen hier mit neuem Stand.',
         },
       ],
       resourcesTitle: 'Links zu Anzeigen- & Datenschutzeinstellungen',
       resources: [
-        { label: 'Google Anzeigeneinstellungen', url: 'https://adssettings.google.com' },
+        { label: 'Google Anzeigeneinstellungen (google.com/settings/ads)', url: 'https://www.google.com/settings/ads' },
+        { label: 'Google Anzeigenpräferenzen (google.com/ads/preferences)', url: 'https://www.google.com/ads/preferences' },
         { label: 'Wie Google Daten von Partner-Websites nutzt', url: 'https://policies.google.com/technologies/partner-sites' },
         { label: 'DAA / AboutAds Opt-Out', url: 'https://optout.aboutads.info' },
       ],

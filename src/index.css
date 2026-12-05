@@ -3,10 +3,10 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #f8fafc;
-    --bg-surface: #ffffff;
-    --bg-subtle: #f1f5f9;
-    --border-hairline: #e2e8f0;
+    --bg-canvas: #e4ebf5;
+    --bg-surface: #f8fafd;
+    --bg-subtle: #edf2f8;
+    --border-hairline: #cbd5e1;
     --text-primary: #0f172a;
     --text-secondary: #334155;
     --text-muted: #64748b;
@@ -19,7 +19,7 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #f8fafc;
+    background-color: #e4ebf5;
     color: #0f172a;
     min-height: 100%;
     overflow-x: hidden;
@@ -29,9 +29,9 @@
     html,
     body {
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.07) 0%, transparent 38%),
-        radial-gradient(circle at 88% 4%, rgba(37, 99, 235, 0.05) 0%, transparent 36%);
-      background-color: #f8fafc;
+        radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(30, 64, 175, 0.08) 0%, transparent 38%);
+      background-color: #e4ebf5;
       background-attachment: fixed;
     }
   }
@@ -53,9 +53,9 @@
 }
 
 .vaultix-glass {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  background-color: #f9fbfd;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.09), 0 1px 3px 0 rgba(15, 23, 42, 0.05);
 }
 
 .vaultix-glass-hover {
@@ -65,8 +65,8 @@
 }
 
 .vaultix-glass-hover:hover {
-  border-color: #38bdf8;
-  box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.16);
+  border-color: #0284c7;
+  box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.24);
   transform: translateY(-1px);
 }
 
@@ -76,14 +76,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #dce4f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #94a3b8;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #64748b;
 }

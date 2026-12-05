@@ -473,41 +473,34 @@ export const zh: VaultixTranslations = {
     },
     privacy: {
       title: '隐私政策',
-      subtitle: 'VAULTIX (VaultixScan.online) 如何处理本地存储、安全查询、可选账号及 Google AdSense Cookie。',
+      subtitle: 'VAULTIX (VaultixScan.online) 如何处理纯浏览器本地检测、数据隐私及 Google AdSense Cookie。',
       lastUpdated: '生效日期：2026 年 12 月 · 域名：https://vaultixscan.online · 联系邮箱：hitch3h@gmail.com',
       sections: [
         {
-          heading: '1. 平台范围与隐私优先处理',
-          body: 'VAULTIX (VaultixScan.online) 提供免费的只读钱包诊断、浏览器本地网址检测及全球行情查看。我们绝不索取、收集或存储助记词或私钥。在网址安全检测器中检查的链接仅在本地处理，不会保存至我们的服务器。仅在自愿注册使用 VAULTIX PRO 监控时，系统会保存账号标识、监控规则与订阅状态。',
+          heading: '1. 我们收集哪些数据',
+          body: '我们绝不收集私钥、助记词（Seed Phrases）或钱包密码。链接安全检测和钱包检查 100% 在您的浏览器本地运行——由于本网站没有后端服务器，我们不会在服务器上存储您的检测链接或钱包地址。我们仅使用 Google AdSense Cookie 用于广告展示与基础分析，并使用必要的浏览器本地存储保存您的界面语言（chainguard_inspector_lang）与 Cookie 同意选择（vaultix_cookie_consent_v1）。',
         },
         {
-          heading: '2. Cookie 与浏览器本地存储',
-          body: '必要的 LocalStorage 键用于保存您的界面语言（chainguard_inspector_lang）、自选资产（vaultix_market_favorites）、本地会话标识（chainguard_inspector_session_key）以及您的 Cookie 同意选择（vaultix_cookie_consent_v1）。您可随时在浏览器设置中清除。',
+          heading: '2. Google AdSense 与广告 Cookie',
+          body: '本网站使用 Google AdSense 展示广告以维持安全工具免费开放。Google 及其合作伙伴会使用 Cookie，根据您的兴趣以及您对本网站和其他网站的访问记录向您展示个性化广告。Google 可能会收集您的 IP 地址、浏览器类型及访问页面，用于广告个性化与效果统计。您可以随时访问 https://www.google.com/settings/ads 和 https://www.google.com/ads/preferences 退订个性化广告，也可通过 Cookie 横幅（仅必要项 / 全部接受）或页脚的“Cookie 设置”随时接受或拒绝广告 Cookie。',
         },
         {
-          heading: '3. Google AdSense 与第三方广告 Cookie',
-          body: '为保证核心安全工具面向全球免费开放，VaultixScan.online 可能会展示由 Google AdSense 提供的广告。包括 Google 在内的第三方供应商会使用 Cookie（如 DoubleClick Cookie），根据用户此前访问 VaultixScan.online 或互联网上其他网站的记录投放广告，从而展示相关性更高的广告内容。',
+          heading: '3. 浏览器直连公开节点与威胁库',
+          body: '在浏览器中执行检测时，您的浏览器会直接查询公开安全名单及公开区块链 RPC/浏览器节点（如 OpenPhish、ScamSniffer、GoPlus、Cloudflare DoH、IANA RDAP、LlamaRPC、BSC RPC、Polygon RPC、Blockstream 与 TronScan），不经过任何 VaultixScan 中转服务器。',
         },
         {
-          heading: '4. 同意控制与退订个性化广告',
-          body: '您可随时通过横幅或页脚的“Cookie 设置”选择“仅必要项”或“全部接受”。您也可以访问 Google 广告设置（https://adssettings.google.com）或 https://optout.aboutads.info 选择关闭个性化广告。',
+          heading: '4. 您的权利（GDPR / 欧洲经济区 / 英国 / CCPA）',
+          body: '欧洲经济区、英国、瑞士、加利福尼亚及全球访客均可随时通过“Cookie 设置”撤回或更改广告授权、清除浏览器本地存储，或发送邮件至 hitch3h@gmail.com 咨询隐私事宜。',
         },
         {
-          heading: '5. 外部公开数据源、身份认证与支付服务商',
-          body: '查询链上地址或行情数据时，系统会向公开第三方 API（PublicNode、Blockscout、Mempool.space、TronGrid、GoPlus Labs、CoinGecko、Binance、Gold-API、DIA Data、Frankfurter）发起请求。若您自愿登录或订阅 VAULTIX PRO，身份认证与支付分别由 Firebase Authentication 和 Stripe 依据各自隐私政策处理，我们绝不保存原始银行卡号。',
-        },
-        {
-          heading: '6. 地区隐私权利（GDPR / 英国 / CCPA）与删除请求',
-          body: '欧洲经济区、英国、瑞士、加利福尼亚及全球用户均有权随时撤回广告授权，或发邮件至 hitch3h@gmail.com 请求查询或删除可选账号及监控数据。',
-        },
-        {
-          heading: '7. 未成年人隐私与政策更新',
+          heading: '5. 未成年人隐私与政策更新',
           body: 'VaultixScan.online 不面向 13 周岁（或当地法律规定的 16 周岁）以下未成年人，亦不会故意收集其个人信息。若本政策有更新，将在本页发布并更新生效日期。',
         },
       ],
       resourcesTitle: '广告与隐私控制资源',
       resources: [
-        { label: 'Google 广告设置（管理个性化广告）', url: 'https://adssettings.google.com' },
+        { label: 'Google 广告设置 (google.com/settings/ads)', url: 'https://www.google.com/settings/ads' },
+        { label: 'Google 广告偏好设置 (google.com/ads/preferences)', url: 'https://www.google.com/ads/preferences' },
         { label: 'Google 如何在合作网站中使用数据', url: 'https://policies.google.com/technologies/partner-sites' },
         { label: 'DAA / AboutAds 退订工具', url: 'https://optout.aboutads.info' },
       ],

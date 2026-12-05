@@ -9,7 +9,7 @@
       content="VAULTIX (VaultixScan.online) — Free privacy-first browser link & dApp URL security scanner with phishing detection and digital safety guides."
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#0f1b2e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -34,7 +34,23 @@
       content="Verify suspicious links, inspect dApp domains, and read practical security guides directly in your browser — free and privacy-first."
     />
     <meta name="twitter:image" content="https://vaultixscan.online/assets/vaultix-logo.png" />
-    <!-- Google AdSense: paste your AdSense publisher script or google-adsense-account meta tag below after approval -->
+    <script>
+      try {
+        var c = localStorage.getItem('vaultix_cookie_consent_v1');
+        window.adsbygoogle = window.adsbygoogle || [];
+        if (c === 'all') {
+          window.adsbygoogle.requestNonPersonalizedAds = 0;
+          window.adsbygoogle.pauseAdRequests = 0;
+        } else if (c === 'essential') {
+          window.adsbygoogle.requestNonPersonalizedAds = 1;
+          window.adsbygoogle.pauseAdRequests = 0;
+        } else {
+          window.adsbygoogle.requestNonPersonalizedAds = 1;
+          window.adsbygoogle.pauseAdRequests = 1;
+        }
+      } catch (e) {}
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9245242586718358" crossorigin="anonymous"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,7 +75,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
+  <body class="bg-[#e4ebf5] text-slate-900 antialiased selection:bg-sky-200 selection:text-sky-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
