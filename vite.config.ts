@@ -1,12 +1,34 @@
+import fs from 'node:fs';
+import path from 'path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+
+function serveStaticZipPlugin(): Plugin {
+  return {
+    name: 'serve-vaultix-static-zip',
+    configureServer(server) {
+      server.middlewares.use('/vaultixscan-static.zip', (_req, res, next) => {
+        const zipPath = path.resolve(import.meta.dirname, 'vaultixscan-static.zip');
+        if (!fs.existsSync(zipPath)) {
+          next();
+          return;
+        }
+        const stat = fs.statSync(zipPath);
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Content-Length', String(stat.size));
+        res.setHeader('Content-Disposition', 'attachment; filename="vaultixscan-static.zip"');
+        fs.createReadStream(zipPath).pipe(res);
+      });
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
     plugins: [
+      serveStaticZipPlugin(),
       react(),
       tailwindcss(),
       VitePWA({
@@ -26,7 +48,7 @@ export default defineConfig(() => {
           name: 'VAULTIX — Stay Ahead of Digital Threats.',
           short_name: 'VaultixScan',
           description:
-            'Free global platform combining digital wallet & URL security tools with real-time global market prices.',
+            'Free global browser-based link & dApp URL security scanner with phishing detection and safety guides.',
           theme_color: '#060913',
           background_color: '#060913',
           display: 'standalone',
@@ -63,11 +85,10 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [
-            /^\/api\//,
-            /^\/ws/,
             /^\/ads\.txt$/,
             /^\/robots\.txt$/,
             /^\/sitemap\.xml$/,
+            /^\/vaultixscan-static\.zip$/,
           ],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,woff,woff2}'],
           runtimeCaching: [
@@ -115,6 +136,7 @@ export default defineConfig(() => {
     server: {
       port: 3000,
       host: '0.0.0.0',
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},

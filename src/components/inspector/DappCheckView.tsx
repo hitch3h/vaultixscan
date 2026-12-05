@@ -15,8 +15,8 @@ import {
   ShieldCheck,
   ShieldQuestion,
 } from 'lucide-react';
+import { TRANSLATIONS } from '../../i18n';
 import { getSharedLinkStrings } from '../../i18n/sharedLinkLabels';
-import { getInspectorTranslations } from '../../i18n/translations';
 import {
   LinkValidationError,
   scanLinkClientSide,
@@ -24,7 +24,7 @@ import {
   type LinkVerdict,
   type ScanProgressUpdate,
 } from '../../services/clientLinkScanner';
-import type { SupportedLanguage } from '../../types/inspector';
+import type { SupportedLanguage } from '../../types/vaultix';
 
 interface Props {
   lang: SupportedLanguage;
@@ -77,7 +77,7 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
   const [copied, setCopied] = useState(false);
 
   const ls = getSharedLinkStrings(lang);
-  const severityLabels = getInspectorTranslations(lang).severity;
+  const severityLabels = (TRANSLATIONS[lang] || TRANSLATIONS.en).security.severity;
 
   const runCheck = async (targetInput?: string) => {
     const clean = (targetInput ?? urlInput).trim();
@@ -122,7 +122,9 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
 
   const handleCopyReport = async () => {
     if (!report) return;
-    const verdictMeta = ls.verdicts[report.verdict];
+    const reasons = Array.isArray(report.reasons) ? report.reasons : [];
+    const providers = Array.isArray(report.providers) ? report.providers : [];
+    const verdictMeta = ls.verdicts[report.verdict] || ls.verdicts.UNKNOWN;
     const lines = [
       '=== VAULTIX — Link & Website Security Scanner ===',
       `${ls.reportFields.siteOrDomain}: ${report.finalHostname}`,
@@ -137,14 +139,14 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
       `${ls.reportFields.scanDateTime}: ${new Date(report.checkedAt).toLocaleString()}`,
       '',
       `${ls.reportFields.reasonsHeading}:`,
-      ...(report.reasons.length > 0
-        ? report.reasons.map(
+      ...(reasons.length > 0
+        ? reasons.map(
             (r, i) => `  ${i + 1}. [${r.source}] ${ls.reasonTitles[r.code] || r.code} — ${r.detail}`
           )
         : [`  - ${ls.reportFields.noThreatReasonsNote}`]),
       '',
       `${ls.reportFields.sourcesHeading}:`,
-      ...report.providers.map(
+      ...providers.map(
         (p) => `  - ${p.name}: ${ls.providerStatuses[p.status]} (${p.detail})`
       ),
     ];
@@ -282,7 +284,11 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
       )}
 
       {/* Complete Security Report */}
-      {!loading && report && (
+      {!loading && report && (() => {
+        const reportReasons = Array.isArray(report.reasons) ? report.reasons : [];
+        const reportProviders = Array.isArray(report.providers) ? report.providers : [];
+        const reportDnsRecords = Array.isArray(report.dnsRecords) ? report.dnsRecords : [];
+        return (
         <>
           {/* Verdict Banner & Primary Report Metadata */}
           <section
@@ -361,7 +367,7 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
               <div className="p-3 rounded-lg bg-[#060913] border border-[#223149] space-y-1">
                 <div className="text-[#6f84a6]">{ls.reportFields.domainAgeLabel}</div>
                 <div className="text-[#eef4ff]">
-                  {report.domainAge.status === 'available' && report.domainAge.ageDays !== null ? (
+                  {report.domainAge?.status === 'available' && report.domainAge?.ageDays !== null ? (
                     <span>
                       <span className="font-mono tabular-nums text-[#35d5e8]">
                         {report.domainAge.ageDays} {ls.reportFields.daysOldSuffix}
@@ -376,7 +382,7 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
                       )}
                     </span>
                   ) : (
-                    <span className="text-[#93a7c7]">{report.domainAge.note}</span>
+                    <span className="text-[#93a7c7]">{report.domainAge?.note || '—'}</span>
                   )}
                 </div>
               </div>
@@ -416,18 +422,18 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
                   <span>{ls.reportFields.reasonsHeading}</span>
                 </h2>
                 <span className="font-mono text-xs text-[#93a7c7] tabular-nums">
-                  {report.reasons.length}
+                  {reportReasons.length}
                 </span>
               </div>
 
               <div className="divide-y divide-[#223149]">
-                {report.reasons.length === 0 ? (
+                {reportReasons.length === 0 ? (
                   <div className="p-5 text-xs text-[#35d49a] flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>{ls.reportFields.noThreatReasonsNote}</span>
                   </div>
                 ) : (
-                  report.reasons.map((r, idx) => (
+                  reportReasons.map((r, idx) => (
                     <div key={`${r.code}-${idx}`} className="p-4 md:px-5 space-y-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
                         <span
@@ -476,9 +482,9 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
                   </span>
                 </div>
 
-                {report.dnsRecords.length > 0 ? (
+                {reportDnsRecords.length > 0 ? (
                   <div className="font-mono text-[11px] text-[#eef4ff] flex flex-wrap gap-1.5 pt-1" dir="ltr">
-                    {report.dnsRecords.map((rec) => (
+                    {reportDnsRecords.map((rec) => (
                       <span
                         key={rec}
                         className="px-2 py-0.5 rounded bg-[#0d1526] border border-[#223149]"
@@ -504,12 +510,12 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
                 <span>{ls.reportFields.sourcesHeading}</span>
               </h2>
               <span className="font-mono text-xs text-[#93a7c7] tabular-nums">
-                {report.providers.length}
+                {reportProviders.length}
               </span>
             </div>
 
             <div className="divide-y divide-[#223149]">
-              {report.providers.map((p) => (
+              {reportProviders.map((p) => (
                 <div
                   key={p.id}
                   className="p-4 md:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
@@ -539,7 +545,8 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
             </div>
           </section>
         </>
-      )}
+        );
+      })()}
 
       {/* Privacy & Third-Party Disclosure Panel */}
       <section className="rounded-xl border border-[#223149] bg-[#0a1020]/70 p-4 md:p-5 flex items-start gap-3 text-xs text-[#93a7c7] leading-relaxed">

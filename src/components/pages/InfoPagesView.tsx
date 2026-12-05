@@ -11,12 +11,17 @@ import {
 } from 'lucide-react';
 import type { VaultixTranslations } from '../../i18n/types';
 
-export const ArticlesView: React.FC<{ vt: VaultixTranslations; isRtl: boolean }> = ({
-  vt,
-  isRtl,
-}) => {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = vt.articles.items.find((a) => a.id === selectedId) || null;
+export const ArticlesView: React.FC<{
+  vt: VaultixTranslations;
+  isRtl: boolean;
+  initialArticleId?: string | null;
+}> = ({ vt, isRtl, initialArticleId = null }) => {
+  const [selectedId, setSelectedId] = useState<string | null>(initialArticleId);
+  React.useEffect(() => {
+    setSelectedId(initialArticleId ?? null);
+  }, [initialArticleId]);
+  const articleItems = Array.isArray(vt?.articles?.items) ? vt.articles.items : [];
+  const selected = articleItems.find((a) => a.id === selectedId) || null;
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
   if (selected) {
@@ -45,14 +50,14 @@ export const ArticlesView: React.FC<{ vt: VaultixTranslations; isRtl: boolean }>
             {selected.title}
           </h1>
           <div className="space-y-4 text-sm md:text-base text-[#c7d6ee] leading-relaxed">
-            {selected.paragraphs.map((p, idx) => (
+            {(Array.isArray(selected.paragraphs) ? selected.paragraphs : []).map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
           </div>
           <div className="pt-4 border-t border-[#223149] space-y-2.5">
             <h2 className="text-sm font-semibold text-[#35d5e8]">{vt.articles.keyTakeaways}</h2>
             <ul className="space-y-2 text-sm text-[#eef4ff]">
-              {selected.takeaways.map((tk, i) => (
+              {(Array.isArray(selected.takeaways) ? selected.takeaways : []).map((tk, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{tk}</span>
@@ -76,7 +81,7 @@ export const ArticlesView: React.FC<{ vt: VaultixTranslations; isRtl: boolean }>
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {vt.articles.items.map((item) => (
+        {articleItems.map((item) => (
           <article
             key={item.id}
             onClick={() => setSelectedId(item.id)}
@@ -130,7 +135,7 @@ export const AboutView: React.FC<{ vt: VaultixTranslations }> = ({ vt }) => (
     <section className="vaultix-glass rounded-2xl p-6 space-y-3">
       <h2 className="text-base font-bold text-[#eef4ff]">{vt.pages.about.sourcesTitle}</h2>
       <ul className="space-y-2 text-sm text-[#c7d6ee]">
-        {vt.pages.about.sourcesList.map((src, i) => (
+        {(Array.isArray(vt?.pages?.about?.sourcesList) ? vt.pages.about.sourcesList : []).map((src, i) => (
           <li key={i} className="flex items-start gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#35d5e8] shrink-0 mt-0.5" />
             <span>{src}</span>
@@ -188,14 +193,14 @@ export const LegalPageView: React.FC<{
       </div>
     </section>
     <div className="space-y-4">
-      {sections.map((sec, idx) => (
+      {(Array.isArray(sections) ? sections : []).map((sec, idx) => (
         <section key={idx} className="vaultix-glass rounded-2xl p-6 space-y-2">
           <h2 className="text-base font-bold text-[#eef4ff]">{sec.heading}</h2>
           <p className="text-sm text-[#c7d6ee] leading-relaxed">{sec.body}</p>
         </section>
       ))}
     </div>
-    {resources && resources.length > 0 && (
+    {Array.isArray(resources) && resources.length > 0 && (
       <section className="vaultix-glass rounded-2xl p-6 space-y-3">
         {resourcesTitle && (
           <h2 className="text-base font-bold text-[#eef4ff]">{resourcesTitle}</h2>
@@ -247,7 +252,7 @@ export const ContactView: React.FC<{ vt: VaultixTranslations }> = ({ vt }) => (
       <div className="space-y-2 pt-2">
         <h2 className="text-sm font-bold text-[#eef4ff]">{vt.pages.contact.scopeTitle}</h2>
         <ul className="space-y-1.5 text-sm text-[#93a7c7]">
-          {vt.pages.contact.scopeItems.map((item, idx) => (
+          {(Array.isArray(vt?.pages?.contact?.scopeItems) ? vt.pages.contact.scopeItems : []).map((item, idx) => (
             <li key={idx}>• {item}</li>
           ))}
         </ul>

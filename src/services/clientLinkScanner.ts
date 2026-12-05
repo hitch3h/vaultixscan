@@ -502,9 +502,15 @@ async function getMetaMaskConfig(): Promise<{
     blacklist?: string[];
     fuzzylist?: string[];
   };
-  const whitelist = new Set((json.whitelist || []).map((s) => s.toLowerCase()));
-  const blacklist = new Set((json.blacklist || []).map((s) => s.toLowerCase()));
-  const fuzzylist = (json.fuzzylist || []).map((s) => s.toLowerCase());
+  const whitelist = new Set(
+    (Array.isArray(json?.whitelist) ? json.whitelist : []).map((s) => String(s).toLowerCase())
+  );
+  const blacklist = new Set(
+    (Array.isArray(json?.blacklist) ? json.blacklist : []).map((s) => String(s).toLowerCase())
+  );
+  const fuzzylist = (Array.isArray(json?.fuzzylist) ? json.fuzzylist : []).map((s) =>
+    String(s).toLowerCase()
+  );
   feedCache.metamask = { fetchedAt: now, whitelist, blacklist, fuzzylist };
   return feedCache.metamask;
 }
@@ -613,15 +619,15 @@ async function resolveDnsDoh(hostname: string): Promise<{
         : {};
       const mxJson = mxRes.ok ? ((await mxRes.json()) as { Answer?: Array<{ data?: string }> }) : {};
 
-      if (aJson.Status === 3) sawNxdomainOrEmpty = true;
-      for (const ans of aJson.Answer || []) {
-        if (ans.data) records.push(`A: ${ans.data}`);
+      if (aJson?.Status === 3) sawNxdomainOrEmpty = true;
+      for (const ans of Array.isArray(aJson?.Answer) ? aJson.Answer : []) {
+        if (ans?.data) records.push(`A: ${ans.data}`);
       }
-      for (const ans of aaaaJson.Answer || []) {
-        if (ans.data) records.push(`AAAA: ${ans.data}`);
+      for (const ans of Array.isArray(aaaaJson?.Answer) ? aaaaJson.Answer : []) {
+        if (ans?.data) records.push(`AAAA: ${ans.data}`);
       }
-      for (const ans of mxJson.Answer || []) {
-        if (ans.data) records.push(`MX: ${ans.data}`);
+      for (const ans of Array.isArray(mxJson?.Answer) ? mxJson.Answer : []) {
+        if (ans?.data) records.push(`MX: ${ans.data}`);
       }
       if (records.length === 0) sawNxdomainOrEmpty = true;
       break;
@@ -662,13 +668,15 @@ async function getIanaRdapTldMap(): Promise<Map<string, string>> {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = (await res.json()) as { services?: Array<[string[], string[]]> };
   const tldMap = new Map<string, string>();
-  for (const entry of data.services || []) {
+  for (const entry of Array.isArray(data?.services) ? data.services : []) {
+    if (!Array.isArray(entry) || entry.length < 2) continue;
     const [tlds, urls] = entry;
-    const httpsUrl = urls.find((u) => u.startsWith('https://')) || urls[0];
-    if (!httpsUrl) continue;
+    if (!Array.isArray(tlds) || !Array.isArray(urls)) continue;
+    const httpsUrl = urls.find((u) => typeof u === 'string' && u.startsWith('https://')) || urls[0];
+    if (!httpsUrl || typeof httpsUrl !== 'string') continue;
     const normalizedBase = httpsUrl.endsWith('/') ? httpsUrl : `${httpsUrl}/`;
     for (const tld of tlds) {
-      tldMap.set(tld.toLowerCase(), normalizedBase);
+      if (typeof tld === 'string') tldMap.set(tld.toLowerCase(), normalizedBase);
     }
   }
   feedCache.ianaRdap = { fetchedAt: now, tldMap };
@@ -736,12 +744,17 @@ async function lookupDomainAgeRdap(apexDomain: string): Promise<DomainAgeResult>
       }>;
     };
 
-    const regEvent = (rdap.events || []).find((e) => e.eventAction === 'registration');
-    const registrarEntity = (rdap.entities || []).find((ent) =>
-      ent.roles?.includes('registrar')
+    const eventsList = Array.isArray(rdap?.events) ? rdap.events : [];
+    const entitiesList = Array.isArray(rdap?.entities) ? rdap.entities : [];
+    const regEvent = eventsList.find((e) => e?.eventAction === 'registration');
+    const registrarEntity = entitiesList.find(
+      (ent) => Array.isArray(ent?.roles) && ent.roles.includes('registrar')
     );
     let registrar: string | null = null;
-    const fnProp = registrarEntity?.vcardArray?.[1]?.find((p) => p[0] === 'fn');
+    const vcardRows = Array.isArray(registrarEntity?.vcardArray?.[1])
+      ? registrarEntity.vcardArray[1]
+      : [];
+    const fnProp = vcardRows.find((p) => Array.isArray(p) && p[0] === 'fn');
     if (fnProp && typeof fnProp[3] === 'string') {
       registrar = fnProp[3];
     }

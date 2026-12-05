@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 import { getPwaStrings } from '../../i18n/pwaStrings';
-import type { SupportedLanguage } from '../../types/inspector';
+import type { SupportedLanguage } from '../../types/vaultix';
 
 export const PWAInstallButton: React.FC<{ lang: SupportedLanguage }> = ({ lang }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();

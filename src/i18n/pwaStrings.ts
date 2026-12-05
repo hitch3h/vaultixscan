@@ -1,4 +1,4 @@
-import type { SupportedLanguage } from '../types/inspector';
+import type { SupportedLanguage } from '../types/vaultix';
 
 export interface PwaStrings {
   installApp: string;

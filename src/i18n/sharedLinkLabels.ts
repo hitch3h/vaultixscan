@@ -4,7 +4,7 @@ import type {
   LinkVerdict,
   ScanStageId,
 } from '../services/clientLinkScanner';
-import type { SupportedLanguage } from '../types/inspector';
+import type { SupportedLanguage } from '../types/vaultix';
 
 export interface SharedLinkScannerStrings {
   badgeTitle: string;
