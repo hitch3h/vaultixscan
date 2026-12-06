@@ -286,16 +286,16 @@ export default function App() {
 
           {/* Zone 3: Language Switcher & PWA Install */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 hover:border-slate-500 px-2.5 h-9 transition-colors">
-              <Languages className="w-4 h-4 text-sky-300 shrink-0" />
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:border-sky-400 px-2.5 h-9 shadow-xs transition-colors">
+              <Languages className="w-4 h-4 text-sky-700 shrink-0" />
               <select
                 aria-label={vt.nav.language}
                 value={lang}
                 onChange={(e) => handleLanguageChange(e.target.value as SupportedLanguage)}
-                className="bg-transparent text-xs font-medium text-slate-100 focus:outline-none cursor-pointer"
+                className="bg-white text-xs font-semibold text-slate-900 focus:outline-none cursor-pointer"
               >
                 {LANGUAGE_OPTIONS.map((item) => (
-                  <option key={item.code} value={item.code} className="bg-slate-900 text-slate-100">
+                  <option key={item.code} value={item.code} className="bg-white text-slate-900">
                     {item.nativeName}
                   </option>
                 ))}
