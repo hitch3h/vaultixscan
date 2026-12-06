@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import heroShieldArt from '../../assets/images/vaultix_hero_shield_1796371997930.jpg';
 import { getSharedLinkStrings } from '../../i18n/sharedLinkLabels';
+import { getTrustSignalsStrings } from '../../i18n/trustSignalsLabels';
 import { getWalletCheckerStrings } from '../../i18n/walletCheckerLabels';
 import type { VaultixTranslations } from '../../i18n/types';
 import type { AppRoute, SupportedLanguage } from '../../types/vaultix';
@@ -45,6 +46,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const [quickInput, setQuickInput] = useState('');
   const ls = getSharedLinkStrings(lang);
   const ws = getWalletCheckerStrings(lang);
+  const ts = getTrustSignalsStrings(lang);
   const ArrowDir = isRtl ? ArrowLeft : ArrowRight;
 
   const featuredArticles = useMemo(() => {
@@ -94,6 +96,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <h1 className="balance-text text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-900 leading-tight">
                 {vt.hero.title}
               </h1>
+              <div
+                role="note"
+                className="rounded-xl border border-emerald-300 bg-emerald-50/95 px-4 py-3 text-emerald-950 shadow-xs flex items-start gap-3 max-w-2xl"
+              >
+                <span className="inline-flex items-center gap-1 shrink-0 mt-0.5 text-emerald-700" aria-hidden="true">
+                  <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                  <span className="text-sm leading-none">✅</span>
+                </span>
+                <p className="text-xs sm:text-sm font-semibold leading-relaxed text-emerald-900">
+                  {ts.heroTrustBanner}
+                </p>
+              </div>
               <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
                 {ls.subtitle}
               </p>

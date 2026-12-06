@@ -9,7 +9,9 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react';
+import { getTrustSignalsStrings } from '../../i18n/trustSignalsLabels';
 import type { VaultixTranslations } from '../../i18n/types';
+import type { SupportedLanguage } from '../../types/vaultix';
 
 export const ArticlesView: React.FC<{
   vt: VaultixTranslations;
@@ -108,7 +110,13 @@ export const ArticlesView: React.FC<{
   );
 };
 
-export const AboutView: React.FC<{ vt: VaultixTranslations }> = ({ vt }) => (
+export const AboutView: React.FC<{ vt: VaultixTranslations; lang: SupportedLanguage }> = ({
+  vt,
+  lang,
+}) => {
+  const ts = getTrustSignalsStrings(lang);
+
+  return (
   <div className="space-y-6 max-w-4xl mx-auto">
     <section className="vaultix-glass rounded-2xl p-6 md:p-8 space-y-4">
       <div className="flex items-center gap-2.5 text-sky-700 text-xs font-semibold">
@@ -121,6 +129,9 @@ export const AboutView: React.FC<{ vt: VaultixTranslations }> = ({ vt }) => (
         {vt.pages.about.title}
       </h1>
       <p className="text-sm text-slate-600 leading-relaxed">{vt.pages.about.subtitle}</p>
+      <p className="text-sm text-slate-800 font-medium leading-relaxed rounded-xl border border-emerald-200 bg-emerald-50/75 px-4 py-3">
+        {ts.aboutIntroParagraph}
+      </p>
     </section>
 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -148,12 +159,37 @@ export const AboutView: React.FC<{ vt: VaultixTranslations }> = ({ vt }) => (
       </ul>
     </section>
 
+    <section className="vaultix-glass rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p className="text-sm font-semibold text-slate-800">{ts.followText}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <a
+          href="https://www.facebook.com/hadjadjs"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:border-sky-400 hover:text-sky-700 text-xs font-semibold text-slate-800 inline-flex items-center gap-2 transition-colors"
+        >
+          <span>{ts.facebookLabel}</span>
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+        </a>
+        <a
+          href="https://www.instagram.com/hadjadj.sofiane"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:border-sky-400 hover:text-sky-700 text-xs font-semibold text-slate-800 inline-flex items-center gap-2 transition-colors"
+        >
+          <span>{ts.instagramLabel}</span>
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+        </a>
+      </div>
+    </section>
+
     <section className="rounded-2xl border border-amber-200 bg-amber-50 p-6 space-y-2">
       <h2 className="text-sm font-bold text-amber-800">{vt.pages.about.disclaimerTitle}</h2>
       <p className="text-xs text-amber-900 leading-relaxed">{vt.pages.about.disclaimerBody}</p>
     </section>
   </div>
-);
+  );
+};
 
 export const LegalPageView: React.FC<{
   title: string;

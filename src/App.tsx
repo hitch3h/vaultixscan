@@ -29,6 +29,7 @@ import {
 import { PWAInstallButton } from './components/pwa/PWAInstallButton';
 import { LANGUAGE_OPTIONS, TRANSLATIONS, getLanguageMeta } from './i18n';
 import { getSharedLinkStrings } from './i18n/sharedLinkLabels';
+import { getTrustSignalsStrings } from './i18n/trustSignalsLabels';
 import { getWalletCheckerStrings } from './i18n/walletCheckerLabels';
 import type { AppRoute, SupportedLanguage } from './types/vaultix';
 
@@ -131,6 +132,7 @@ export default function App() {
   const vt = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const ls = getSharedLinkStrings(lang);
   const ws = getWalletCheckerStrings(lang);
+  const ts = getTrustSignalsStrings(lang);
   const langMeta = getLanguageMeta(lang);
   const isRtl = langMeta.dir === 'rtl';
 
@@ -358,7 +360,7 @@ export default function App() {
           <ArticlesView vt={vt} isRtl={isRtl} initialArticleId={selectedArticleId} />
         )}
 
-        {route === 'about' && <AboutView vt={vt} />}
+        {route === 'about' && <AboutView vt={vt} lang={lang} />}
 
         {route === 'privacy' && (
           <LegalPageView
@@ -387,55 +389,82 @@ export default function App() {
 
       {/* Clean Quiet Footer */}
       <footer className="border-t border-slate-800 bg-[#0f1b2e] text-slate-300 mt-10 print:hidden">
-        <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-300">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <span className="font-bold text-sky-400">{vt.meta.brandName}</span>
-            <span className="text-slate-600" aria-hidden="true">
-              ·
-            </span>
-            <span>{vt.footer.tagline}</span>
-            <span className="text-slate-600" aria-hidden="true">
-              ·
-            </span>
-            <span>{vt.footer.nonCustodialNotice}</span>
+        <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col gap-4 text-xs text-slate-300">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <span className="font-bold text-sky-400">{vt.meta.brandName}</span>
+              <span className="text-slate-600" aria-hidden="true">
+                ·
+              </span>
+              <span>{vt.footer.tagline}</span>
+              <span className="text-slate-600" aria-hidden="true">
+                ·
+              </span>
+              <span>{vt.footer.nonCustodialNotice}</span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={() => navigateRoute('terms')}
+                className="hover:text-white cursor-pointer transition-colors"
+              >
+                {vt.footer.terms}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateRoute('privacy')}
+                className="hover:text-white cursor-pointer transition-colors"
+              >
+                {vt.footer.privacy}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateRoute('about')}
+                className="hover:text-white cursor-pointer transition-colors"
+              >
+                {vt.footer.about}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateRoute('contact')}
+                className="hover:text-white cursor-pointer transition-colors"
+              >
+                {vt.footer.contact}
+              </button>
+              <button
+                type="button"
+                onClick={() => setCookieBannerOpen(true)}
+                className="hover:text-white cursor-pointer transition-colors"
+              >
+                {vt.footer.cookieSettings}
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <button
-              type="button"
-              onClick={() => navigateRoute('terms')}
-              className="hover:text-white cursor-pointer transition-colors"
-            >
-              {vt.footer.terms}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateRoute('privacy')}
-              className="hover:text-white cursor-pointer transition-colors"
-            >
-              {vt.footer.privacy}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateRoute('about')}
-              className="hover:text-white cursor-pointer transition-colors"
-            >
-              {vt.footer.about}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateRoute('contact')}
-              className="hover:text-white cursor-pointer transition-colors"
-            >
-              {vt.footer.contact}
-            </button>
-            <button
-              type="button"
-              onClick={() => setCookieBannerOpen(true)}
-              className="hover:text-white cursor-pointer transition-colors"
-            >
-              {vt.footer.cookieSettings}
-            </button>
+          <div className="border-t border-slate-800/80 pt-4 flex flex-wrap items-center justify-center md:justify-between gap-3 text-xs text-slate-300">
+            <span>{ts.followText}</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="https://www.facebook.com/hadjadjs"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sky-300 hover:text-white underline-offset-4 hover:underline transition-colors"
+              >
+                {ts.facebookLabel}
+              </a>
+              <span className="text-slate-600" aria-hidden="true">
+                ·
+              </span>
+              <a
+                href="https://www.instagram.com/hadjadj.sofiane"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sky-300 hover:text-white underline-offset-4 hover:underline transition-colors"
+              >
+                {ts.instagramLabel}
+              </a>
+            </div>
           </div>
         </div>
       </footer>

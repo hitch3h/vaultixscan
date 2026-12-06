@@ -1,6 +1,7 @@
 import { TRANSLATIONS } from '../src/i18n/index.ts';
 import { getPwaStrings } from '../src/i18n/pwaStrings.ts';
 import { getSharedLinkStrings } from '../src/i18n/sharedLinkLabels.ts';
+import { getTrustSignalsStrings } from '../src/i18n/trustSignalsLabels.ts';
 import { getWalletCheckerStrings } from '../src/i18n/walletCheckerLabels.ts';
 
 const LOCALE_CODES = ['en', 'ar', 'fr', 'es', 'tr', 'de', 'ru', 'hi', 'zh'];
@@ -131,8 +132,19 @@ const ok4 = validateRegistry(
   }
 );
 
-if (!ok1 || !ok2 || !ok3 || !ok4) {
+const ok5 = validateRegistry(
+  'Trust Signals Strings',
+  (code) => getTrustSignalsStrings(code),
+  (code, localeObj, enObj) => {
+    if (code !== 'en' && localeObj.heroTrustBanner === enObj.heroTrustBanner) {
+      return `heroTrustBanner fell back to English ("${localeObj.heroTrustBanner}")`;
+    }
+    return null;
+  }
+);
+
+if (!ok1 || !ok2 || !ok3 || !ok4 || !ok5) {
   process.exit(1);
 }
 
-console.log(`\nAll 4 VAULTIX frontend i18n registries verified 100% across all ${LOCALE_CODES.length} languages.`);
+console.log(`\nAll 5 VAULTIX frontend i18n registries verified 100% across all ${LOCALE_CODES.length} languages.`);
