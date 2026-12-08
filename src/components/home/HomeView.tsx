@@ -85,7 +85,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Hero Banner in Balanced Slate-Pearl / Obsidian-Slate Surface */}
-      <section className="relative overflow-hidden rounded-2xl border border-slate-300/90 dark:border-slate-700/80 bg-gradient-to-br from-[#fafcff] via-[#f2f6fc] to-[#e9f0fa] dark:from-[#0f1b2e] dark:via-[#0c1626] dark:to-[#08111f] shadow-md">
+      <section className="relative overflow-hidden rounded-2xl border border-slate-300 dark:border-slate-700 vaultix-hero-surface shadow-md">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 md:p-8 lg:p-10 flex flex-col justify-center space-y-5 z-10">
             <div className="space-y-2.5">
@@ -202,7 +202,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Right/End Framed Visual Panel */}
-          <div className="lg:col-span-5 p-4 lg:p-5 flex items-stretch bg-[#e8eef7]/80 dark:bg-[#091221]/90 border-t lg:border-t-0 lg:border-s border-slate-300/80 dark:border-slate-800">
+          <div className="lg:col-span-5 p-4 lg:p-5 flex items-stretch bg-[#e8eef7] dark:bg-[#091221] border-t lg:border-t-0 lg:border-s border-slate-300 dark:border-slate-800">
             <div className="relative w-full min-h-[220px] lg:min-h-[320px] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xs">
               <img
                 src={heroShieldArt}
@@ -210,7 +210,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 vaultix-hero-overlay pointer-events-none" />
               <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs pointer-events-none">
                 <span className="font-semibold tracking-wide text-white drop-shadow-xs">
                   {vt.meta.slogan}

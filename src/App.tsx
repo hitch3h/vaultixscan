@@ -262,7 +262,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-[#e4ebf5] dark:bg-[#08101d] text-[#0f172a] dark:text-[#f1f5f9] transition-colors duration-200">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-700/80 dark:border-slate-800 bg-[#0f1b2e]/95 dark:bg-[#050b14]/95 text-slate-100 backdrop-blur-md shadow-sm print:hidden">
+      <header className="sticky top-0 z-40 border-b border-slate-700 dark:border-slate-800 bg-[#0f1b2e] dark:bg-[#050b14] text-slate-100 shadow-sm print:hidden">
         <div className="max-w-[1380px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4 sm:gap-6">
           {/* Zone 1: Brand Mark & Wordmark */}
           <div className="flex items-center gap-3 shrink-0">

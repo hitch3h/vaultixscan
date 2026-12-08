@@ -67,7 +67,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
     <aside
       role="dialog"
       aria-label={vt.consent.title}
-      className="fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-[#0f1b2e]/95 backdrop-blur-xl shadow-xl shadow-slate-900/10 dark:shadow-black/50 p-5 md:p-6 print:hidden"
+      className="fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f1b2e] shadow-xl shadow-slate-900/10 dark:shadow-black/50 p-5 md:p-6 print:hidden"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-2 flex-1">

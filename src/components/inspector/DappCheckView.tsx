@@ -593,7 +593,7 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
       })()}
 
       {/* Privacy & Third-Party Disclosure Panel */}
-      <section className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#0f1b2e]/90 p-4 md:p-5 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed shadow-xs">
+      <section className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f1b2e] p-4 md:p-5 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed shadow-xs">
         <HelpCircle className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <div className="font-semibold text-slate-900 dark:text-slate-100">{ls.privacyNoticeTitle}</div>
