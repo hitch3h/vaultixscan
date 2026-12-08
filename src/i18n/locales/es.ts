@@ -377,6 +377,46 @@ export const es: VaultixTranslations = {
     keyTakeaways: 'Puntos clave',
     items: [
       {
+        id: 'address-poisoning-dusting-defense',
+        category: 'Seguridad de carteras',
+        readMinutes: 5,
+        publishedDate: '2026-12-08',
+        title: 'Envenenamiento de direcciones y ataques Dusting: cómo protegen el copiar y pegar',
+        excerpt: 'Los estafadores crean direcciones que imitan los primeros y últimos caracteres de tus contactos e inyectan envíos mínimos en tu historial. Aprende a evitarlo.',
+        paragraphs: [
+          'El envenenamiento de direcciones (Address Poisoning) es una de las estafas más costosas en redes públicas. No explota un fallo del contrato inteligente, sino un hábito común: revisar únicamente los primeros y últimos cuatro o seis caracteres al copiar una dirección del historial.',
+          'Con generadores GPU ultrarrápidos, los atacantes vigilan transferencias en Ethereum, BNB Chain, Polygon y TRON. Tras un envío legítimo, crean una dirección gemela con idéntico prefijo y sufijo e inyectan un movimiento de 0 USD o polvo de tokens en tu registro.',
+          'Cuando repites la operación y copias la dirección desde tu actividad reciente, los fondos van irreversiblemente al atacante.',
+          'Para evitarlo por completo, nunca copies direcciones desde el historial de movimientos. Guarda tus contactos frecuentes en una libreta verificada, revisa los caracteres centrales y el checksum EIP-55, y analiza destinos nuevos en VaultixScan Wallet Checker.',
+        ],
+        takeaways: [
+          'Nunca copies una dirección de destino directamente desde tu historial de actividad.',
+          'Comprueba los caracteres centrales y mayúsculas EIP-55, no solo el principio y el final.',
+          'Ignora transferencias entrantes de 0 USD o microcantidades de remitentes desconocidos.',
+          'Usa una libreta de direcciones verificada y haz un envío de prueba para importes altos.',
+        ],
+      },
+      {
+        id: 'hardware-wallets-blind-signing-guide',
+        category: 'Contratos inteligentes',
+        readMinutes: 6,
+        publishedDate: '2026-12-08',
+        title: 'Firma ciega, firmas Permit2 e higiene de almacenamiento en frío: guía práctica',
+        excerpt: 'Una billetera física no protege tus fondos si firmas un permiso EIP-712 Permit malicioso en una dApp falsa. Domina el Clear Signing y la separación de carteras.',
+        paragraphs: [
+          'Muchos usuarios creen que usar una billetera física vuelve imposible cualquier robo porque la clave privada nunca sale del chip seguro. Sin embargo, los drainers actuales suelen engañar al usuario para que firme autorizaciones válidas fuera de cadena como EIP-2612 o Permit2.',
+          'Al no requerir gas inmediato, los sitios de phishing muestran mensajes aparentemente inofensivos como «Verificar cuenta» o «Reclamar recompensa». Con la firma ciega activada, el dispositivo muestra un hash hexadecimal ilegible sin revelar el contrato autorizado ni el límite.',
+          'Una vez firmada la solicitud, el atacante ejecuta la transferencia en cadena y vacía los tokens en un único bloque.',
+          'La defensa efectiva combina separación de carteras y verificación: mantén una bóveda en frío sin conexiones a dApps desconocidas, opera diariamente con una cartera caliente de saldo limitado, desactiva la firma ciega salvo en prompts legibles de Clear Signing y revisa cada enlace antes de firmar.',
+        ],
+        takeaways: [
+          'Las firmas EIP-712 / Permit2 sin gas pueden autorizar transferencias completas de tokens.',
+          'No firmes cargas hexadecimales opacas con firma ciega en sitios no verificados.',
+          'Separa la bóveda en frío de tu cartera activa para operaciones diarias.',
+          'Analiza cada enlace en VaultixScan Link Scanner antes de conectar tu cartera.',
+        ],
+      },
+      {
         id: 'crypto-wallet-hacked-7-signs',
         category: 'Seguridad de carteras',
         readMinutes: 4,

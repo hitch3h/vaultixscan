@@ -377,6 +377,46 @@ export const en: VaultixTranslations = {
     keyTakeaways: 'Key Takeaways',
     items: [
       {
+        id: 'address-poisoning-dusting-defense',
+        category: 'Wallet Security',
+        readMinutes: 5,
+        publishedDate: '2026-12-08',
+        title: 'Address Poisoning & Zero-Value Dusting Attacks: How Scammers Hijack Copy-Paste Habits',
+        excerpt: 'Attackers generate lookalike vanity wallets matching the first and last characters of your contacts and inject tiny transfers into your history. Learn how to spot and prevent copy-paste theft.',
+        paragraphs: [
+          'Address poisoning is one of the highest-loss social engineering techniques on public blockchains. Unlike smart contract exploits, it targets human habit: most users check only the first four to six characters and last four characters when copying a destination address from their transaction history.',
+          'Using automated GPU vanity-address generators, attackers monitor live transfers on Ethereum, BNB Smart Chain, Polygon, and TRON. Within minutes of you sending funds to a partner or exchange deposit wallet, they create a lookalike wallet sharing the exact same prefix and suffix—for example, mimicking 0x48a9...f12C—and send a $0 or 0.0001 stablecoin dust transaction or spoofed Transfer log involving your address.',
+          'The next time you open your wallet history to repeat a transfer and copy what looks like your previous recipient, the clipboard silently captures the attacker’s poisoned address. Because blockchain transfers are irreversible once confirmed, a single rushed copy-paste can lose an entire balance permanently.',
+          'To eliminate this risk completely, never copy destination addresses out of recent transaction history feeds. Save frequently used exchange and treasury wallets in a verified local address book, verify middle characters as well as EIP-55 mixed-case checksums, and run unfamiliar destinations through the VaultixScan Wallet Checker before confirming any transfer.',
+        ],
+        takeaways: [
+          'Never copy a receiving address directly from your transaction activity log.',
+          'Check middle characters and EIP-55 checksum capitalization—not only the first and last 4 digits.',
+          'Ignore $0 or micro-amount incoming token transfers from unknown senders.',
+          'Store verified counterparties inside your wallet address book and send a small test transfer for large sums.',
+        ],
+      },
+      {
+        id: 'hardware-wallets-blind-signing-guide',
+        category: 'Smart Contracts',
+        readMinutes: 6,
+        publishedDate: '2026-12-08',
+        title: 'Blind Signing, Permit2 Signatures & Cold Storage Hygiene: A Practical Defense Blueprint',
+        excerpt: 'A hardware wallet cannot save funds if you approve a malicious off-chain EIP-712 Permit signature on a phishing dApp. Understand Clear Signing and compartmentalized wallet hygiene.',
+        paragraphs: [
+          'Many crypto holders assume owning a hardware wallet makes draining impossible because private keys stay offline inside a secure chip. In reality, modern wallet drainers rarely steal seed phrases directly—instead, they trick users into signing valid transactions or gasless EIP-2612 / Permit2 off-chain signatures that grant attackers full permission to move tokens.',
+          'Because an off-chain Permit signature is not broadcast immediately as a transaction, phishing sites display harmless-looking text prompts such as "Verify Ownership", "Claim Staking Reward", or "Update Session". When blind signing is enabled on a hardware device, the screen shows only an unreadable hexadecimal hash rather than the true token spender address and spending limit.',
+          'Once signed, the drainer submits that signed Permit on-chain alongside transferFrom, emptying USDT, USDC, or governance tokens within a single block while the victim never clicked a standard Send button.',
+          'Strong Web3 security combines technical safeguards with strict wallet separation: keep a dedicated Cold Vault wallet strictly for long-term holding that never connects to unfamiliar dApps or signs arbitrary messages, use a separate low-balance Hot Wallet for daily swaps, disable blind signing unless reviewing verified Clear Signing prompts, and periodically inspect URLs and active approvals before signing.',
+        ],
+        takeaways: [
+          'Gasless EIP-712 / Permit2 signatures can still authorize full token transfers without an on-chain approve transaction.',
+          'Never sign opaque hex payloads when Blind Signing is enabled on unfamiliar or unverified websites.',
+          'Separate cold vault storage (zero dApp connections) from an active hot wallet funded only for immediate trades.',
+          'Verify every dApp domain in VaultixScan Link Scanner before opening a wallet connection prompt.',
+        ],
+      },
+      {
         id: 'crypto-wallet-hacked-7-signs',
         category: 'Wallet Security',
         readMinutes: 4,

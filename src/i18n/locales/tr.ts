@@ -377,6 +377,46 @@ export const tr: VaultixTranslations = {
     keyTakeaways: 'Önemli Çıkarımlar',
     items: [
       {
+        id: 'address-poisoning-dusting-defense',
+        category: 'Cüzdan Güvenliği',
+        readMinutes: 5,
+        publishedDate: '2026-12-08',
+        title: 'Adres Zehirleme ve Sıfır Değerli Toz Saldırıları: Kopyala-Yapıştır Tuzağı',
+        excerpt: 'Saldırganlar kişilerinizin ilk ve son karakterlerine benzeyen adresler üretip geçmişinize sahte transferler ekler. Nasıl korunacağınızı öğrenin.',
+        paragraphs: [
+          'Adres zehirleme (Address Poisoning), açık blokzincirlerdeki en yaygın sosyal mühendislik tuzaklarından biridir. Akıllı sözleşme açığı yerine insan alışkanlığını hedefler: çoğu kullanıcı işlem geçmişinden adres kopyalarken yalnızca ilk ve son birkaç karaktere bakar.',
+          'Hızlı GPU adres üreticileri kullanan saldırganlar Ethereum, BNB Chain, Polygon ve TRON üzerindeki transferleri anlık izler. Bir borsaya veya ortağa gönderim yaptığınızda aynı başlangıç ve bitiş harflerine sahip sahte bir cüzdan oluşturup geçmişinize 0 dolarlık veya çok küçük bir token transferi bırakırlar.',
+          'Bir sonraki transferde geçmişten aynı görünen adresi kopyaladığınızda fonlar geri döndürülemez biçimde saldırganın cüzdanına gider.',
+          'Bu riskten tamamen korunmak için işlem geçmişinden asla alıcı adresi kopyalamayın. Güvendiğiniz adresleri adres defterine kaydedin, orta karakterler ile EIP-55 büyük-küçük harf doğrulamasını kontrol edin ve yeni adresleri onaylamadan önce VaultixScan Wallet Checker ile tarayın.',
+        ],
+        takeaways: [
+          'Alıcı adresini asla son işlemler geçmişinden doğrudan kopyalamayın.',
+          'Yalnızca baş ve son 4 haneyi değil, orta karakterleri ve EIP-55 formatını kontrol edin.',
+          'Tanımadığınız göndericilerden gelen 0 $ veya mikro tutarlı token transferlerini yok sayın.',
+          'Doğrulanmış adresleri cüzdan defterinize kaydedin ve büyük tutarlarda küçük test gönderimi yapın.',
+        ],
+      },
+      {
+        id: 'hardware-wallets-blind-signing-guide',
+        category: 'Akıllı Sözleşmeler',
+        readMinutes: 6,
+        publishedDate: '2026-12-08',
+        title: 'Kör İmza (Blind Signing), Permit2 Yetkileri ve Soğuk Cüzdan Hijyeni',
+        excerpt: 'Sahte bir dApp üzerinde zararlı bir EIP-712 Permit imzası onaylarsanız donanım cüzdanı tek başına fonları kurtaramaz. Clear Signing ve cüzdan ayrımını öğrenin.',
+        paragraphs: [
+          'Birçok yatırımcı özel anahtarlar çevrimdışı çipte kaldığı için donanım cüzdanlarının tamamen dokunulmaz olduğunu düşünür. Oysa modern boşaltıcılar tohum cümlesini çalmak yerine kurbanları gazsız EIP-2612 veya Permit2 imzaları onaylamaya ikna eder.',
+          'Bu zincir dışı Permit imzaları anlık işlem ücreti gerektirmediğinden kimlik avı siteleri bunları «Hesabı Doğrula» veya «Ödülü Al» gibi zararsız mesajlar olarak gösterir. Kör İmza açıkken cihaz ekranında harcama sözleşmesi yerine yalnızca anlamsız bir hex özeti görünür.',
+          'İmza onaylandığında saldırgan izni zincire gönderir ve tek blok içinde onaylı tüm tokenları aktarır.',
+          'Gerçek güvenlik cüzdan ayrımı gerektirir: hiçbir dApp ile bağlantı kurmayan ayrı bir soğuk kasa cüzdanı tutun, günlük işlemler için düşük bakiyeli sıcak cüzdan kullanın, zorunlu olmadıkça Kör İmzayı kapalı tutun ve bağlanmadan önce her adresi kontrol edin.',
+        ],
+        takeaways: [
+          'Gazsız EIP-712 / Permit2 imzaları zincir içi onay işlemi olmadan tam token transferi yetkisi verebilir.',
+          'Doğrulanmamış sitelerde Kör İmza etkinken okunamayan hex verilerini imzalamayın.',
+          'Uzun vadeli soğuk cüzdanınızı günlük DeFi işlemlerinden tamamen izole edin.',
+          'Cüzdan bağlamadan önce her adresi VaultixScan Link Scanner ile doğrulayın.',
+        ],
+      },
+      {
         id: 'crypto-wallet-hacked-7-signs',
         category: 'Cüzdan Güvenliği',
         readMinutes: 4,

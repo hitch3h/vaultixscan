@@ -377,6 +377,46 @@ export const fr: VaultixTranslations = {
     keyTakeaways: 'Points clés à retenir',
     items: [
       {
+        id: 'address-poisoning-dusting-defense',
+        category: 'Sécurité portefeuille',
+        readMinutes: 5,
+        publishedDate: '2026-12-08',
+        title: 'Empoisonnement d’adresse et attaques Dusting : déjouer le piège du copier-coller',
+        excerpt: 'Des attaquants génèrent des adresses imitant le début et la fin de vos contacts et injectent de micro-transferts dans votre historique. Voici comment vous protéger.',
+        paragraphs: [
+          'L’empoisonnement d’adresse (Address Poisoning) est l’une des fraudes les plus coûteuses sur blockchain publique. Au lieu d’exploiter une faille de contrat intelligent, elle exploite une habitude humaine : ne vérifier que les quatre premiers et quatre derniers caractères d’une adresse copiée depuis l’historique.',
+          'À l’aide de générateurs GPU rapides, les fraudeurs surveillent Ethereum, BNB Chain, Polygon et TRON. Dès que vous envoyez des fonds à un partenaire ou une plateforme d’échange, ils créent une adresse sosie partageant exactement le même préfixe et le même suffixe, puis injectent une transaction de 0 $ ou poussière de jeton dans votre activité.',
+          'Lors du transfert suivant, si vous copiez l’adresse directement depuis votre historique récent, vous envoyez vos fonds au pirate sans retour possible.',
+          'Ne copiez jamais une adresse depuis un journal de transactions. Enregistrez vos adresses vérifiées dans un carnet d’adresses, contrôlez les caractères centraux ainsi que la casse EIP-55, et inspectez toute adresse inconnue via VaultixScan Wallet Checker.',
+        ],
+        takeaways: [
+          'Ne copiez jamais d’adresse de destination depuis votre historique d’activité.',
+          'Vérifiez les caractères du milieu et le checksum EIP-55, pas seulement les extrémités.',
+          'Ignorez les transferts entrants à 0 $ ou poussières de jetons provenant d’inconnus.',
+          'Utilisez un carnet d’adresses vérifié et effectuez un petit test pour les montants élevés.',
+        ],
+      },
+      {
+        id: 'hardware-wallets-blind-signing-guide',
+        category: 'Contrats intelligents',
+        readMinutes: 6,
+        publishedDate: '2026-12-08',
+        title: 'Signature aveugle, Permit2 et stockage à froid : guide de défense pratique',
+        excerpt: 'Un portefeuille matériel ne protège pas si vous signez une autorisation EIP-712 Permit malveillante sur un faux dApp. Maîtrisez le Clear Signing et le cloisonnement.',
+        paragraphs: [
+          'Beaucoup pensent qu’un hardware wallet empêche tout piratage car la clé reste hors ligne. En pratique, les drainers modernes ne volent pas la phrase secrète : ils poussent la victime à signer un message hors chaîne EIP-2612 ou Permit2 accordant un droit de transfert complet.',
+          'Ces signatures sans frais de gaz apparaissent sous forme d’invites trompeuses (« Vérifier le compte », « Réclamer un bonus »). Avec le Blind Signing activé, l’appareil n’affiche qu’un hachage illisible sans préciser le contrat bénéficiaire ni le plafond réel.',
+          'Une fois la signature validée, l’attaquant exécute le retrait on-chain et vide les stablecoins en un seul bloc.',
+          'La meilleure défense consiste à cloisonner vos portefeuilles : un coffre froid réservé au stockage (jamais connecté aux dApps inconnus), un portefeuille chaud à faible solde pour les échanges courants, le Clear Signing activé, et une vérification systématique des liens avant toute signature.',
+        ],
+        takeaways: [
+          'Une signature EIP-712 / Permit2 sans gaz peut autoriser le transfert complet de vos jetons.',
+          'Évitez de signer des données hexadécimales opaques en mode Blind Signing sur un site douteux.',
+          'Séparez strictement votre coffre-fort froid de votre portefeuille d’usage quotidien.',
+          'Analysez chaque lien dApp avec VaultixScan Link Scanner avant de connecter votre portefeuille.',
+        ],
+      },
+      {
         id: 'crypto-wallet-hacked-7-signs',
         category: 'Sécurité portefeuille',
         readMinutes: 4,

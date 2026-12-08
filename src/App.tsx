@@ -260,7 +260,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#e4ebf5] dark:bg-[#08101d] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen flex flex-col bg-[#e4ebf5] dark:bg-[#08101d] text-[#0f172a] dark:text-[#f1f5f9] transition-colors duration-200">
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-slate-700/80 dark:border-slate-800 bg-[#0f1b2e]/95 dark:bg-[#050b14]/95 text-slate-100 backdrop-blur-md shadow-sm print:hidden">
         <div className="max-w-[1380px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4 sm:gap-6">
@@ -320,12 +320,12 @@ export default function App() {
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
               aria-label={theme === 'dark' ? ts.themeSwitchToLight : ts.themeSwitchToDark}
               title={theme === 'dark' ? ts.themeSwitchToLight : ts.themeSwitchToDark}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-600/80 bg-slate-800/85 hover:bg-slate-700 hover:border-sky-400/70 text-slate-100 px-2.5 h-9 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#cbd5e1] dark:border-[#475569] bg-[#ffffff] dark:bg-[#1e293b] hover:border-[#0284c7] hover:bg-[#f1f5f9] dark:hover:bg-[#334155] dark:hover:border-[#38bdf8] text-[#0f172a] dark:text-[#f8fafc] px-2.5 h-9 text-xs font-semibold shadow-xs cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-300 shrink-0" />
+                <Sun className="w-4 h-4 text-[#fbbf24] shrink-0" />
               ) : (
-                <Moon className="w-4 h-4 text-sky-300 shrink-0" />
+                <Moon className="w-4 h-4 text-[#0284c7] shrink-0" />
               )}
               <span className="hidden sm:inline">
                 {theme === 'dark' ? ts.themeLightLabel : ts.themeDarkLabel}
@@ -390,11 +390,11 @@ export default function App() {
                 onClick={() => setTheme('light')}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border cursor-pointer transition-colors ${
                   theme === 'light'
-                    ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-                    : 'bg-slate-800/60 text-slate-300 border-slate-700 hover:text-white'
+                    ? 'bg-[#ffffff] text-[#0f172a] border-[#38bdf8]'
+                    : 'bg-[#1e293b] text-[#e2e8f0] border-[#475569] hover:text-[#ffffff]'
                 }`}
               >
-                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <Sun className="w-3.5 h-3.5 text-[#f59e0b]" />
                 <span>{ts.themeLightLabel}</span>
               </button>
               <button
@@ -402,11 +402,11 @@ export default function App() {
                 onClick={() => setTheme('dark')}
                 className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border cursor-pointer transition-colors ${
                   theme === 'dark'
-                    ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
-                    : 'bg-slate-800/60 text-slate-300 border-slate-700 hover:text-white'
+                    ? 'bg-[#0284c7] text-[#ffffff] border-[#38bdf8]'
+                    : 'bg-[#ffffff] text-[#0f172a] border-[#cbd5e1] hover:border-[#0284c7]'
                 }`}
               >
-                <Moon className="w-3.5 h-3.5 text-sky-300" />
+                <Moon className="w-3.5 h-3.5 text-[#0284c7]" />
                 <span>{ts.themeDarkLabel}</span>
               </button>
             </div>

@@ -377,6 +377,46 @@ export const de: VaultixTranslations = {
     keyTakeaways: 'Wichtige Erkenntnisse',
     items: [
       {
+        id: 'address-poisoning-dusting-defense',
+        category: 'Wallet-Sicherheit',
+        readMinutes: 5,
+        publishedDate: '2026-12-08',
+        title: 'Address Poisoning & Nullwert-Dusting: Wie Betrüger Copy-Paste-Gewohnheiten ausnutzen',
+        excerpt: 'Angreifer erzeugen täuschend ähnliche Adressen mit identischem Anfang und Ende und schleusen Mini-Transfers in Ihren Verlauf. So schützen Sie sich effektiv.',
+        paragraphs: [
+          'Address Poisoning zählt zu den verlustreichsten Social-Engineering-Methoden auf öffentlichen Blockchains. Es nutzt keine Smart-Contract-Lücke aus, sondern eine menschliche Gewohnheit: Beim Kopieren aus dem Transaktionsverlauf prüfen die meisten Nutzer nur die ersten vier bis sechs und letzten vier Zeichen.',
+          'Mithilfe schneller GPU-Generatoren überwachen Betrüger Live-Transfers auf Ethereum, BNB Chain, Polygon und TRON. Kurz nach Ihrer Überweisung an eine Börse oder einen Partner erstellen sie eine Adresse mit demselben Präfix und Suffix und senden eine 0-Dollar- oder Kleinsttransaktion an Ihr Konto.',
+          'Wenn Sie beim nächsten Mal aus dem Verlauf kopieren, landet die gefälschte Adresse in der Zwischenablage und das Guthaben geht unwiderruflich verloren.',
+          'Kopieren Sie Zieladressen niemals aus dem Transaktionsverlauf. Speichern Sie geprüfte Adressen im Adressbuch, prüfen Sie mittlere Zeichen sowie die EIP-55-Groß-/Kleinschreibung und testen Sie unbekannte Empfänger vorab im VaultixScan Wallet-Checker.',
+        ],
+        takeaways: [
+          'Kopieren Sie Empfängeradressen niemals direkt aus Ihrem Aktivitätsverlauf.',
+          'Prüfen Sie mittlere Zeichen und EIP-55-Prüfsummen statt nur Anfang und Ende.',
+          'Ignorieren Sie unerwartete 0-Dollar- oder Kleinsteingänge unbekannter Absender.',
+          'Nutzen Sie gespeicherte Adressbücher und senden Sie bei hohen Beträgen zuerst einen kleinen Test.',
+        ],
+      },
+      {
+        id: 'hardware-wallets-blind-signing-guide',
+        category: 'Smart Contracts',
+        readMinutes: 6,
+        publishedDate: '2026-12-08',
+        title: 'Blind Signing, Permit2-Signaturen & Cold-Storage-Hygiene: Praxis-Leitfaden',
+        excerpt: 'Auch eine Hardware-Wallet schützt nicht, wenn Sie auf einer Phishing-dApp eine schädliche EIP-712-Permit-Signatur bestätigen. Alles über Clear Signing.',
+        paragraphs: [
+          'Viele Anleger glauben, eine Hardware-Wallet mache jeden Verlust unmöglich, da der private Schlüssel offline bleibt. Moderne Drainer stehlen jedoch selten die Seed-Phrase direkt – sie verleiten Opfer zu gültigen Off-Chain-Signaturen wie EIP-2612 oder Permit2.',
+          'Da eine Permit-Signatur kein Gas erfordert, tarnen Phishing-Seiten sie als harmlose Aktion wie „Kontobesitz bestätigen“. Bei aktiviertem Blind Signing zeigt das Gerät nur einen unlesbaren Hex-Hash statt des echten Spenders und Ausgabenlimits.',
+          'Nach der Bestätigung reicht der Angreifer die Signatur ein und zieht genehmigte Token in einem einzigen Block ab.',
+          'Robuste Sicherheit verbindet Clear Signing mit konsequenter Trennung: Nutzen Sie eine reine Cold-Vault-Wallet ohne dApp-Verbindungen, eine separate Hot-Wallet mit kleinem Budget für den Alltag und prüfen Sie jede Domain vor dem Verbinden.',
+        ],
+        takeaways: [
+          'Gaslose EIP-712-/Permit2-Signaturen können vollständige Token-Transfers ohne Approve-Transaktion freigeben.',
+          'Signieren Sie bei aktiviertem Blind Signing niemals unlesbare Hex-Daten auf ungeprüften Seiten.',
+          'Trennen Sie langfristige Cold-Wallets strikt von aktiven dApp-Wallets.',
+          'Prüfen Sie jede URL vor der Wallet-Verbindung im VaultixScan Link-Scanner.',
+        ],
+      },
+      {
         id: 'crypto-wallet-hacked-7-signs',
         category: 'Wallet-Sicherheit',
         readMinutes: 4,
