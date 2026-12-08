@@ -223,6 +223,7 @@ const EXECUTABLE_EXTENSIONS = [
 const ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar.gz', '.tgz', '.cab'];
 
 const FEED_CACHE_TTL_MS = 10 * 60 * 1000;
+const FEED_FAIL_COOLDOWN_MS = 60 * 1000;
 
 interface FeedCache {
   openPhishUrls?: { fetchedAt: number; urls: Set<string>; hosts: Set<string> };
@@ -238,11 +239,48 @@ interface FeedCache {
 }
 
 const feedCache: FeedCache = {};
+const feedInFlight: Partial<Record<keyof FeedCache, Promise<unknown>>> = {};
+const feedFailedAt: Partial<Record<keyof FeedCache, number>> = {};
+
+function runCachedWithDedupe<K extends keyof FeedCache, T>(
+  key: K,
+  ttlMs: number,
+  getCached: () => { fetchedAt: number; value: T } | null,
+  loader: () => Promise<T>
+): Promise<T> {
+  const now = Date.now();
+  const cached = getCached();
+  if (cached && now - cached.fetchedAt < ttlMs) {
+    return Promise.resolve(cached.value);
+  }
+  const lastFail = feedFailedAt[key];
+  if (lastFail && now - lastFail < FEED_FAIL_COOLDOWN_MS) {
+    return Promise.reject(new Error('Feed in short cooldown after previous timeout'));
+  }
+  const existing = feedInFlight[key] as Promise<T> | undefined;
+  if (existing) {
+    return existing;
+  }
+  const p = loader()
+    .then((res) => {
+      delete feedFailedAt[key];
+      return res;
+    })
+    .catch((err) => {
+      feedFailedAt[key] = Date.now();
+      throw err;
+    })
+    .finally(() => {
+      delete feedInFlight[key];
+    });
+  feedInFlight[key] = p;
+  return p;
+}
 
 async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
-  timeoutMs = 8000
+  timeoutMs = 4500
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -434,106 +472,126 @@ export function extractAndValidateUrl(rawInput: string): {
   };
 }
 
-async function getOpenPhishSet(): Promise<{ urls: Set<string>; hosts: Set<string> }> {
-  const now = Date.now();
-  if (feedCache.openPhishUrls && now - feedCache.openPhishUrls.fetchedAt < FEED_CACHE_TTL_MS) {
-    return feedCache.openPhishUrls;
-  }
-  const res = await fetchWithTimeout('https://openphish.com/feed.txt');
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const text = await res.text();
-  const urls = new Set<string>();
-  const hosts = new Set<string>();
-  for (const line of text.split(/\r?\n/)) {
-    const clean = line.trim();
-    if (!clean) continue;
-    urls.add(clean.toLowerCase().replace(/\/+$/, ''));
-    try {
-      const u = new URL(clean);
-      hosts.add(u.hostname.toLowerCase());
-    } catch {
-      // skip malformed line
+function getOpenPhishSet(): Promise<{ urls: Set<string>; hosts: Set<string> }> {
+  return runCachedWithDedupe(
+    'openPhishUrls',
+    FEED_CACHE_TTL_MS,
+    () => (feedCache.openPhishUrls ? { fetchedAt: feedCache.openPhishUrls.fetchedAt, value: feedCache.openPhishUrls } : null),
+    async () => {
+      const res = await fetchWithTimeout('https://openphish.com/feed.txt', {}, 3800);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const urls = new Set<string>();
+      const hosts = new Set<string>();
+      for (const line of text.split(/\r?\n/)) {
+        const clean = line.trim();
+        if (!clean) continue;
+        urls.add(clean.toLowerCase().replace(/\/+$/, ''));
+        try {
+          const u = new URL(clean);
+          hosts.add(u.hostname.toLowerCase());
+        } catch {
+          // skip malformed line
+        }
+      }
+      const entry = { fetchedAt: Date.now(), urls, hosts };
+      feedCache.openPhishUrls = entry;
+      return entry;
     }
-  }
-  feedCache.openPhishUrls = { fetchedAt: now, urls, hosts };
-  return feedCache.openPhishUrls;
-}
-
-async function getScamSnifferSet(): Promise<Set<string>> {
-  const now = Date.now();
-  if (feedCache.scamSniffer && now - feedCache.scamSniffer.fetchedAt < FEED_CACHE_TTL_MS) {
-    return feedCache.scamSniffer.domains;
-  }
-  const res = await fetchWithTimeout(
-    'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json',
-    {},
-    10000
   );
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const arr = (await res.json()) as unknown;
-  if (!Array.isArray(arr)) throw new Error('Invalid ScamSniffer format');
-  const domains = new Set<string>();
-  for (const item of arr) {
-    if (typeof item === 'string' && item) {
-      domains.add(item.trim().toLowerCase());
-    }
-  }
-  feedCache.scamSniffer = { fetchedAt: now, domains };
-  return domains;
 }
 
-async function getMetaMaskConfig(): Promise<{
+function getScamSnifferSet(): Promise<Set<string>> {
+  return runCachedWithDedupe(
+    'scamSniffer',
+    FEED_CACHE_TTL_MS,
+    () => (feedCache.scamSniffer ? { fetchedAt: feedCache.scamSniffer.fetchedAt, value: feedCache.scamSniffer.domains } : null),
+    async () => {
+      const res = await fetchWithTimeout(
+        'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json',
+        {},
+        5000
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const arr = (await res.json()) as unknown;
+      if (!Array.isArray(arr)) throw new Error('Invalid ScamSniffer format');
+      const domains = new Set<string>();
+      for (let i = 0; i < arr.length; i++) {
+        const item = arr[i];
+        if (typeof item === 'string' && item) {
+          domains.add(item.trim().toLowerCase());
+        }
+      }
+      feedCache.scamSniffer = { fetchedAt: Date.now(), domains };
+      return domains;
+    }
+  );
+}
+
+function getMetaMaskConfig(): Promise<{
   whitelist: Set<string>;
   blacklist: Set<string>;
   fuzzylist: string[];
 }> {
-  const now = Date.now();
-  if (feedCache.metamask && now - feedCache.metamask.fetchedAt < FEED_CACHE_TTL_MS) {
-    return feedCache.metamask;
-  }
-  const res = await fetchWithTimeout(
-    'https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json',
-    {},
-    10000
+  return runCachedWithDedupe(
+    'metamask',
+    FEED_CACHE_TTL_MS,
+    () => (feedCache.metamask ? { fetchedAt: feedCache.metamask.fetchedAt, value: feedCache.metamask } : null),
+    async () => {
+      const res = await fetchWithTimeout(
+        'https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json',
+        {},
+        4500
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = (await res.json()) as {
+        whitelist?: string[];
+        blacklist?: string[];
+        fuzzylist?: string[];
+      };
+      const whitelist = new Set(
+        (Array.isArray(json?.whitelist) ? json.whitelist : []).map((s) => String(s).toLowerCase())
+      );
+      const blacklist = new Set(
+        (Array.isArray(json?.blacklist) ? json.blacklist : []).map((s) => String(s).toLowerCase())
+      );
+      const fuzzylist = (Array.isArray(json?.fuzzylist) ? json.fuzzylist : []).map((s) =>
+        String(s).toLowerCase()
+      );
+      const entry = { fetchedAt: Date.now(), whitelist, blacklist, fuzzylist };
+      feedCache.metamask = entry;
+      return entry;
+    }
   );
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = (await res.json()) as {
-    whitelist?: string[];
-    blacklist?: string[];
-    fuzzylist?: string[];
-  };
-  const whitelist = new Set(
-    (Array.isArray(json?.whitelist) ? json.whitelist : []).map((s) => String(s).toLowerCase())
-  );
-  const blacklist = new Set(
-    (Array.isArray(json?.blacklist) ? json.blacklist : []).map((s) => String(s).toLowerCase())
-  );
-  const fuzzylist = (Array.isArray(json?.fuzzylist) ? json.fuzzylist : []).map((s) =>
-    String(s).toLowerCase()
-  );
-  feedCache.metamask = { fetchedAt: now, whitelist, blacklist, fuzzylist };
-  return feedCache.metamask;
 }
 
-async function getPhishingDbTodaySet(): Promise<Set<string>> {
-  const now = Date.now();
-  if (feedCache.phishingDbToday && now - feedCache.phishingDbToday.fetchedAt < FEED_CACHE_TTL_MS) {
-    return feedCache.phishingDbToday.domains;
-  }
-  const res = await fetchWithTimeout(
-    'https://cdn.jsdelivr.net/gh/mitchellkrogza/Phishing.Database@master/phishing-domains-NEW-today.txt'
-  );
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const text = await res.text();
-  const domains = new Set<string>();
-  for (const line of text.split(/\r?\n/)) {
-    const clean = line.trim().toLowerCase();
-    if (clean && !clean.startsWith('#')) {
-      domains.add(clean);
+function getPhishingDbTodaySet(): Promise<Set<string>> {
+  return runCachedWithDedupe(
+    'phishingDbToday',
+    FEED_CACHE_TTL_MS,
+    () =>
+      feedCache.phishingDbToday
+        ? { fetchedAt: feedCache.phishingDbToday.fetchedAt, value: feedCache.phishingDbToday.domains }
+        : null,
+    async () => {
+      const res = await fetchWithTimeout(
+        'https://cdn.jsdelivr.net/gh/mitchellkrogza/Phishing.Database@master/phishing-domains-NEW-today.txt',
+        {},
+        3800
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const domains = new Set<string>();
+      for (const line of text.split(/\r?\n/)) {
+        const clean = line.trim().toLowerCase();
+        if (clean && !clean.startsWith('#')) {
+          domains.add(clean);
+        }
+      }
+      feedCache.phishingDbToday = { fetchedAt: Date.now(), domains };
+      return domains;
     }
-  }
-  feedCache.phishingDbToday = { fetchedAt: now, domains };
-  return domains;
+  );
 }
 
 async function queryGoPlusDapp(urlToCheck: string): Promise<{
@@ -546,7 +604,7 @@ async function queryGoPlusDapp(urlToCheck: string): Promise<{
     const endpoint = `https://api.gopluslabs.io/api/v1/dapp_security?url=${encodeURIComponent(
       urlToCheck
     )}`;
-    const res = await fetchWithTimeout(endpoint, {}, 8000);
+    const res = await fetchWithTimeout(endpoint, {}, 3500);
     if (!res.ok) return { checked: false, isPhishing: false, isTrustList: false, error: `HTTP ${res.status}` };
     const data = (await res.json()) as {
       code?: number;
@@ -599,44 +657,50 @@ async function resolveDnsDoh(hostname: string): Promise<{
     },
   ];
 
-  const records: string[] = [];
-  let succeededProvider = '';
-  let sawNxdomainOrEmpty = false;
+  const queryProvider = async (endpoint: (typeof dohEndpoints)[number]) => {
+    const [aRes, aaaaRes, mxRes] = await Promise.all([
+      fetchWithTimeout(endpoint.buildUrl('A'), { headers: { Accept: 'application/dns-json' } }, 3000),
+      fetchWithTimeout(endpoint.buildUrl('AAAA'), { headers: { Accept: 'application/dns-json' } }, 3000).catch(() => null),
+      fetchWithTimeout(endpoint.buildUrl('MX'), { headers: { Accept: 'application/dns-json' } }, 3000).catch(() => null),
+    ]);
 
-  for (const endpoint of dohEndpoints) {
-    try {
-      const [aRes, aaaaRes, mxRes] = await Promise.all([
-        fetchWithTimeout(endpoint.buildUrl('A'), { headers: { Accept: 'application/dns-json' } }, 5000),
-        fetchWithTimeout(endpoint.buildUrl('AAAA'), { headers: { Accept: 'application/dns-json' } }, 5000),
-        fetchWithTimeout(endpoint.buildUrl('MX'), { headers: { Accept: 'application/dns-json' } }, 5000),
-      ]);
+    if (!aRes.ok) throw new Error(`HTTP ${aRes.status}`);
+    const aJson = (await aRes.json()) as { Status?: number; Answer?: Array<{ data?: string }> };
+    const aaaaJson = aaaaRes && aaaaRes.ok
+      ? ((await aaaaRes.json()) as { Answer?: Array<{ data?: string }> })
+      : {};
+    const mxJson = mxRes && mxRes.ok ? ((await mxRes.json()) as { Answer?: Array<{ data?: string }> }) : {};
 
-      if (!aRes.ok) continue;
-      succeededProvider = endpoint.name;
-      const aJson = (await aRes.json()) as { Status?: number; Answer?: Array<{ data?: string }> };
-      const aaaaJson = aaaaRes.ok
-        ? ((await aaaaRes.json()) as { Answer?: Array<{ data?: string }> })
-        : {};
-      const mxJson = mxRes.ok ? ((await mxRes.json()) as { Answer?: Array<{ data?: string }> }) : {};
-
-      if (aJson?.Status === 3) sawNxdomainOrEmpty = true;
-      for (const ans of Array.isArray(aJson?.Answer) ? aJson.Answer : []) {
-        if (ans?.data) records.push(`A: ${ans.data}`);
-      }
-      for (const ans of Array.isArray(aaaaJson?.Answer) ? aaaaJson.Answer : []) {
-        if (ans?.data) records.push(`AAAA: ${ans.data}`);
-      }
-      for (const ans of Array.isArray(mxJson?.Answer) ? mxJson.Answer : []) {
-        if (ans?.data) records.push(`MX: ${ans.data}`);
-      }
-      if (records.length === 0) sawNxdomainOrEmpty = true;
-      break;
-    } catch {
-      // fall through to next DoH provider
+    const recs: string[] = [];
+    let sawNx = aJson?.Status === 3;
+    for (const ans of Array.isArray(aJson?.Answer) ? aJson.Answer : []) {
+      if (ans?.data) recs.push(`A: ${ans.data}`);
     }
-  }
+    for (const ans of Array.isArray(aaaaJson?.Answer) ? aaaaJson.Answer : []) {
+      if (ans?.data) recs.push(`AAAA: ${ans.data}`);
+    }
+    for (const ans of Array.isArray(mxJson?.Answer) ? mxJson.Answer : []) {
+      if (ans?.data) recs.push(`MX: ${ans.data}`);
+    }
+    if (recs.length === 0) sawNx = true;
+    return { providerName: endpoint.name, recs, sawNx };
+  };
 
-  if (!succeededProvider) {
+  try {
+    // Race Cloudflare and Google DoH in parallel so first fast response wins immediately
+    const winner = await Promise.any(dohEndpoints.map((ep) => queryProvider(ep)));
+    const deduped = Array.from(new Set(winner.recs)).slice(0, 8);
+    return {
+      checked: true,
+      resolved: deduped.length > 0 && !winner.sawNx ? true : deduped.length > 0,
+      records: deduped,
+      providerName: winner.providerName,
+      detail:
+        deduped.length > 0
+          ? `Resolved ${deduped.length} public DNS record(s).`
+          : 'No DNS A/AAAA/MX records resolved for this domain (NXDOMAIN / empty).',
+    };
+  } catch {
     return {
       checked: false,
       resolved: null,
@@ -645,42 +709,46 @@ async function resolveDnsDoh(hostname: string): Promise<{
       detail: 'DNS-over-HTTPS lookup failed in browser.',
     };
   }
-
-  const deduped = Array.from(new Set(records)).slice(0, 8);
-  return {
-    checked: true,
-    resolved: deduped.length > 0 && !sawNxdomainOrEmpty ? true : deduped.length > 0,
-    records: deduped,
-    providerName: succeededProvider,
-    detail:
-      deduped.length > 0
-        ? `Resolved ${deduped.length} public DNS record(s).`
-        : 'No DNS A/AAAA/MX records resolved for this domain (NXDOMAIN / empty).',
-  };
 }
 
-async function getIanaRdapTldMap(): Promise<Map<string, string>> {
-  const now = Date.now();
-  if (feedCache.ianaRdap && now - feedCache.ianaRdap.fetchedAt < 60 * 60 * 1000) {
-    return feedCache.ianaRdap.tldMap;
-  }
-  const res = await fetchWithTimeout('https://data.iana.org/rdap/dns.json', {}, 7000);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = (await res.json()) as { services?: Array<[string[], string[]]> };
-  const tldMap = new Map<string, string>();
-  for (const entry of Array.isArray(data?.services) ? data.services : []) {
-    if (!Array.isArray(entry) || entry.length < 2) continue;
-    const [tlds, urls] = entry;
-    if (!Array.isArray(tlds) || !Array.isArray(urls)) continue;
-    const httpsUrl = urls.find((u) => typeof u === 'string' && u.startsWith('https://')) || urls[0];
-    if (!httpsUrl || typeof httpsUrl !== 'string') continue;
-    const normalizedBase = httpsUrl.endsWith('/') ? httpsUrl : `${httpsUrl}/`;
-    for (const tld of tlds) {
-      if (typeof tld === 'string') tldMap.set(tld.toLowerCase(), normalizedBase);
+const FAST_RDAP_TLD_SERVERS: Record<string, string> = {
+  com: 'https://rdap.verisign.com/com/v1/',
+  net: 'https://rdap.verisign.com/net/v1/',
+  org: 'https://rdap.publicinterestregistry.org/rdap/',
+  io: 'https://rdap.nic.io/',
+  app: 'https://pubapi.registry.google/rdap/',
+  dev: 'https://pubapi.registry.google/rdap/',
+  xyz: 'https://rdap.centralnic.com/xyz/',
+  me: 'https://rdap.identitydigital.services/rdap/',
+  info: 'https://rdap.identitydigital.services/rdap/',
+  co: 'https://rdap.registry.co/',
+};
+
+function getIanaRdapTldMap(): Promise<Map<string, string>> {
+  return runCachedWithDedupe(
+    'ianaRdap',
+    60 * 60 * 1000,
+    () => (feedCache.ianaRdap ? { fetchedAt: feedCache.ianaRdap.fetchedAt, value: feedCache.ianaRdap.tldMap } : null),
+    async () => {
+      const res = await fetchWithTimeout('https://data.iana.org/rdap/dns.json', {}, 3500);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { services?: Array<[string[], string[]]> };
+      const tldMap = new Map<string, string>();
+      for (const entry of Array.isArray(data?.services) ? data.services : []) {
+        if (!Array.isArray(entry) || entry.length < 2) continue;
+        const [tlds, urls] = entry;
+        if (!Array.isArray(tlds) || !Array.isArray(urls)) continue;
+        const httpsUrl = urls.find((u) => typeof u === 'string' && u.startsWith('https://')) || urls[0];
+        if (!httpsUrl || typeof httpsUrl !== 'string') continue;
+        const normalizedBase = httpsUrl.endsWith('/') ? httpsUrl : `${httpsUrl}/`;
+        for (const tld of tlds) {
+          if (typeof tld === 'string') tldMap.set(tld.toLowerCase(), normalizedBase);
+        }
+      }
+      feedCache.ianaRdap = { fetchedAt: Date.now(), tldMap };
+      return tldMap;
     }
-  }
-  feedCache.ianaRdap = { fetchedAt: now, tldMap };
-  return tldMap;
+  );
 }
 
 async function lookupDomainAgeRdap(apexDomain: string): Promise<DomainAgeResult> {
@@ -708,8 +776,11 @@ async function lookupDomainAgeRdap(apexDomain: string): Promise<DomainAgeResult>
   }
 
   try {
-    const tldMap = await getIanaRdapTldMap();
-    const baseUrl = tldMap.get(tld);
+    let baseUrl: string | undefined = FAST_RDAP_TLD_SERVERS[tld];
+    if (!baseUrl) {
+      const tldMap = await getIanaRdapTldMap();
+      baseUrl = tldMap.get(tld);
+    }
     if (!baseUrl || !baseUrl.startsWith('https://')) {
       return {
         status: 'unavailable',
@@ -721,7 +792,7 @@ async function lookupDomainAgeRdap(apexDomain: string): Promise<DomainAgeResult>
       };
     }
 
-    const res = await fetchWithTimeout(`${baseUrl}domain/${encodeURIComponent(apexDomain)}`, {}, 7000);
+    const res = await fetchWithTimeout(`${baseUrl}domain/${encodeURIComponent(apexDomain)}`, {}, 3500);
     if (!res.ok) {
       return {
         status: 'unavailable',
@@ -811,7 +882,7 @@ async function resolveShortLinkViaUnshorten(url: string): Promise<{
 }> {
   try {
     const endpoint = `https://unshorten.me/json/${encodeURIComponent(url)}`;
-    const res = await fetchWithTimeout(endpoint, {}, 7000);
+    const res = await fetchWithTimeout(endpoint, {}, 3500);
     if (!res.ok) {
       return {
         used: true,
@@ -1170,17 +1241,21 @@ export async function scanLinkClientSide(
   );
   const officialMatchedBrand = finalLex.officialMatchedBrand || origLex.officialMatchedBrand;
 
-  // Stage 3: Client-side CORS Threat Intelligence Feeds
+  // Stage 3 & 4: Run CORS Threat Intelligence Feeds AND DNS/RDAP in parallel (eliminates sequential waterfall)
   onProgress?.({ stage: 'threat_feeds', percent: 55 });
 
-  const [openPhishRes, scamSnifferRes, metamaskRes, phishingDbRes, goPlusRes] =
-    await Promise.allSettled([
-      getOpenPhishSet(),
-      getScamSnifferSet(),
-      getMetaMaskConfig(),
-      getPhishingDbTodaySet(),
-      queryGoPlusDapp(finalUrl),
-    ]);
+  const [openPhishRes, scamSnifferRes, metamaskRes, phishingDbRes, goPlusRes, dnsRes, rdapRes] =
+    await Promise.all([
+      Promise.allSettled([
+        getOpenPhishSet(),
+        getScamSnifferSet(),
+        getMetaMaskConfig(),
+        getPhishingDbTodaySet(),
+        queryGoPlusDapp(finalUrl),
+      ]),
+      resolveDnsDoh(finalHostname),
+      lookupDomainAgeRdap(apexDomain),
+    ]).then(([feedSettled, dns, rdap]) => [...feedSettled, dns, rdap] as const);
 
   const normalizedOriginalNoSlash = originalUrl.toLowerCase().replace(/\/+$/, '');
   const normalizedFinalNoSlash = finalUrl.toLowerCase().replace(/\/+$/, '');
@@ -1389,12 +1464,8 @@ export async function scanLinkClientSide(
     });
   }
 
-  // Stage 4: DNS & RDAP Domain Age
+  // Stage 4: DNS & RDAP Domain Age (already resolved in parallel above)
   onProgress?.({ stage: 'dns_rdap', percent: 82 });
-  const [dnsRes, rdapRes] = await Promise.all([
-    resolveDnsDoh(finalHostname),
-    lookupDomainAgeRdap(apexDomain),
-  ]);
 
   providers.push({
     id: 'doh',

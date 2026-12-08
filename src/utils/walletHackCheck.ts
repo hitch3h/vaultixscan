@@ -28,8 +28,8 @@ export const PUBLIC_RPC_CONFIGS: Record<EvmChain, PublicRpcConfig> = {
   ETH: {
     chain: 'ETH',
     unit: 'ETH',
-    primaryRpc: 'https://eth.llamarpc.com',
-    fallbackRpcs: ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org'],
+    primaryRpc: 'https://ethereum-rpc.publicnode.com',
+    fallbackRpcs: ['https://eth.drpc.org', 'https://eth.llamarpc.com'],
     emptyBalanceThreshold: 0.002,
     explorerHistoryApi: 'https://eth.blockscout.com/api/v2/addresses',
   },
@@ -43,8 +43,8 @@ export const PUBLIC_RPC_CONFIGS: Record<EvmChain, PublicRpcConfig> = {
   POLYGON: {
     chain: 'POLYGON',
     unit: 'POL',
-    primaryRpc: 'https://polygon-rpc.com',
-    fallbackRpcs: ['https://polygon-bor-rpc.publicnode.com', 'https://polygon.drpc.org'],
+    primaryRpc: 'https://polygon-bor-rpc.publicnode.com',
+    fallbackRpcs: ['https://polygon.drpc.org', 'https://polygon-rpc.com'],
     emptyBalanceThreshold: 0.5,
   },
 };
@@ -297,7 +297,7 @@ function extractApproveSpender(rawInput: unknown): string | null {
 
 async function fetchBlockscoutEthHistory(
   address: string,
-  timeoutMs = 6000
+  timeoutMs = 3000
 ): Promise<{
   txs: EvmNormalizedTx[];
   discoveredSpenders: string[];
@@ -419,39 +419,65 @@ export async function checkEvmWalletViaPublicRpc(
   const coreBatch: JsonRpcReq[] = [
     { jsonrpc: '2.0', id: 1, method: 'eth_getBalance', params: [address, 'latest'] },
     { jsonrpc: '2.0', id: 2, method: 'eth_getTransactionCount', params: [address, 'latest'] },
-    { jsonrpc: '2.0', id: 3, method: 'eth_getBlockByNumber', params: ['latest', true] },
+    { jsonrpc: '2.0', id: 3, method: 'eth_getBlockByNumber', params: ['latest', false] },
   ];
 
   // Start optional Blockscout history fetch in parallel for ETH without blocking RPC failures
   const historyPromise =
     chain === 'ETH'
-      ? fetchBlockscoutEthHistory(address)
+      ? fetchBlockscoutEthHistory(address, 3000)
       : Promise.resolve({ txs: [] as EvmNormalizedTx[], discoveredSpenders: [] as string[] });
 
-  for (let i = 0; i < rpcCandidates.length; i++) {
-    const candidate = rpcCandidates[i];
-    try {
-      const resp = await postJsonRpcBatch(candidate, coreBatch, 7500);
-      const balResp = resp.find((r) => r.id === 1);
-      const nonceResp = resp.find((r) => r.id === 2);
+  const queryCandidate = async (candidate: string): Promise<{ candidate: string; resp: JsonRpcResp[] }> => {
+    const resp = await postJsonRpcBatch(candidate, coreBatch, 3500);
+    const balResp = resp.find((r) => r.id === 1);
+    const nonceResp = resp.find((r) => r.id === 2);
 
-      if (!balResp || balResp.error || typeof balResp.result !== 'string') {
-        throw new Error(balResp?.error?.message || 'eth_getBalance returned invalid result');
-      }
-      if (!nonceResp || nonceResp.error || typeof nonceResp.result !== 'string') {
-        throw new Error(nonceResp?.error?.message || 'eth_getTransactionCount returned invalid result');
-      }
-
-      activeRpc = candidate;
-      coreResponses = resp;
-      break;
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err || 'Unknown RPC error');
-      errors.push(`${new URL(candidate).hostname}: ${msg}`);
-      if (i === 0) {
-        primaryError = msg;
-      }
+    if (!balResp || balResp.error || typeof balResp.result !== 'string') {
+      throw new Error(balResp?.error?.message || 'eth_getBalance returned invalid result');
     }
+    if (!nonceResp || nonceResp.error || typeof nonceResp.result !== 'string') {
+      throw new Error(nonceResp?.error?.message || 'eth_getTransactionCount returned invalid result');
+    }
+    return { candidate, resp };
+  };
+
+  // Fast staggered race: try primary immediately; if primary errors or takes >550ms, race fallbacks in parallel
+  try {
+    let primarySettled = false;
+    const primaryAttempt = queryCandidate(rpcCandidates[0]).catch((err) => {
+      primarySettled = true;
+      const msg = err instanceof Error ? err.message : String(err || 'Unknown RPC error');
+      primaryError = msg;
+      errors.push(`${new URL(rpcCandidates[0]).hostname}: ${msg}`);
+      throw err;
+    });
+
+    const staggeredFallbacks = rpcCandidates.slice(1).map(async (candidate, idx) => {
+      await new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, primarySettled ? idx * 50 : 550 + idx * 120);
+        primaryAttempt.then(
+          () => clearTimeout(timer),
+          () => {
+            clearTimeout(timer);
+            resolve();
+          }
+        );
+      });
+      try {
+        return await queryCandidate(candidate);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err || 'Unknown RPC error');
+        errors.push(`${new URL(candidate).hostname}: ${msg}`);
+        throw err;
+      }
+    });
+
+    const winner = await Promise.any([primaryAttempt, ...staggeredFallbacks]);
+    activeRpc = winner.candidate;
+    coreResponses = winner.resp;
+  } catch {
+    coreResponses = null;
   }
 
   const history = await historyPromise;
@@ -507,7 +533,7 @@ export async function checkEvmWalletViaPublicRpc(
   const latestBlockTxs = Array.isArray(blockObj?.transactions) ? blockObj.transactions : [];
   const mergedTxs: EvmNormalizedTx[] = [...history.txs];
   const existingHashes = new Set(mergedTxs.map((t) => t.hash.toLowerCase()).filter(Boolean));
-  const extraSpenders = new Set<string>(history.discoveredSpenders.map((s) => s.toLowerCase()));
+  const extraSpenders = new Set<string>(history.discoveredSpenders.slice(0, 30).map((s) => s.toLowerCase()));
 
   for (const btx of latestBlockTxs) {
     const from = typeof btx?.from === 'string' ? btx.from : '';
@@ -536,94 +562,108 @@ export async function checkEvmWalletViaPublicRpc(
   // -------------------------------------------------------------------------
   // Token Approval Verification via eth_call: allowance(owner, spender)
   // -------------------------------------------------------------------------
-  const spendersToCheck = new Map<string, { label: string; isKnownDex: boolean }>();
-  for (const [dexAddr, dexName] of Object.entries(KNOWN_DEX_WHITELIST)) {
-    spendersToCheck.set(dexAddr.toLowerCase(), { label: dexName, isKnownDex: true });
-  }
-  for (const scam of KNOWN_HIGH_RISK_SPENDERS) {
-    const low = scam.address.toLowerCase();
-    if (!spendersToCheck.has(low)) {
-      spendersToCheck.set(low, { label: scam.label, isKnownDex: false });
-    }
-  }
-  for (const discovered of extraSpenders) {
-    const low = discovered.toLowerCase();
-    if (!spendersToCheck.has(low)) {
-      const blocklistHit = findScamEntry(low);
-      spendersToCheck.set(low, {
-        label: blocklistHit ? blocklistHit.label : 'Unknown Contract',
-        isKnownDex: false,
-      });
-    }
-  }
-
-  const tokens = MONITORED_STABLE_TOKENS[chain] || [];
-  const approvalCalls: Array<{
-    req: JsonRpcReq;
-    token: MonitoredTokenContract;
-    spender: string;
-    spenderLabel: string;
-    isKnownDex: boolean;
-  }> = [];
-
-  let callId = 100;
-  for (const token of tokens) {
-    for (const [spender, meta] of spendersToCheck.entries()) {
-      approvalCalls.push({
-        req: {
-          jsonrpc: '2.0',
-          id: callId++,
-          method: 'eth_call',
-          params: [
-            {
-              to: token.address,
-              data: encodeAllowanceCalldata(address, spender),
-            },
-            'latest',
-          ],
-        },
-        token,
-        spender,
-        spenderLabel: meta.label,
-        isKnownDex: meta.isKnownDex,
-      });
-    }
-  }
-
   const approvals: TokenApprovalFinding[] = [];
-  // Chunk eth_call batches cleanly (~30 calls per batch) so public RPCs never reject oversized batch
-  const CHUNK_SIZE = 30;
-  for (let offset = 0; offset < approvalCalls.length; offset += CHUNK_SIZE) {
-    const chunk = approvalCalls.slice(offset, offset + CHUNK_SIZE);
-    try {
-      const chunkResp = await postJsonRpcBatch(
-        activeRpc,
-        chunk.map((c) => c.req),
-        7500
-      );
-      const respMap = new Map<number, JsonRpcResp>();
-      for (const item of chunkResp) {
-        if (typeof item?.id === 'number') respMap.set(item.id, item);
+  // An address with txCount === 0 and no observed transactions cannot have sent on-chain approve() txs
+  if (txCount > 0 || mergedTxs.length > 0) {
+    const spendersToCheck = new Map<string, { label: string; isKnownDex: boolean }>();
+    for (const [dexAddr, dexName] of Object.entries(KNOWN_DEX_WHITELIST)) {
+      spendersToCheck.set(dexAddr.toLowerCase(), { label: dexName, isKnownDex: true });
+    }
+    for (const scam of KNOWN_HIGH_RISK_SPENDERS) {
+      const low = scam.address.toLowerCase();
+      if (!spendersToCheck.has(low)) {
+        spendersToCheck.set(low, { label: scam.label, isKnownDex: false });
       }
-      for (const call of chunk) {
-        const res = respMap.get(call.req.id);
-        if (!res || res.error) continue;
-        const rawAllowance = parseHexBigInt(res.result);
-        if (rawAllowance !== null && rawAllowance > 0n) {
-          const isUnlimited = rawAllowance >= UNLIMITED_ALLOWANCE_THRESHOLD;
-          approvals.push({
-            tokenSymbol: call.token.symbol,
-            tokenAddress: call.token.address,
-            spender: call.spender,
-            spenderLabel: call.spenderLabel,
-            isKnownDex: call.isKnownDex,
-            isUnlimited,
-            allowanceFormatted: formatTokenAllowance(rawAllowance, call.token.decimals, call.token.symbol),
-          });
+    }
+    for (const discovered of extraSpenders) {
+      const low = discovered.toLowerCase();
+      if (!spendersToCheck.has(low)) {
+        const blocklistHit = findScamEntry(low);
+        spendersToCheck.set(low, {
+          label: blocklistHit ? blocklistHit.label : 'Unknown Contract',
+          isKnownDex: false,
+        });
+      }
+    }
+
+    const tokens = MONITORED_STABLE_TOKENS[chain] || [];
+    const approvalCalls: Array<{
+      req: JsonRpcReq;
+      token: MonitoredTokenContract;
+      spender: string;
+      spenderLabel: string;
+      isKnownDex: boolean;
+    }> = [];
+
+    let callId = 100;
+    for (const token of tokens) {
+      for (const [spender, meta] of spendersToCheck.entries()) {
+        approvalCalls.push({
+          req: {
+            jsonrpc: '2.0',
+            id: callId++,
+            method: 'eth_call',
+            params: [
+              {
+                to: token.address,
+                data: encodeAllowanceCalldata(address, spender),
+              },
+              'latest',
+            ],
+          },
+          token,
+          spender,
+          spenderLabel: meta.label,
+          isKnownDex: meta.isKnownDex,
+        });
+      }
+    }
+
+    // Chunk eth_call batches (~30 calls per batch) and run chunks in parallel for fast response
+    const CHUNK_SIZE = 30;
+    const chunks: Array<typeof approvalCalls> = [];
+    for (let offset = 0; offset < approvalCalls.length; offset += CHUNK_SIZE) {
+      chunks.push(approvalCalls.slice(offset, offset + CHUNK_SIZE));
+    }
+
+    const CONCURRENCY = 4;
+    for (let start = 0; start < chunks.length; start += CONCURRENCY) {
+      const batchGroup = chunks.slice(start, start + CONCURRENCY);
+      const batchResults = await Promise.allSettled(
+        batchGroup.map((chunk) =>
+          postJsonRpcBatch(
+            activeRpc,
+            chunk.map((c) => c.req),
+            3500
+          ).then((chunkResp) => ({ chunk, chunkResp }))
+        )
+      );
+
+      for (const settled of batchResults) {
+        if (settled.status !== 'fulfilled') continue;
+        const { chunk, chunkResp } = settled.value;
+        const respMap = new Map<number, JsonRpcResp>();
+        for (const item of chunkResp) {
+          if (typeof item?.id === 'number') respMap.set(item.id, item);
+        }
+        for (const call of chunk) {
+          const res = respMap.get(call.req.id);
+          if (!res || res.error) continue;
+          const rawAllowance = parseHexBigInt(res.result);
+          if (rawAllowance !== null && rawAllowance > 0n) {
+            const isUnlimited = rawAllowance >= UNLIMITED_ALLOWANCE_THRESHOLD;
+            approvals.push({
+              tokenSymbol: call.token.symbol,
+              tokenAddress: call.token.address,
+              spender: call.spender,
+              spenderLabel: call.spenderLabel,
+              isKnownDex: call.isKnownDex,
+              isUnlimited,
+              allowanceFormatted: formatTokenAllowance(rawAllowance, call.token.decimals, call.token.symbol),
+            });
+          }
         }
       }
-    } catch {
-      // If an RPC rejects a specific eth_call batch, continue gracefully without breaking core balance/nonce
     }
   }
 

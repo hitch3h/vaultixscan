@@ -468,7 +468,7 @@ interface NormalizedTx {
   isOutgoing: boolean;
 }
 
-async function fetchJsonWithTimeout(url: string, timeoutMs = 8000): Promise<unknown> {
+async function fetchJsonWithTimeout(url: string, timeoutMs = 4000): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -687,13 +687,22 @@ async function queryEvmViaRpc(
 }
 
 async function queryBtcBlockstream(address: string): Promise<BlockchainSummary> {
-  const explorerName = 'Blockstream.info';
+  let explorerName = 'Mempool.space / Blockstream';
   const unit = 'BTC';
   try {
-    const [infoJson, txsJson] = await Promise.all([
-      fetchJsonWithTimeout(`https://blockstream.info/api/address/${encodeURIComponent(address)}`),
-      fetchJsonWithTimeout(`https://blockstream.info/api/address/${encodeURIComponent(address)}/txs`),
+    const fetchEsplora = async (base: string, label: string) => {
+      const [infoJson, txsJson] = await Promise.all([
+        fetchJsonWithTimeout(`${base}/address/${encodeURIComponent(address)}`, 4000),
+        fetchJsonWithTimeout(`${base}/address/${encodeURIComponent(address)}/txs`, 4000),
+      ]);
+      return { infoJson, txsJson, label };
+    };
+
+    const { infoJson, txsJson, label } = await Promise.any([
+      fetchEsplora('https://mempool.space/api', 'Mempool.space'),
+      fetchEsplora('https://blockstream.info/api', 'Blockstream.info'),
     ]);
+    explorerName = label;
 
     const info = (infoJson && typeof infoJson === 'object' ? infoJson : {}) as {
       chain_stats?: { funded_txo_sum?: number; spent_txo_sum?: number; tx_count?: number };
@@ -797,15 +806,19 @@ async function queryBtcBlockstream(address: string): Promise<BlockchainSummary> 
 }
 
 async function queryTronscan(address: string): Promise<BlockchainSummary> {
-  const explorerName = 'TronScan';
+  let explorerName = 'TronScan';
   const unit = 'TRX';
   try {
     const [accJson, txJson] = await Promise.all([
-      fetchJsonWithTimeout(`https://apilist.tronscanapi.com/api/account?address=${encodeURIComponent(address)}`),
+      fetchJsonWithTimeout(
+        `https://apilist.tronscanapi.com/api/account?address=${encodeURIComponent(address)}`,
+        3500
+      ),
       fetchJsonWithTimeout(
         `https://apilist.tronscanapi.com/api/transaction?address=${encodeURIComponent(
           address
-        )}&limit=50&sort=-timestamp`
+        )}&limit=50&sort=-timestamp`,
+        3500
       ).catch(() => null),
     ]);
 
@@ -848,6 +861,31 @@ async function queryTronscan(address: string): Promise<BlockchainSummary> {
       normalized
     );
   } catch (err) {
+    // Fallback to TronGrid v1 account endpoint if TronScan rate-limits (HTTP 429) or fails
+    try {
+      const tgJson = (await fetchJsonWithTimeout(
+        `https://api.trongrid.io/v1/accounts/${encodeURIComponent(address)}`,
+        3500
+      )) as { data?: Array<{ balance?: number; create_time?: number; latest_opration_time?: number }> };
+      if (tgJson && Array.isArray(tgJson.data)) {
+        explorerName = 'TronGrid';
+        const acc = tgJson.data[0];
+        const currentBalance = acc && typeof acc.balance === 'number' ? acc.balance / 1e6 : 0;
+        const hasActivity = Boolean(acc && (acc.create_time || acc.latest_opration_time));
+        return analyzeTransactions(
+          address,
+          'TRX',
+          explorerName,
+          unit,
+          currentBalance,
+          hasActivity ? 1 : 0,
+          []
+        );
+      }
+    } catch {
+      // ignore fallback error and surface primary error cleanly
+    }
+
     return {
       available: false,
       explorerName,
