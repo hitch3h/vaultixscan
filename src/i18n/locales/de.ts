@@ -377,6 +377,42 @@ export const de: VaultixTranslations = {
     keyTakeaways: 'Wichtige Erkenntnisse',
     items: [
       {
+        id: 'crypto-wallet-hacked-7-signs',
+        category: 'Wallet-Sicherheit',
+        readMinutes: 4,
+        publishedDate: '2026-12-06',
+        title: 'Woran erkennt man, ob eine Krypto-Wallet gehackt wurde? 7 Anzeichen',
+        excerpt: 'Erkennen Sie die 7 deutlichsten Warnsignale einer kompromittierten Krypto-Wallet – und wie Sie Freigaben sofort widerrufen und Restguthaben sichern.',
+        paragraphs: [
+          '1. Unbekannte Transaktionen: In Ihrem Verlauf erscheinen ausgehende Überweisungen oder Contract-Aufrufe, die Sie nie signiert haben. 2. Plötzlicher Guthabenabfall: Gas- oder Token-Bestände fallen nach einem unerwarteten Transfer schlagartig gegen null. 3. Genehmigung unbekannter Contracts: Bösartige dApps verlangen oft unbegrenzte Token-Freigaben, um ERC-20-Bestände später abzuziehen.',
+          '4. Seed-Phrase geleakt: Wenn Sie Ihre Wiederherstellungsphrase auf einer Website, in einem Formular oder einer ungeprüften App eingegeben haben, haben Angreifer volle Kontrolle. 5. Gefälschte Support-Nachrichten: Betrüger geben sich auf Telegram, Discord oder per E-Mail als Wallet- oder Börsen-Support aus. 6. Wallet verbindet sich mit unbekannten Seiten: Unbekannte WalletConnect-Sitzungen oder fremde verbundene Websites weisen auf ein Risiko hin.',
+          '7. Was Sie sofort tun sollten: Widerrufen Sie verdächtige Token-Freigaben, verschieben Sie verbleibende Mittel in eine brandneue saubere Wallet mit neuer Seed-Phrase und teilen Sie niemals Ihre Seed-Phrase. Prüfen Sie Adressen auf Salden, Drain-Muster und unbegrenzte Freigaben mit dem VaultixScan Wallet-Checker.',
+        ],
+        takeaways: [
+          'Achten Sie auf unbekannte ausgehende Transaktionen, plötzliche Guthabenverluste und fremde verbundene Websites.',
+          'Widerrufen Sie unbegrenzte Freigaben an unbekannte Contracts und sichern Sie Restbestände auf einer neuen Wallet.',
+          'Teilen Sie niemals Ihre Seed-Phrase und prüfen Sie verdächtige Adressen mit dem VaultixScan Wallet-Checker.',
+        ],
+      },
+      {
+        id: '5-signs-link-is-a-scam',
+        category: 'Anti-Phishing',
+        readMinutes: 3,
+        publishedDate: '2026-12-06',
+        title: '5 Anzeichen, dass ein Link ein Betrug ist – vor dem Klicken prüfen',
+        excerpt: 'Lernen Sie die 5 typischen Warnsignale von Krypto-Phishing-Links kennen – von Tippfehler-Domains bis hin zu gefälschten Airdrops.',
+        paragraphs: [
+          '1. Falsch geschriebene Domain: Angreifer vertauschen Buchstaben, fügen Bindestriche ein oder nutzen ähnliche Endungen, um echte Wallets und Börsen zu imitieren. 2. Dringende Nachricht („Jetzt handeln“): Betrüger erzeugen künstlichen Zeitdruck und behaupten etwa, Ihr Konto werde gesperrt.',
+          '3. Frage nach der Seed-Phrase: Seriöse Dienste fragen niemals nach Ihren 12 oder 24 Wiederherstellungswörtern – jeder solche Link ist Betrug. 4. Gefälschter Airdrop: Unangeforderte Bonus-Tokens oder „Belohnung beanspruchen“-Banner verbergen oft bösartige Freigaben. 5. Kein HTTPS: Unverschlüsselte http://-Links sind ein klares Warnsignal.',
+          'Prüfen Sie verdächtige URLs, Kurzlinks und Chat-Nachrichten stets vor dem Klicken oder Verbinden einer Wallet mit dem VaultixScan Link-Scanner.',
+        ],
+        takeaways: [
+          'Prüfen Sie Domain-Schreibweisen genau und meiden Sie Links mit künstlichem Zeitdruck oder Fake-Airdrops.',
+          'Öffnen Sie keine http://-Links ohne HTTPS und geben Sie nirgendwo Ihre Seed-Phrase ein.',
+          'Testen Sie jede unbekannte URL vor dem Klicken mit dem VaultixScan Link-Scanner.',
+        ],
+      },
+      {
         id: 'eip7702-sweeper-protection',
         category: 'Wallet-Sicherheit',
         readMinutes: 4,
@@ -474,7 +510,7 @@ export const de: VaultixTranslations = {
     privacy: {
       title: 'Datenschutzrichtlinie',
       subtitle: 'Wie VAULTIX (VaultixScan.online) browserbasierte Prüfungen, Datenschutz und Google AdSense-Cookies handhabt.',
-      lastUpdated: 'Stand: Dezember 2026 · Domain: https://vaultixscan.online · Kontakt: hitch3h@gmail.com',
+      lastUpdated: 'Stand: Dezember 2026 · Domain: https://vaultixscan.online · Kontakt: contact@vaultixscan.online',
       sections: [
         {
           heading: '1. Welche Daten wir erfassen',
@@ -490,7 +526,7 @@ export const de: VaultixTranslations = {
         },
         {
           heading: '4. Ihre Rechte (DSGVO / EWR / UK / CCPA)',
-          body: 'Besucher aus dem EWR, Großbritannien, der Schweiz, Kalifornien und weltweit können ihre Werbe-Einwilligung jederzeit über die Cookie-Einstellungen ändern oder widerrufen, den lokalen Browser-Speicher löschen oder sich an hitch3h@gmail.com wenden.',
+          body: 'Besucher aus dem EWR, Großbritannien, der Schweiz, Kalifornien und weltweit können ihre Werbe-Einwilligung jederzeit über die Cookie-Einstellungen ändern oder widerrufen, den lokalen Browser-Speicher löschen oder sich an contact@vaultixscan.online wenden.',
         },
         {
           heading: '5. Jugendschutz & Aktualisierungen',
@@ -528,7 +564,7 @@ export const de: VaultixTranslations = {
         },
         {
           heading: '5. Zulässige Nutzung & Kontakt',
-          body: 'Automatisiertes Scraping oder Missbrauch des Dienstes ist untersagt. Rechtliche Anfragen richten Sie bitte an hitch3h@gmail.com.',
+          body: 'Automatisiertes Scraping oder Missbrauch des Dienstes ist untersagt. Rechtliche Anfragen richten Sie bitte an contact@vaultixscan.online.',
         },
       ],
     },
@@ -536,7 +572,7 @@ export const de: VaultixTranslations = {
       title: 'Kontakt',
       subtitle: 'Kontaktieren Sie den Betreiber von VAULTIX für Fehlerberichte, Korrekturen oder Anfragen.',
       emailLabel: 'Offizielle E-Mail-Adresse',
-      emailValue: 'hitch3h@gmail.com',
+      emailValue: 'contact@vaultixscan.online',
       emailButton: 'E-Mail senden',
       scopeTitle: 'Kontaktmöglichkeiten',
       scopeItems: [

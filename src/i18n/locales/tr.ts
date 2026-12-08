@@ -377,6 +377,42 @@ export const tr: VaultixTranslations = {
     keyTakeaways: 'Önemli Çıkarımlar',
     items: [
       {
+        id: 'crypto-wallet-hacked-7-signs',
+        category: 'Cüzdan Güvenliği',
+        readMinutes: 4,
+        publishedDate: '2026-12-06',
+        title: 'Kripto Cüzdanınızın Hacklendiğini Nasıl Anlarsınız? 7 İşaret',
+        excerpt: 'Ele geçirilmiş bir kripto cüzdanın 7 temel işaretini ve hemen atmanız gereken adımları öğrenin.',
+        paragraphs: [
+          '1. Bilinmeyen işlemler: Sizin onaylamadığınız giden transferler görünür. 2. Bakiye düşüşü: Bakiye aniden sıfıra yaklaşır. 3. Bilinmeyen sözleşmelere onay verilmesi: Zararlı siteler sınırsız token yetkisi almış olabilir.',
+          '4. Kurtarma cümlesinin sızması: Seed phrase’inizi bir web sitesine veya forma girdiyseniz saldırgan tam kontrol kazanır. 5. Sahte destek mesajları: Sahte yetkililer işlem imzalamanız için baskı yapar. 6. Cüzdanın tanınmayan sitelere bağlanması: Şüpheli WalletConnect oturumları açık kalır.',
+          '7. Ne yapmalısınız: Tüm şüpheli onayları iptal edin, kalan varlıkları yeni bir cüzdana taşıyın ve kurtarma cümlenizi asla paylaşmayın. Kontrol için VaultixScan Wallet Checker kullanın.',
+        ],
+        takeaways: [
+          'Bilinmeyen işlemleri, ani bakiye düşüşlerini ve yabancı bağlantıları takip edin.',
+          'Bilinmeyen sözleşmelere verilen sınırsız izinleri iptal edip temiz cüzdana geçin.',
+          'Kurtarma cümlenizi asla paylaşmayın; VaultixScan Wallet Checker ile denetleyin.',
+        ],
+      },
+      {
+        id: '5-signs-link-is-a-scam',
+        category: 'Kimlik Avı Önleme',
+        readMinutes: 3,
+        publishedDate: '2026-12-06',
+        title: 'Bir Bağlantının Dolandırıcılık Olduğunun 5 İşareti - Tıklamadan Kontrol Et',
+        excerpt: 'Şüpheli bir bağlantıyı açmadan önce dikkat etmeniz gereken 5 temel uyarı işareti.',
+        paragraphs: [
+          '1. Yanlış yazılmış alan adı: Güvenilir markaları taklit eden harf değişiklikleri veya ek tireler. 2. Acil «hemen harekete geç» mesajı: Düşünmeden tıklamanız için kurulan yapay zaman baskısı.',
+          '3. Kurtarma cümlesi istemesi: Gerçek platformlar asla seed phrase istemez. 4. Sahte airdrop: Onay çalmak için sunulan sahte ödüller. 5. HTTPS olmaması: Şifresiz ve güvensiz bağlantı.',
+          'Tıklamadan önce her zaman VaultixScan Link Scanner ile bağlantıyı kontrol edin.',
+        ],
+        takeaways: [
+          'Alan adı yazımını kontrol edin; acil uyarılara ve sahte airdrop vaatlerine kanmayın.',
+          'HTTPS olmayan bağlantıları açmayın ve asla kurtarma cümlenizi girmeyin.',
+          'Tıklamadan önce mutlaka VaultixScan Link Scanner ile tarayın.',
+        ],
+      },
+      {
         id: 'eip7702-sweeper-protection',
         category: 'Cüzdan Güvenliği',
         readMinutes: 4,
@@ -474,7 +510,7 @@ export const tr: VaultixTranslations = {
     privacy: {
       title: 'Gizlilik Politikası',
       subtitle: 'VAULTIX (VaultixScan.online) tarayıcı içi güvenlik kontrollerini, veri gizliliğini ve Google AdSense çerezlerini nasıl yönetir.',
-      lastUpdated: 'Yürürlük Tarihi: Aralık 2026 · Alan Adı: https://vaultixscan.online · İletişim: hitch3h@gmail.com',
+      lastUpdated: 'Yürürlük Tarihi: Aralık 2026 · Alan Adı: https://vaultixscan.online · İletişim: contact@vaultixscan.online',
       sections: [
         {
           heading: '1. Hangi Verileri Topluyoruz',
@@ -490,7 +526,7 @@ export const tr: VaultixTranslations = {
         },
         {
           heading: '4. Haklarınız (GDPR / AEA / İngiltere / CCPA) ve İletişim',
-          body: 'AEA, Birleşik Krallık, İsviçre, Kaliforniya ve tüm dünyadaki ziyaretçiler Çerez Ayarları üzerinden reklam onayını istedikleri zaman değiştirebilir veya geri çekebilir, yerel tarayıcı depolamasını temizleyebilir ya da gizlilik soruları için hitch3h@gmail.com adresine yazabilir.',
+          body: 'AEA, Birleşik Krallık, İsviçre, Kaliforniya ve tüm dünyadaki ziyaretçiler Çerez Ayarları üzerinden reklam onayını istedikleri zaman değiştirebilir veya geri çekebilir, yerel tarayıcı depolamasını temizleyebilir ya da gizlilik soruları için contact@vaultixscan.online adresine yazabilir.',
         },
         {
           heading: '5. Çocukların Gizliliği ve Güncellemeler',
@@ -528,7 +564,7 @@ export const tr: VaultixTranslations = {
         },
         {
           heading: '5. Kabul Edilebilir Kullanım ve İletişim',
-          body: 'Otomatik kötüye kullanım veya hizmet engelleme girişimleri yasaktır. Yasal bildirimler ve talepler için hitch3h@gmail.com adresine ulaşabilirsiniz.',
+          body: 'Otomatik kötüye kullanım veya hizmet engelleme girişimleri yasaktır. Yasal bildirimler ve talepler için contact@vaultixscan.online adresine ulaşabilirsiniz.',
         },
       ],
     },
@@ -536,7 +572,7 @@ export const tr: VaultixTranslations = {
       title: 'İletişim',
       subtitle: 'Hata bildirimi, tehdit listesi düzeltmesi veya geliştirme önerileri için VAULTIX yöneticisine ulaşın.',
       emailLabel: 'Resmi Proje E-postası',
-      emailValue: 'hitch3h@gmail.com',
+      emailValue: 'contact@vaultixscan.online',
       emailButton: 'E-posta Gönder',
       scopeTitle: 'İletişim Konuları',
       scopeItems: [

@@ -38,47 +38,47 @@ const RISK_STYLES: Record<
   { badge: string; border: string; accent: string }
 > = {
   safe: {
-    badge: 'text-emerald-700 border-emerald-200 bg-emerald-50',
-    border: 'border-emerald-200',
-    accent: 'text-emerald-700',
+    badge: 'text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/60',
+    border: 'border-emerald-200 dark:border-emerald-700/60',
+    accent: 'text-emerald-700 dark:text-emerald-400',
   },
   low: {
-    badge: 'text-sky-700 border-sky-200 bg-sky-50',
-    border: 'border-sky-200',
-    accent: 'text-sky-700',
+    badge: 'text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-700/60 bg-sky-50 dark:bg-sky-950/60',
+    border: 'border-sky-200 dark:border-sky-700/60',
+    accent: 'text-sky-700 dark:text-sky-400',
   },
   medium: {
-    badge: 'text-amber-700 border-amber-200 bg-amber-50',
-    border: 'border-amber-200',
-    accent: 'text-amber-700',
+    badge: 'text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/60',
+    border: 'border-amber-200 dark:border-amber-700/60',
+    accent: 'text-amber-700 dark:text-amber-400',
   },
   high: {
-    badge: 'text-orange-700 border-orange-200 bg-orange-50',
-    border: 'border-orange-300',
-    accent: 'text-orange-700',
+    badge: 'text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-700/60 bg-orange-50 dark:bg-orange-950/60',
+    border: 'border-orange-300 dark:border-orange-700/70',
+    accent: 'text-orange-700 dark:text-orange-400',
   },
   critical: {
-    badge: 'text-red-700 border-red-300 bg-red-50',
-    border: 'border-red-300',
-    accent: 'text-red-700',
+    badge: 'text-red-700 dark:text-red-300 border-red-300 dark:border-red-700/70 bg-red-50 dark:bg-red-950/60',
+    border: 'border-red-300 dark:border-red-700/70',
+    accent: 'text-red-700 dark:text-red-400',
   },
   unknown: {
-    badge: 'text-slate-800 border-slate-300 bg-slate-100',
-    border: 'border-slate-300',
-    accent: 'text-slate-700',
+    badge: 'text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800',
+    border: 'border-slate-300 dark:border-slate-700',
+    accent: 'text-slate-700 dark:text-slate-300',
   },
 };
 
 const HACKED_STYLES: Record<LikelyHackedStatus, string> = {
-  YES: 'text-red-700 border-red-300 bg-red-50',
-  NO: 'text-emerald-700 border-emerald-200 bg-emerald-50',
-  UNKNOWN: 'text-amber-700 border-amber-200 bg-amber-50',
+  YES: 'text-red-700 dark:text-red-300 border-red-300 dark:border-red-700/70 bg-red-50 dark:bg-red-950/60',
+  NO: 'text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/60',
+  UNKNOWN: 'text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/60',
 };
 
 function StatusSymbol({ status }: { status: CheckBadgeStatus }) {
   if (status === 'pass') {
     return (
-      <span className="inline-flex items-center gap-1 text-emerald-600 shrink-0" aria-hidden="true">
+      <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true">
         <span>✅</span>
         <CheckCircle2 className="w-4 h-4 hidden sm:inline" />
       </span>
@@ -86,14 +86,14 @@ function StatusSymbol({ status }: { status: CheckBadgeStatus }) {
   }
   if (status === 'warn') {
     return (
-      <span className="inline-flex items-center gap-1 text-amber-600 shrink-0" aria-hidden="true">
+      <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true">
         <span>⚠️</span>
         <AlertTriangle className="w-4 h-4 hidden sm:inline" />
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 text-red-600 shrink-0" aria-hidden="true">
+    <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true">
       <span>❌</span>
       <XCircle className="w-4 h-4 hidden sm:inline" />
     </span>
@@ -342,25 +342,25 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
   return (
     <div className="space-y-6">
       {/* Mandatory Seed Phrase Warning Banner */}
-      <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 md:p-5 flex items-start gap-3 text-xs sm:text-sm print:hidden">
-        <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+      <section className="rounded-xl border border-amber-200 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/50 p-4 md:p-5 flex items-start gap-3 text-xs sm:text-sm print:hidden">
+        <ShieldAlert className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <div className="font-bold text-amber-900">{ws.seedWarningTitle}</div>
-          <p className="text-amber-950 font-semibold">{ws.seedWarningBody}</p>
-          <p className="text-xs text-amber-800">{ws.browserOnlyNote}</p>
+          <div className="font-bold text-amber-900 dark:text-amber-200">{ws.seedWarningTitle}</div>
+          <p className="text-amber-950 dark:text-amber-100 font-semibold">{ws.seedWarningBody}</p>
+          <p className="text-xs text-amber-800 dark:text-amber-300/90">{ws.browserOnlyNote}</p>
         </div>
       </section>
 
       {/* Input Section */}
       <section className="vaultix-glass rounded-xl p-5 md:p-6 print:hidden">
-        <div className="flex items-center gap-2 text-xs text-sky-700 font-semibold mb-1">
+        <div className="flex items-center gap-2 text-xs text-sky-700 dark:text-sky-400 font-semibold mb-1">
           <Wallet className="w-4 h-4 shrink-0" />
           <span>{ws.badgeTitle}</span>
         </div>
-        <h1 className="balance-text text-xl md:text-2xl font-bold text-slate-900">
+        <h1 className="balance-text text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100">
           {ws.title}
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600 max-w-3xl leading-relaxed">{ws.subtitle}</p>
+        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">{ws.subtitle}</p>
 
         <form
           onSubmit={(e) => {
@@ -376,13 +376,13 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
               value={addressInput}
               onChange={(e) => setAddressInput(e.target.value)}
               placeholder={ws.inputPlaceholder}
-              className="flex-1 h-12 rounded-xl border border-slate-300 bg-white px-4 font-mono text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-600/15"
+              className="flex-1 h-12 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-4 font-mono text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-sky-600 dark:focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-600/15"
             />
 
             {addressInput.trim() && (
-              <div className="h-12 px-4 rounded-xl border border-slate-200 bg-slate-50 inline-flex items-center gap-2 text-xs shrink-0">
-                <span className="text-slate-600">{ws.detectedNetworkLabel}:</span>
-                <span className="font-mono font-bold text-sky-700">
+              <div className="h-12 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 inline-flex items-center gap-2 text-xs shrink-0">
+                <span className="text-slate-600 dark:text-slate-300">{ws.detectedNetworkLabel}:</span>
+                <span className="font-mono font-bold text-sky-700 dark:text-sky-400">
                   {liveDetection.detectedNetwork}
                 </span>
               </div>
@@ -392,7 +392,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
           {/* EVM Chain Selector when 0x address is entered */}
           {(liveDetection.supportsEvmNetworkSwitch || /^0x/i.test(addressInput.trim())) && (
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-slate-600">{ws.evmChainLabel}:</span>
+              <span className="text-slate-600 dark:text-slate-300">{ws.evmChainLabel}:</span>
               {(['ETH', 'BSC', 'POLYGON'] as const).map((chain) => (
                 <button
                   key={chain}
@@ -406,7 +406,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                   className={`px-3 py-1 rounded-lg border font-mono text-xs cursor-pointer transition-colors ${
                     evmChain === chain
                       ? 'bg-sky-600 text-white border-sky-600 font-semibold'
-                      : 'bg-white text-slate-700 border-slate-300 hover:border-sky-400'
+                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:border-sky-400 dark:hover:border-sky-500'
                   }`}
                 >
                   {chain}
@@ -430,7 +430,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                 type="button"
                 onClick={handleReset}
                 disabled={loading}
-                className="h-11 px-4 rounded-lg border border-slate-300 bg-white text-slate-700 hover:text-slate-900 hover:border-slate-400 text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="h-11 px-4 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500 text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>{ws.resetButton}</span>
@@ -440,7 +440,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
         </form>
 
         {/* Quick Examples */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span>{ws.examplesLabel}</span>
           {sampleAddresses.map((ex) => (
             <button
@@ -448,7 +448,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
               type="button"
               disabled={loading}
               onClick={() => void runCheck(ex.value, ex.chain)}
-              className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800 text-slate-700 text-[11px] cursor-pointer transition-colors"
+              className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-sky-300 dark:hover:border-sky-500 hover:bg-sky-50 dark:hover:bg-sky-950/60 hover:text-sky-800 dark:hover:text-sky-300 text-slate-700 dark:text-slate-200 text-[11px] cursor-pointer transition-colors"
             >
               {ex.label}
             </button>
@@ -456,10 +456,10 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
         </div>
 
         {/* How It Works Micro-Guide */}
-        <div className="mt-4 pt-3.5 border-t border-slate-200 flex items-start gap-2.5 text-xs text-slate-600">
-          <Lock className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+        <div className="mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-700/80 flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+          <Lock className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong className="text-slate-900">{ws.howItWorksTitle}: </strong>
+            <strong className="text-slate-900 dark:text-slate-100">{ws.howItWorksTitle}: </strong>
             {ws.howItWorksBody}
           </p>
         </div>
@@ -468,9 +468,9 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
       {/* Initial Empty State */}
       {!loading && !report && (
         <div className="vaultix-glass rounded-xl p-10 text-center print:hidden">
-          <ShieldCheck className="w-10 h-10 text-sky-600 mx-auto mb-3" />
-          <h2 className="text-base font-semibold text-slate-900">{ws.emptyTitle}</h2>
-          <p className="mt-1.5 text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+          <ShieldCheck className="w-10 h-10 text-sky-600 dark:text-sky-400 mx-auto mb-3" />
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">{ws.emptyTitle}</h2>
+          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">
             {ws.emptyBody}
           </p>
         </div>
@@ -487,8 +487,8 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-500">{ws.riskHeading}</span>
-                <span className="font-mono text-xs px-2.5 py-0.5 rounded border border-slate-200 bg-slate-50 text-sky-700 font-semibold">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{ws.riskHeading}</span>
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sky-700 dark:text-sky-400 font-semibold">
                   {report.detectedNetwork}
                 </span>
               </div>
@@ -501,19 +501,19 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                 >
                   {ws.riskLevels[report.riskLevel]?.label}
                 </span>
-                <code className="font-mono text-xs text-slate-700 break-all" dir="ltr">
+                <code className="font-mono text-xs text-slate-700 dark:text-slate-300 break-all" dir="ltr">
                   {report.maskedAddress}
                 </code>
               </div>
 
-              <p className="text-sm text-slate-800 leading-relaxed">
+              <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
                 {ws.riskLevels[report.riskLevel]?.summary}
               </p>
             </div>
 
             <div className="lg:col-span-5 vaultix-glass rounded-xl p-5 md:p-6 space-y-3 flex flex-col justify-between">
               <div className="space-y-2.5">
-                <div className="text-xs font-semibold text-slate-500">{ws.hackedHeading}</div>
+                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">{ws.hackedHeading}</div>
                 <div>
                   <span
                     className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg border text-sm font-bold ${
@@ -532,10 +532,10 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                 </div>
 
                 <div className="space-y-1 pt-1">
-                  <div className="text-[11px] font-semibold text-slate-500">
+                  <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     {ws.reasonsHeading}:
                   </div>
-                  <ul className="space-y-1 text-xs text-slate-700">
+                  <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300">
                     {safeReasonKeys.map((rk) => (
                       <li key={rk} className="leading-relaxed">
                         • {ws.reasonTexts[rk] || rk}
@@ -551,25 +551,25 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 print:hidden">
             {/* Checks List */}
             <div className="lg:col-span-7 vaultix-glass rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-sky-600" />
+              <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span>{ws.checksHeading}</span>
                 </h2>
-                <span className="font-mono text-xs text-slate-500 tabular-nums">
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                   {safeChecks.length}
                 </span>
               </div>
 
-              <div className="divide-y divide-slate-200">
+              <div className="divide-y divide-slate-200 dark:divide-slate-800">
                 {safeChecks.map((item) => (
                   <div key={item.id} className="p-4 md:px-5 flex items-start gap-3 text-xs">
                     <StatusSymbol status={item.status} />
                     <div className="space-y-0.5 flex-1">
-                      <div className="font-semibold text-slate-900">
+                      <div className="font-semibold text-slate-900 dark:text-slate-100">
                         {ws.checkNames[item.id] || item.id}
                       </div>
-                      <p className="text-slate-600 leading-relaxed">
+                      <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                         {formatCheckDetail(item.detailKey, item.detailParams)}
                       </p>
                     </div>
@@ -581,21 +581,21 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
             {/* Blockchain Summary */}
             <div className="lg:col-span-5 vaultix-glass rounded-xl p-5 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-sky-600" />
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span>{ws.blockchainHeading}</span>
                 </h2>
                 {report.blockchain?.available && report.blockchain.isNewUnused && (
-                  <span className="px-2 py-0.5 rounded border border-sky-200 bg-sky-50 text-[11px] font-medium text-sky-700">
+                  <span className="px-2 py-0.5 rounded border border-sky-200 dark:border-sky-700/60 bg-sky-50 dark:bg-sky-950/60 text-[11px] font-medium text-sky-700 dark:text-sky-300">
                     {ws.summaryFields.newWalletTag}
                   </span>
                 )}
               </div>
 
               {!report.blockchain?.available ? (
-                <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 space-y-2 leading-relaxed">
+                <div className="rounded-lg border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/50 p-4 text-xs text-amber-900 dark:text-amber-200 space-y-2 leading-relaxed">
                   <div className="flex items-start gap-2.5">
-                    <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
                     <span className="font-medium">
                       {interpolate(ws.blockchainUnavailableBanner, {
                         reason:
@@ -604,7 +604,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                     </span>
                   </div>
                   {report.blockchain?.rpcUsed && (
-                    <div className="font-mono text-[11px] text-amber-800 pt-1 border-t border-amber-200" dir="ltr">
+                    <div className="font-mono text-[11px] text-amber-800 dark:text-amber-300 pt-1 border-t border-amber-200 dark:border-amber-700/60" dir="ltr">
                       {ws.summaryFields.rpcUsed}: {report.blockchain.rpcUsed}
                     </div>
                   )}
@@ -644,11 +644,11 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                   ].map((row) => (
                     <div
                       key={row.label}
-                      className="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
+                      className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-3"
                     >
-                      <span className="text-slate-600 shrink-0">{row.label}</span>
+                      <span className="text-slate-600 dark:text-slate-300 shrink-0">{row.label}</span>
                       <span
-                        className="font-mono font-semibold text-slate-900 tabular-nums text-end break-all"
+                        className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums text-end break-all"
                         dir={row.ltr ? 'ltr' : undefined}
                       >
                         {row.val}
@@ -657,15 +657,15 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                   ))}
 
                   {/* ERC-20 Token Approvals Box */}
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                    <div className="text-slate-700 font-semibold flex items-center justify-between gap-2">
+                  <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2">
+                    <div className="text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between gap-2">
                       <span>{ws.summaryFields.approvalsHeading}</span>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                         {safeApprovals.length}
                       </span>
                     </div>
                     {safeApprovals.length === 0 ? (
-                      <p className="text-[11px] text-slate-600">
+                      <p className="text-[11px] text-slate-600 dark:text-slate-400">
                         {ws.summaryFields.approvalsNoneFound}
                       </p>
                     ) : (
@@ -675,8 +675,8 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                             key={`${app.tokenSymbol}-${app.spender}-${i}`}
                             className={`p-2 rounded border text-[11px] space-y-1 ${
                               app.isUnlimited && !app.isKnownDex
-                                ? 'bg-red-50 border-red-200 text-red-900'
-                                : 'bg-white border-slate-200 text-slate-800'
+                                ? 'bg-red-50 dark:bg-red-950/60 border-red-200 dark:border-red-700/60 text-red-900 dark:text-red-200'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200'
                             }`}
                           >
                             <div className="flex flex-wrap items-center justify-between gap-1.5 font-semibold">
@@ -689,8 +689,8 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                               <span
                                 className={`px-1.5 py-0.5 rounded border text-[10px] ${
                                   app.isKnownDex
-                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                    : 'bg-red-100 text-red-800 border-red-300'
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/60'
+                                    : 'bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300 border-red-300 dark:border-red-700/70'
                                 }`}
                               >
                                 {app.isKnownDex
@@ -698,7 +698,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                                   : ws.summaryFields.approvalUnknownBadge}
                               </span>
                             </div>
-                            <div className="font-mono text-[10px] text-slate-600 break-all" dir="ltr">
+                            <div className="font-mono text-[10px] text-slate-600 dark:text-slate-400 break-all" dir="ltr">
                               {app.spender} ({app.spenderLabel})
                             </div>
                           </li>
@@ -712,14 +712,14 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
           </section>
 
           {/* Printable Journal / Report Section */}
-          <section className="vaultix-glass rounded-xl p-5 md:p-6 space-y-5 print:border-slate-300 print:shadow-none">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <section className="vaultix-glass rounded-xl p-5 md:p-6 space-y-5 print:bg-white print:text-slate-900 print:border-slate-300 print:shadow-none">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700/80 pb-4">
               <div className="space-y-1">
-                <h2 className="text-base md:text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-sky-600" />
+                <h2 className="text-base md:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <span>{ws.journal.heading}</span>
                 </h2>
-                <p className="text-xs text-slate-600">{ws.journal.subtitle}</p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">{ws.journal.subtitle}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 print:hidden">
@@ -734,7 +734,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                 <button
                   type="button"
                   onClick={() => void handleCopyReport()}
-                  className="h-9 px-4 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-xs font-semibold text-sky-700 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+                  className="h-9 px-4 rounded-lg border border-sky-200 dark:border-sky-700/60 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-xs font-semibold text-sky-700 dark:text-sky-300 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? ws.journal.copiedBtn : ws.journal.copyReportBtn}</span>
@@ -749,40 +749,40 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="text-slate-500 flex items-center gap-1">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-1 print:bg-slate-50 print:border-slate-200">
+                  <div className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
                     <span>{ws.journal.dateTime}</span>
                   </div>
-                  <div className="font-mono text-slate-900 tabular-nums" dir="ltr">
+                  <div className="font-mono text-slate-900 dark:text-slate-100 tabular-nums print:text-slate-900" dir="ltr">
                     {new Date(report.checkedAt).toLocaleString(lang)}
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="text-slate-500">{ws.journal.maskedAddress}</div>
-                  <div className="font-mono text-slate-900" dir="ltr">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-1 print:bg-slate-50 print:border-slate-200">
+                  <div className="text-slate-500 dark:text-slate-400">{ws.journal.maskedAddress}</div>
+                  <div className="font-mono text-slate-900 dark:text-slate-100 print:text-slate-900" dir="ltr">
                     {report.maskedAddress}
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="text-slate-500">{ws.journal.network}</div>
-                  <div className="font-mono font-bold text-sky-700">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-1 print:bg-slate-50 print:border-slate-200">
+                  <div className="text-slate-500 dark:text-slate-400">{ws.journal.network}</div>
+                  <div className="font-mono font-bold text-sky-700 dark:text-sky-400 print:text-sky-700">
                     {report.detectedNetwork}
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="text-slate-500">{ws.journal.riskLevel}</div>
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-1 print:bg-slate-50 print:border-slate-200">
+                  <div className="text-slate-500 dark:text-slate-400">{ws.journal.riskLevel}</div>
                   <div className={`font-bold ${RISK_STYLES[report.riskLevel].accent}`}>
                     {ws.riskLevels[report.riskLevel]?.label}
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
-                  <div className="text-slate-500">{ws.journal.hackedVerdict}</div>
-                  <div className="font-bold text-slate-900">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-1 print:bg-slate-50 print:border-slate-200">
+                  <div className="text-slate-500 dark:text-slate-400">{ws.journal.hackedVerdict}</div>
+                  <div className="font-bold text-slate-900 dark:text-slate-100 print:text-slate-900">
                     {ws.journal.verdicts[report.likelyHacked]}
                   </div>
                 </div>
@@ -790,16 +790,16 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
 
               {/* Journal Checks & Blockchain Recap */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                  <div className="font-bold text-slate-900">{ws.journal.checksSummary}</div>
-                  <ul className="space-y-1.5 text-slate-700">
+                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2 print:bg-slate-50 print:border-slate-200">
+                  <div className="font-bold text-slate-900 dark:text-slate-100 print:text-slate-900">{ws.journal.checksSummary}</div>
+                  <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 print:text-slate-700">
                     {safeChecks.map((c) => (
                       <li key={c.id} className="flex items-start gap-2">
                         <span className="shrink-0">
                           {c.status === 'pass' ? '✅' : c.status === 'warn' ? '⚠️' : '❌'}
                         </span>
                         <span>
-                          <strong className="text-slate-900">
+                          <strong className="text-slate-900 dark:text-slate-100 print:text-slate-900">
                             {ws.checkNames[c.id] || c.id}:
                           </strong>{' '}
                           {formatCheckDetail(c.detailKey, c.detailParams)}
@@ -809,10 +809,10 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                  <div className="font-bold text-slate-900">{ws.journal.blockchainSummary}</div>
+                <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2 print:bg-slate-50 print:border-slate-200">
+                  <div className="font-bold text-slate-900 dark:text-slate-100 print:text-slate-900">{ws.journal.blockchainSummary}</div>
                   {report.blockchain?.available ? (
-                    <ul className="space-y-1.5 text-slate-700">
+                    <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 print:text-slate-700">
                       <li>
                         • <strong>{ws.journal.rpcUsed}:</strong>{' '}
                         <span dir="ltr" className="font-mono">
@@ -820,7 +820,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                         </span>
                       </li>
                       {report.blockchain.rpcPrimaryError && (
-                        <li className="text-amber-700">
+                        <li className="text-amber-700 dark:text-amber-400">
                           • <strong>{ws.journal.rpcError}:</strong>{' '}
                           <span dir="ltr" className="font-mono">
                             {report.blockchain.rpcPrimaryError}
@@ -874,7 +874,7 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
                       </li>
                     </ul>
                   ) : (
-                    <div className="space-y-1.5 text-amber-800">
+                    <div className="space-y-1.5 text-amber-800 dark:text-amber-300">
                       <p>
                         • <strong>{ws.journal.rpcUsed}:</strong>{' '}
                         <span dir="ltr" className="font-mono">
@@ -899,12 +899,12 @@ export const WalletCheckerView: React.FC<WalletCheckerViewProps> = ({ lang }) =>
               </div>
 
               {/* Actionable Recommendations */}
-              <div className="p-4 rounded-lg bg-sky-50 border border-sky-200 space-y-2">
-                <div className="font-bold text-sky-900 flex items-center gap-2">
-                  <Lock className="w-3.5 h-3.5 text-sky-700" />
+              <div className="p-4 rounded-lg bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800/70 space-y-2 print:bg-sky-50 print:border-sky-200">
+                <div className="font-bold text-sky-900 dark:text-sky-200 flex items-center gap-2 print:text-sky-900">
+                  <Lock className="w-3.5 h-3.5 text-sky-700 dark:text-sky-400" />
                   <span>{ws.journal.recommendationsTitle}</span>
                 </div>
-                <ul className="space-y-1.5 text-slate-800">
+                <ul className="space-y-1.5 text-slate-800 dark:text-slate-200 print:text-slate-800">
                   {safeRecommendations.map((rec, i) => (
                     <li key={i}>
                       {i + 1}. {rec}

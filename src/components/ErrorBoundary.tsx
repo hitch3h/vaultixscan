@@ -111,14 +111,14 @@ export class ErrorBoundary extends React.Component<
       return (
         <div
           dir={copy.dir}
-          className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6"
+          className="min-h-screen bg-slate-50 dark:bg-[#08101d] text-slate-900 dark:text-slate-100 flex items-center justify-center p-6"
         >
-          <div className="max-w-md w-full rounded-xl border border-red-200 bg-white shadow-sm p-6 space-y-4">
-            <div className="text-sm font-semibold text-red-700">{copy.title}</div>
-            <p className="text-xs text-slate-600 leading-relaxed">{copy.body}</p>
+          <div className="max-w-md w-full rounded-xl border border-red-200 dark:border-red-800/70 bg-white dark:bg-[#0f1b2e] shadow-sm p-6 space-y-4">
+            <div className="text-sm font-semibold text-red-700 dark:text-red-400">{copy.title}</div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{copy.body}</p>
             <div
               dir="ltr"
-              className="p-3 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[11px] text-slate-700 break-all"
+              className="p-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[11px] text-slate-700 dark:text-slate-300 break-all"
             >
               {this.state.message || copy.fallbackMsg}
             </div>

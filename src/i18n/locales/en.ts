@@ -377,6 +377,42 @@ export const en: VaultixTranslations = {
     keyTakeaways: 'Key Takeaways',
     items: [
       {
+        id: 'crypto-wallet-hacked-7-signs',
+        category: 'Wallet Security',
+        readMinutes: 4,
+        publishedDate: '2026-12-06',
+        title: 'How to Know If Your Crypto Wallet Is Hacked? 7 Signs',
+        excerpt: 'Spot the 7 clearest warning signs that a crypto wallet is compromised—and the immediate steps to revoke approvals and protect remaining assets.',
+        paragraphs: [
+          '1. Unknown transactions: Outgoing transfers or contract calls appear in your history that you never signed. 2. Sudden balance drops: Native gas or token balances drop abruptly toward zero after an unexpected transfer. 3. You approved unknown contracts: Malicious dApps often request unlimited token allowances to drain your ERC-20 tokens later.',
+          '4. Seed phrase leaked: If you typed your recovery phrase into a website, form, or unverified app, attackers have full control. 5. Fake support messages: Scammers impersonate wallet or exchange support in Telegram, Discord, or email to lure you into signing transactions. 6. Wallet connects to unknown sites: Unrecognized WalletConnect sessions or unfamiliar sites appearing in connected apps can indicate risky exposure.',
+          '7. What to do immediately: Revoke risky token approvals, move any remaining funds to a brand-new clean wallet with a new seed phrase, and never share your seed phrase with anyone. Use VaultixScan Wallet Checker to inspect balances, drain patterns, and unlimited token approvals.',
+        ],
+        takeaways: [
+          'Watch for unknown outgoing transactions, sudden balance drops, and unfamiliar connected sites.',
+          'Revoke unlimited approvals to unknown contracts and move remaining funds to a fresh wallet.',
+          'Never share your seed phrase; scan any suspicious address with VaultixScan Wallet Checker.',
+        ],
+      },
+      {
+        id: '5-signs-link-is-a-scam',
+        category: 'Anti-Phishing',
+        readMinutes: 3,
+        publishedDate: '2026-12-06',
+        title: '5 Signs a Link Is a Scam - Check Before You Click',
+        excerpt: 'Learn the 5 classic red flags of crypto phishing links—from misspelled domains to fake airdrops—before opening any URL.',
+        paragraphs: [
+          '1. Misspelled domain: Attackers swap letters, add hyphens, or register lookalike extensions to imitate trusted wallets and exchanges. 2. Urgent message "act now": Scammers manufacture false deadlines—claiming your account is suspended or funds expire today—to rush you past basic checks.',
+          '3. Asks for seed phrase: Legitimate services never ask for your 12 or 24 recovery words; any link requesting them is a scam. 4. Fake airdrop: Unsolicited bonus tokens or "claim reward" banners frequently hide malicious contract approvals. 5. No HTTPS: Unencrypted http:// links expose traffic and signal untrustworthy infrastructure.',
+          'Always check suspicious URLs, shortened links, and chat messages with the VaultixScan Link Scanner before clicking or connecting a wallet.',
+        ],
+        takeaways: [
+          'Inspect spelling closely and avoid links using urgent "act now" pressure or fake airdrop claims.',
+          'Never open http:// links without HTTPS or enter your seed phrase on any website.',
+          'Verify every unfamiliar URL with VaultixScan Link Scanner before clicking.',
+        ],
+      },
+      {
         id: 'eip7702-sweeper-protection',
         category: 'Wallet Security',
         readMinutes: 4,
@@ -474,7 +510,7 @@ export const en: VaultixTranslations = {
     privacy: {
       title: 'Privacy Policy',
       subtitle: 'How VAULTIX (VaultixScan.online) handles browser-local security checks, data privacy, and Google AdSense cookies.',
-      lastUpdated: 'Effective Date: December 2026 · Domain: https://vaultixscan.online · Contact: hitch3h@gmail.com',
+      lastUpdated: 'Effective Date: December 2026 · Domain: https://vaultixscan.online · Contact: contact@vaultixscan.online',
       sections: [
         {
           heading: '1. What Data We Collect',
@@ -490,7 +526,7 @@ export const en: VaultixTranslations = {
         },
         {
           heading: '4. Your Rights (GDPR / EEA / UK / CCPA) & Contact',
-          body: 'Visitors in the European Economic Area, United Kingdom, Switzerland, California, and worldwide can change or withdraw advertising cookie consent anytime via Cookie Settings, clear local browser storage, or contact hitch3h@gmail.com with privacy questions.',
+          body: 'Visitors in the European Economic Area, United Kingdom, Switzerland, California, and worldwide can change or withdraw advertising cookie consent anytime via Cookie Settings, clear local browser storage, or contact contact@vaultixscan.online with privacy questions.',
         },
         {
           heading: '5. Children’s Privacy & Policy Updates',
@@ -528,7 +564,7 @@ export const en: VaultixTranslations = {
         },
         {
           heading: '5. Acceptable Use & Contact',
-          body: 'Automated abusive scraping, denial-of-service attempts, or deceptive redistribution of VAULTIX data is prohibited. For takedowns, abuse reports, or legal inquiries, contact hitch3h@gmail.com.',
+          body: 'Automated abusive scraping, denial-of-service attempts, or deceptive redistribution of VAULTIX data is prohibited. For takedowns, abuse reports, or legal inquiries, contact contact@vaultixscan.online.',
         },
       ],
     },
@@ -536,7 +572,7 @@ export const en: VaultixTranslations = {
       title: 'Contact Us',
       subtitle: 'Reach the VAULTIX project maintainer for bug reports, threat feed corrections, or partnership inquiries.',
       emailLabel: 'Official Project Email',
-      emailValue: 'hitch3h@gmail.com',
+      emailValue: 'contact@vaultixscan.online',
       emailButton: 'Send Email',
       scopeTitle: 'What You Can Contact Us About',
       scopeItems: [

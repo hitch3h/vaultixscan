@@ -377,6 +377,42 @@ export const zh: VaultixTranslations = {
     keyTakeaways: '核心要点',
     items: [
       {
+        id: 'crypto-wallet-hacked-7-signs',
+        category: '钱包安全',
+        readMinutes: 4,
+        publishedDate: '2026-12-06',
+        title: '如何判断你的加密钱包是否被黑？7 个危险信号',
+        excerpt: '识别加密钱包被盗或泄露的 7 个最明显征兆，并了解撤销授权和保护剩余资产的紧急处置步骤。',
+        paragraphs: [
+          '1. 出现未知交易：链上记录中出现了你从未签名确认的转出交易或合约调用。2. 余额突然骤降：发生意外转账后，原生 Gas 币或代币余额急剧跌至接近于零。3. 授权了未知合约：恶意 dApp 常诱导用户签署无限额度授权（Unlimited Approval），以便日后随时转走 ERC-20 代币。',
+          '4. 助记词泄露：如果你曾在陌生网页、表单或未经验证的应用中输入过助记词，攻击者就已掌握全部控制权。5. 虚假客服消息：骗子常在 Telegram、Discord 或邮件中冒充钱包或交易所客服诱骗你签名。6. 钱包连接了未知网站：出现陌生的 WalletConnect 会话或可疑已连接站点说明存在风险敞口。',
+          '7. 紧急应对措施：立即撤销可疑代币授权，将剩余资产转移到使用全新助记词创建的干净钱包，切勿向任何人泄露助记词。使用 VaultixScan 钱包检查器可排查余额异常、盗空特征及无限额度授权。',
+        ],
+        takeaways: [
+          '警惕未知转出交易、余额骤降以及陌生的已连接网站会话。',
+          '立即撤销对未知合约的无限额度授权，并将剩余资产转移到全新钱包。',
+          '切勿泄露助记词，使用 VaultixScan 钱包检查器检测可疑地址。',
+        ],
+      },
+      {
+        id: '5-signs-link-is-a-scam',
+        category: '反钓鱼安全',
+        readMinutes: 3,
+        publishedDate: '2026-12-06',
+        title: '判断链接是否为诈骗的 5 个特征 —— 点击前先检查',
+        excerpt: '在打开任何网址前，先掌握识别加密钓鱼链接的 5 个典型红旗：从拼写仿冒域名到虚假空投陷阱。',
+        paragraphs: [
+          '1. 域名拼写错误：攻击者会替换相似字母、添加连字符或注册仿冒后缀来冒充知名钱包与交易所。2. 催促“立即操作”的紧急消息：骗子会伪造账户冻结或奖励即将过期等紧迫话术，让你来不及核实细节。',
+          '3. 索要助记词：正规服务绝不会向你索要 12 或 24 个助记词，凡是要求输入助记词的链接必属诈骗。4. 虚假空投：来路不明的空投代币或“立即领取奖励”弹窗背后往往隐藏着恶意授权签名。5. 没有 HTTPS：未加密的 http:// 链接不仅暴露传输内容，也常指向不可信的欺诈站点。',
+          '在点击链接或连接钱包之前，务必先用 VaultixScan 链接扫描器检测可疑网址、短链接及聊天消息中的链接。',
+        ],
+        takeaways: [
+          '仔细核对域名拼写，远离制造“立即行动”紧迫感或虚假空投的链接。',
+          '不要打开无 HTTPS 的 http:// 链接，也绝不在任何网站输入助记词。',
+          '点击前请先使用 VaultixScan 链接扫描器核验每个陌生 URL。',
+        ],
+      },
+      {
         id: 'eip7702-sweeper-protection',
         category: '钱包安全',
         readMinutes: 4,
@@ -474,7 +510,7 @@ export const zh: VaultixTranslations = {
     privacy: {
       title: '隐私政策',
       subtitle: 'VAULTIX (VaultixScan.online) 如何处理纯浏览器本地检测、数据隐私及 Google AdSense Cookie。',
-      lastUpdated: '生效日期：2026 年 12 月 · 域名：https://vaultixscan.online · 联系邮箱：hitch3h@gmail.com',
+      lastUpdated: '生效日期：2026 年 12 月 · 域名：https://vaultixscan.online · 联系邮箱：contact@vaultixscan.online',
       sections: [
         {
           heading: '1. 我们收集哪些数据',
@@ -490,7 +526,7 @@ export const zh: VaultixTranslations = {
         },
         {
           heading: '4. 您的权利（GDPR / 欧洲经济区 / 英国 / CCPA）',
-          body: '欧洲经济区、英国、瑞士、加利福尼亚及全球访客均可随时通过“Cookie 设置”撤回或更改广告授权、清除浏览器本地存储，或发送邮件至 hitch3h@gmail.com 咨询隐私事宜。',
+          body: '欧洲经济区、英国、瑞士、加利福尼亚及全球访客均可随时通过“Cookie 设置”撤回或更改广告授权、清除浏览器本地存储，或发送邮件至 contact@vaultixscan.online 咨询隐私事宜。',
         },
         {
           heading: '5. 未成年人隐私与政策更新',
@@ -528,7 +564,7 @@ export const zh: VaultixTranslations = {
         },
         {
           heading: '5. 合理使用与联系方式',
-          body: '禁止自动化恶意抓取或干扰平台服务。如有合规咨询或举报，请致信 hitch3h@gmail.com。',
+          body: '禁止自动化恶意抓取或干扰平台服务。如有合规咨询或举报，请致信 contact@vaultixscan.online。',
         },
       ],
     },
@@ -536,7 +572,7 @@ export const zh: VaultixTranslations = {
       title: '联系我们',
       subtitle: '如需反馈问题、提交恶意地址/域名线索或沟通改进建议，请联系 VAULTIX 维护者。',
       emailLabel: '项目官方邮箱',
-      emailValue: 'hitch3h@gmail.com',
+      emailValue: 'contact@vaultixscan.online',
       emailButton: '发送邮件',
       scopeTitle: '可联系的事项',
       scopeItems: [

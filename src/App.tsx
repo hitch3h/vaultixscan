@@ -7,7 +7,9 @@ import {
   Link2,
   Mail,
   Menu,
+  Moon,
   ShieldCheck,
+  Sun,
   Wallet,
   X,
 } from 'lucide-react';
@@ -34,6 +36,21 @@ import { getWalletCheckerStrings } from './i18n/walletCheckerLabels';
 import type { AppRoute, SupportedLanguage } from './types/vaultix';
 
 const LANG_STORAGE_KEY = 'chainguard_inspector_lang';
+const THEME_STORAGE_KEY = 'vaultix_theme_v1';
+
+type ThemeMode = 'light' | 'dark';
+
+function readInitialTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') {
+      return saved;
+    }
+  } catch {
+    // ignore storage access issues
+  }
+  return 'light';
+}
 
 function readInitialLanguage(): SupportedLanguage {
   try {
@@ -118,6 +135,7 @@ function VaultixLogoMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
 
 export default function App() {
   const [lang, setLang] = useState<SupportedLanguage>(readInitialLanguage);
+  const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [route, setRoute] = useState<AppRoute>(resolveRouteFromLocation);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cookieConsent, setCookieConsent] = useState<CookieConsentChoice | null>(
@@ -145,6 +163,15 @@ export default function App() {
       // ignore
     }
   }, [lang, langMeta.dir]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   useEffect(() => {
     const routeTitles: Record<AppRoute, string> = {
@@ -233,10 +260,10 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#e4ebf5] text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#e4ebf5] dark:bg-[#08101d] text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-700/80 bg-[#0f1b2e]/95 text-slate-100 backdrop-blur-md shadow-sm print:hidden">
-        <div className="max-w-[1380px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-6">
+      <header className="sticky top-0 z-40 border-b border-slate-700/80 dark:border-slate-800 bg-[#0f1b2e]/95 dark:bg-[#050b14]/95 text-slate-100 backdrop-blur-md shadow-sm print:hidden">
+        <div className="max-w-[1380px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4 sm:gap-6">
           {/* Zone 1: Brand Mark & Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <button
@@ -286,18 +313,39 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Language Switcher & PWA Install */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white hover:border-sky-400 px-2.5 h-9 shadow-xs transition-colors">
-              <Languages className="w-4 h-4 text-sky-700 shrink-0" />
+          {/* Zone 3: Theme Toggle, Language Switcher & PWA Install */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? ts.themeSwitchToLight : ts.themeSwitchToDark}
+              title={theme === 'dark' ? ts.themeSwitchToLight : ts.themeSwitchToDark}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-600/80 bg-slate-800/85 hover:bg-slate-700 hover:border-sky-400/70 text-slate-100 px-2.5 h-9 text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-300 shrink-0" />
+              ) : (
+                <Moon className="w-4 h-4 text-sky-300 shrink-0" />
+              )}
+              <span className="hidden sm:inline">
+                {theme === 'dark' ? ts.themeLightLabel : ts.themeDarkLabel}
+              </span>
+            </button>
+
+            <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:border-sky-400 px-2.5 h-9 shadow-xs transition-colors">
+              <Languages className="w-4 h-4 text-sky-700 dark:text-sky-400 shrink-0" />
               <select
                 aria-label={vt.nav.language}
                 value={lang}
                 onChange={(e) => handleLanguageChange(e.target.value as SupportedLanguage)}
-                className="bg-white text-xs font-semibold text-slate-900 focus:outline-none cursor-pointer"
+                className="bg-white dark:bg-slate-800 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none cursor-pointer"
               >
                 {LANGUAGE_OPTIONS.map((item) => (
-                  <option key={item.code} value={item.code} className="bg-white text-slate-900">
+                  <option
+                    key={item.code}
+                    value={item.code}
+                    className="bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                  >
                     {item.nativeName}
                   </option>
                 ))}
@@ -310,29 +358,58 @@ export default function App() {
 
         {/* Mobile Drawer Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-800 bg-[#132238] px-4 py-3 space-y-1 shadow-md">
-            {primaryNavItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = route === item.key;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => {
-                    if (item.key === 'articles') setSelectedArticleId(null);
-                    navigateRoute(item.key);
-                  }}
-                  className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2.5 cursor-pointer transition-colors ${
-                    isActive
-                      ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40 font-semibold'
-                      : 'text-slate-200 hover:bg-slate-800'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-300' : 'text-slate-400'}`} />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+          <div className="lg:hidden border-t border-slate-800 bg-[#132238] dark:bg-[#091220] px-4 py-3 space-y-2 shadow-md">
+            <div className="space-y-1">
+              {primaryNavItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = route === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => {
+                      if (item.key === 'articles') setSelectedArticleId(null);
+                      navigateRoute(item.key);
+                    }}
+                    className={`w-full px-3 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2.5 cursor-pointer transition-colors ${
+                      isActive
+                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/40 font-semibold'
+                        : 'text-slate-200 hover:bg-slate-800'
+                    }`}
+                  >
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-300' : 'text-slate-400'}`} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setTheme('light')}
+                className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border cursor-pointer transition-colors ${
+                  theme === 'light'
+                    ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
+                    : 'bg-slate-800/60 text-slate-300 border-slate-700 hover:text-white'
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <span>{ts.themeLightLabel}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setTheme('dark')}
+                className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border cursor-pointer transition-colors ${
+                  theme === 'dark'
+                    ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
+                    : 'bg-slate-800/60 text-slate-300 border-slate-700 hover:text-white'
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5 text-sky-300" />
+                <span>{ts.themeDarkLabel}</span>
+              </button>
+            </div>
           </div>
         )}
       </header>
@@ -384,11 +461,11 @@ export default function App() {
           />
         )}
 
-        {route === 'contact' && <ContactView vt={vt} />}
+        {route === 'contact' && <ContactView vt={vt} lang={lang} />}
       </main>
 
       {/* Clean Quiet Footer */}
-      <footer className="border-t border-slate-800 bg-[#0f1b2e] text-slate-300 mt-10 print:hidden">
+      <footer className="border-t border-slate-800 bg-[#0f1b2e] dark:bg-[#050b14] text-slate-300 mt-10 print:hidden">
         <div className="max-w-[1380px] mx-auto px-4 md:px-6 py-6 flex flex-col gap-4 text-xs text-slate-300">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
@@ -443,10 +520,22 @@ export default function App() {
           </div>
 
           <div className="border-t border-slate-800/80 pt-4 flex flex-wrap items-center justify-center md:justify-between gap-3 text-xs text-slate-300">
-            <span>{ts.followText}</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span>{ts.followText}</span>
+              <span className="text-slate-600" aria-hidden="true">
+                ·
+              </span>
+              <a
+                href={`mailto:${vt.pages.contact.emailValue}`}
+                className="font-mono text-sky-300 hover:text-white underline-offset-4 hover:underline transition-colors"
+                dir="ltr"
+              >
+                {vt.pages.contact.emailValue}
+              </a>
+            </div>
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="https://www.facebook.com/hadjadjs"
+                href="https://www.facebook.com/profile.php?id=61596970875600"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sky-300 hover:text-white underline-offset-4 hover:underline transition-colors"
@@ -457,7 +546,7 @@ export default function App() {
                 ·
               </span>
               <a
-                href="https://www.instagram.com/hadjadj.sofiane"
+                href="https://www.instagram.com/vaultixscan"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sky-300 hover:text-white underline-offset-4 hover:underline transition-colors"

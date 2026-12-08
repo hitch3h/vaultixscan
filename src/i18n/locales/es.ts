@@ -377,6 +377,42 @@ export const es: VaultixTranslations = {
     keyTakeaways: 'Puntos clave',
     items: [
       {
+        id: 'crypto-wallet-hacked-7-signs',
+        category: 'Seguridad de carteras',
+        readMinutes: 4,
+        publishedDate: '2026-12-06',
+        title: '¿Cómo saber si tu billetera cripto fue hackeada? 7 señales',
+        excerpt: 'Detecta las 7 señales principales de una billetera comprometida y qué pasos seguir de inmediato.',
+        paragraphs: [
+          '1. Transacciones desconocidas: aparecen envíos salientes que nunca autorizaste. 2. Caída repentina del saldo: tus fondos bajan de golpe casi a cero. 3. Aprobaste contratos desconocidos: otorgaste permisos ilimitados a contratos maliciosos.',
+          '4. Frase semilla filtrada: si ingresaste tu seed phrase en una web o formulario falso, un tercero tiene acceso total. 5. Mensajes falsos de soporte: estafadores que fingen ser soporte técnico para que firmes una transacción. 6. La billetera se conecta a sitios desconocidos: sesiones activas no reconocidas.',
+          '7. Qué hacer: revoca aprobaciones riesgosas, mueve los fondos restantes a una billetera nueva y nunca compartas tu frase semilla. Usa VaultixScan Wallet Checker para comprobarlo.',
+        ],
+        takeaways: [
+          'Revisa movimientos desconocidos, caídas bruscas de saldo y sitios conectados.',
+          'Revoca permisos ilimitados y traslada los fondos restantes a una cartera limpia.',
+          'Nunca compartas tu frase semilla y analiza la dirección en VaultixScan Wallet Checker.',
+        ],
+      },
+      {
+        id: '5-signs-link-is-a-scam',
+        category: 'Anti-phishing',
+        readMinutes: 3,
+        publishedDate: '2026-12-06',
+        title: '5 señales de que un enlace es estafa - Revisa antes de hacer clic',
+        excerpt: 'Reconoce los 5 indicios típicos de enlaces fraudulentos antes de abrirlos.',
+        paragraphs: [
+          '1. Dominio mal escrito: imitaciones con letras cambiadas o guiones. 2. Mensaje urgente «actúa ahora»: presión artificial para que hagas clic sin verificar.',
+          '3. Pide frase semilla: cualquier página que solicite tus palabras secretas es una estafa. 4. Airdrop falso: premios ficticios para robar aprobaciones. 5. Sin HTTPS: conexión no cifrada.',
+          'Verifica siempre cualquier enlace con VaultixScan Link Scanner antes de hacer clic.',
+        ],
+        takeaways: [
+          'Comprueba letra por letra el dominio y desconfía de mensajes urgentes o airdrops falsos.',
+          'Evita sitios sin HTTPS y jamás escribas tu frase semilla.',
+          'Usa VaultixScan Link Scanner antes de abrir enlaces desconocidos.',
+        ],
+      },
+      {
         id: 'eip7702-sweeper-protection',
         category: 'Seguridad de carteras',
         readMinutes: 4,
@@ -474,7 +510,7 @@ export const es: VaultixTranslations = {
     privacy: {
       title: 'Política de privacidad',
       subtitle: 'Cómo maneja VAULTIX (VaultixScan.online) las verificaciones locales en el navegador, los datos y las cookies de Google AdSense.',
-      lastUpdated: 'Fecha de vigencia: diciembre de 2026 · Dominio: https://vaultixscan.online · Contacto: hitch3h@gmail.com',
+      lastUpdated: 'Fecha de vigencia: diciembre de 2026 · Dominio: https://vaultixscan.online · Contacto: contact@vaultixscan.online',
       sections: [
         {
           heading: '1. Qué datos recopilamos',
@@ -490,7 +526,7 @@ export const es: VaultixTranslations = {
         },
         {
           heading: '4. Tus derechos (RGPD / EEE / Reino Unido / CCPA)',
-          body: 'Los usuarios del EEE, Reino Unido, Suiza, California y todo el mundo pueden retirar o cambiar su consentimiento publicitario en cualquier momento en Configuración de cookies, borrar el almacenamiento del navegador o escribir a hitch3h@gmail.com.',
+          body: 'Los usuarios del EEE, Reino Unido, Suiza, California y todo el mundo pueden retirar o cambiar su consentimiento publicitario en cualquier momento en Configuración de cookies, borrar el almacenamiento del navegador o escribir a contact@vaultixscan.online.',
         },
         {
           heading: '5. Privacidad de menores y actualizaciones',
@@ -528,7 +564,7 @@ export const es: VaultixTranslations = {
         },
         {
           heading: '5. Uso aceptable y contacto',
-          body: 'Se prohíbe la extracción automatizada abusiva o el abuso del servicio. Para consultas o avisos legales escribe a hitch3h@gmail.com.',
+          body: 'Se prohíbe la extracción automatizada abusiva o el abuso del servicio. Para consultas o avisos legales escribe a contact@vaultixscan.online.',
         },
       ],
     },
@@ -536,7 +572,7 @@ export const es: VaultixTranslations = {
       title: 'Contacto',
       subtitle: 'Comunícate con el responsable de VAULTIX para reportar errores, falsos positivos o mejoras.',
       emailLabel: 'Correo electrónico oficial',
-      emailValue: 'hitch3h@gmail.com',
+      emailValue: 'contact@vaultixscan.online',
       emailButton: 'Enviar correo',
       scopeTitle: 'Motivos de contacto',
       scopeItems: [
