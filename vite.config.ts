@@ -21,6 +21,16 @@ function serveStaticZipPlugin(): Plugin {
         res.setHeader('Content-Disposition', 'attachment; filename="vaultixscan-static.zip"');
         fs.createReadStream(zipPath).pipe(res);
       });
+
+      server.middlewares.use('/.well-known/security.txt', (_req, res, next) => {
+        const secPath = path.resolve(import.meta.dirname, 'public/.well-known/security.txt');
+        if (!fs.existsSync(secPath)) {
+          next();
+          return;
+        }
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        fs.createReadStream(secPath).pipe(res);
+      });
     },
   };
 }
@@ -42,6 +52,7 @@ export default defineConfig(() => {
           'robots.txt',
           'sitemap.xml',
           'ads.txt',
+          '.well-known/security.txt',
         ],
         manifest: {
           id: '/',
@@ -91,6 +102,7 @@ export default defineConfig(() => {
             /^\/ads\.txt$/,
             /^\/robots\.txt$/,
             /^\/sitemap\.xml$/,
+            /^\/\.well-known\//,
             /^\/vaultixscan-static\.zip$/,
           ],
           globPatterns: [
