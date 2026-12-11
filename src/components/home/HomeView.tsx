@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -19,6 +19,7 @@ import heroShieldArt from '../../assets/images/vaultix_hero_shield_1796371997930
 import { getSharedLinkStrings } from '../../i18n/sharedLinkLabels';
 import { getTrustSignalsStrings } from '../../i18n/trustSignalsLabels';
 import { getWalletCheckerStrings } from '../../i18n/walletCheckerLabels';
+import { prefetchLinkSecurityFeeds } from '../../services/clientLinkScanner';
 import type { VaultixTranslations } from '../../i18n/types';
 import type { AppRoute, SupportedLanguage } from '../../types/vaultix';
 
@@ -48,6 +49,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const ws = getWalletCheckerStrings(lang);
   const ts = getTrustSignalsStrings(lang);
   const ArrowDir = isRtl ? ArrowLeft : ArrowRight;
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      prefetchLinkSecurityFeeds();
+    }, 450);
+    return () => clearTimeout(timer);
+  }, []);
 
   const featuredArticles = useMemo(() => {
     const items = Array.isArray(vt?.articles?.items) ? vt.articles.items : [];

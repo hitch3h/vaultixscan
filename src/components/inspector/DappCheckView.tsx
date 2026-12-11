@@ -19,6 +19,7 @@ import { TRANSLATIONS } from '../../i18n';
 import { getSharedLinkStrings } from '../../i18n/sharedLinkLabels';
 import {
   LinkValidationError,
+  prefetchLinkSecurityFeeds,
   scanLinkClientSide,
   type ClientLinkScanReport,
   type LinkVerdict,
@@ -108,6 +109,13 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
     return ls.providerPrivacyNotes.localFeed;
   };
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      prefetchLinkSecurityFeeds();
+    }, 250);
+    return () => clearTimeout(timer);
+  }, []);
+
   const runCheck = async (targetInput?: string) => {
     const clean = (targetInput ?? urlInput).trim();
     if (!clean) return;
@@ -117,12 +125,30 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
     setCopied(false);
     setProgress({ stage: 'validate', percent: 10 });
 
+    const ticker = setInterval(() => {
+      setProgress((prev) => {
+        if (!prev || prev.percent >= 94) return prev;
+        const nextPercent = Math.min(94, prev.percent + 2);
+        return {
+          stage: nextPercent >= 75 ? 'dns_rdap' : prev.stage,
+          percent: nextPercent,
+        };
+      });
+    }, 140);
+
     try {
       const res = await scanLinkClientSide(clean, (update) => {
-        setProgress(update);
+        setProgress((prev) => ({
+          stage: update.stage,
+          percent: Math.max(prev?.percent ?? 0, update.percent),
+        }));
       });
+      clearInterval(ticker);
+      setProgress({ stage: 'verdict', percent: 100 });
+      await new Promise((resolve) => setTimeout(resolve, 200));
       setReport(res);
     } catch (err) {
+      clearInterval(ticker);
       setReport(null);
       if (err instanceof LinkValidationError) {
         setError(ls.validationErrors[err.reasonCode] || err.message);
@@ -130,6 +156,7 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
         setError(err instanceof Error ? err.message : ls.unknownError);
       }
     } finally {
+      clearInterval(ticker);
       setLoading(false);
     }
   };
@@ -289,7 +316,7 @@ export const DappCheckView: React.FC<Props> = ({ lang, initialUrl }) => {
           </div>
           <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden border border-slate-200 dark:border-slate-700">
             <div
-              className="h-full bg-sky-600 dark:bg-sky-500 transition-all duration-300"
+              className="h-full bg-sky-600 dark:bg-sky-500 transition-all duration-200 ease-out"
               style={{ width: `${progress.percent}%` }}
             />
           </div>

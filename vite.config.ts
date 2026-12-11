@@ -22,6 +22,19 @@ function serveStaticZipPlugin(): Plugin {
         fs.createReadStream(zipPath).pipe(res);
       });
 
+      server.middlewares.use('/vaultixscan-source.zip', (_req, res, next) => {
+        const zipPath = path.resolve(import.meta.dirname, 'vaultixscan-source.zip');
+        if (!fs.existsSync(zipPath)) {
+          next();
+          return;
+        }
+        const stat = fs.statSync(zipPath);
+        res.setHeader('Content-Type', 'application/zip');
+        res.setHeader('Content-Length', String(stat.size));
+        res.setHeader('Content-Disposition', 'attachment; filename="vaultixscan-source.zip"');
+        fs.createReadStream(zipPath).pipe(res);
+      });
+
       server.middlewares.use('/.well-known/security.txt', (_req, res, next) => {
         const secPath = path.resolve(import.meta.dirname, 'public/.well-known/security.txt');
         if (!fs.existsSync(secPath)) {
@@ -104,13 +117,14 @@ export default defineConfig(() => {
             /^\/sitemap\.xml$/,
             /^\/\.well-known\//,
             /^\/vaultixscan-static\.zip$/,
+            /^\/vaultixscan-source\.zip$/,
           ],
           globPatterns: [
             'index.html',
             'manifest.webmanifest',
             'assets/*.{js,css,ico,png,svg,jpg,webp,woff,woff2}',
           ],
-          globIgnores: ['**/aistudio/**', '**/vaultixscan-static.zip'],
+          globIgnores: ['**/aistudio/**', '**/vaultixscan-static.zip', '**/vaultixscan-source.zip'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

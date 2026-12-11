@@ -478,7 +478,7 @@ function getOpenPhishSet(): Promise<{ urls: Set<string>; hosts: Set<string> }> {
     FEED_CACHE_TTL_MS,
     () => (feedCache.openPhishUrls ? { fetchedAt: feedCache.openPhishUrls.fetchedAt, value: feedCache.openPhishUrls } : null),
     async () => {
-      const res = await fetchWithTimeout('https://openphish.com/feed.txt', {}, 3800);
+      const res = await fetchWithTimeout('https://openphish.com/feed.txt', {}, 2400);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       const urls = new Set<string>();
@@ -501,19 +501,33 @@ function getOpenPhishSet(): Promise<{ urls: Set<string>; hosts: Set<string> }> {
   );
 }
 
+async function fetchJsonWithFallback(urls: string[], timeoutMs: number): Promise<unknown> {
+  let lastErr: unknown;
+  for (const url of urls) {
+    try {
+      const res = await fetchWithTimeout(url, {}, timeoutMs);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error('All feed mirrors failed');
+}
+
 function getScamSnifferSet(): Promise<Set<string>> {
   return runCachedWithDedupe(
     'scamSniffer',
     FEED_CACHE_TTL_MS,
     () => (feedCache.scamSniffer ? { fetchedAt: feedCache.scamSniffer.fetchedAt, value: feedCache.scamSniffer.domains } : null),
     async () => {
-      const res = await fetchWithTimeout(
-        'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json',
-        {},
-        5000
+      const arr = await fetchJsonWithFallback(
+        [
+          'https://cdn.jsdelivr.net/gh/scamsniffer/scam-database@main/blacklist/domains.json',
+          'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json',
+        ],
+        2600
       );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const arr = (await res.json()) as unknown;
       if (!Array.isArray(arr)) throw new Error('Invalid ScamSniffer format');
       const domains = new Set<string>();
       for (let i = 0; i < arr.length; i++) {
@@ -538,13 +552,13 @@ function getMetaMaskConfig(): Promise<{
     FEED_CACHE_TTL_MS,
     () => (feedCache.metamask ? { fetchedAt: feedCache.metamask.fetchedAt, value: feedCache.metamask } : null),
     async () => {
-      const res = await fetchWithTimeout(
-        'https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json',
-        {},
-        4500
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const json = (await res.json()) as {
+      const json = (await fetchJsonWithFallback(
+        [
+          'https://cdn.jsdelivr.net/gh/MetaMask/eth-phishing-detect@main/src/config.json',
+          'https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json',
+        ],
+        2500
+      )) as {
         whitelist?: string[];
         blacklist?: string[];
         fuzzylist?: string[];
@@ -577,7 +591,7 @@ function getPhishingDbTodaySet(): Promise<Set<string>> {
       const res = await fetchWithTimeout(
         'https://cdn.jsdelivr.net/gh/mitchellkrogza/Phishing.Database@master/phishing-domains-NEW-today.txt',
         {},
-        3800
+        2400
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
@@ -594,6 +608,16 @@ function getPhishingDbTodaySet(): Promise<Set<string>> {
   );
 }
 
+export function prefetchLinkSecurityFeeds(): void {
+  void Promise.allSettled([
+    getPhishingDbTodaySet(),
+    getOpenPhishSet(),
+    getMetaMaskConfig(),
+    getScamSnifferSet(),
+    getIanaRdapTldMap(),
+  ]);
+}
+
 async function queryGoPlusDapp(urlToCheck: string): Promise<{
   checked: boolean;
   isPhishing: boolean;
@@ -604,7 +628,7 @@ async function queryGoPlusDapp(urlToCheck: string): Promise<{
     const endpoint = `https://api.gopluslabs.io/api/v1/dapp_security?url=${encodeURIComponent(
       urlToCheck
     )}`;
-    const res = await fetchWithTimeout(endpoint, {}, 3500);
+    const res = await fetchWithTimeout(endpoint, {}, 2200);
     if (!res.ok) return { checked: false, isPhishing: false, isTrustList: false, error: `HTTP ${res.status}` };
     const data = (await res.json()) as {
       code?: number;
@@ -659,9 +683,9 @@ async function resolveDnsDoh(hostname: string): Promise<{
 
   const queryProvider = async (endpoint: (typeof dohEndpoints)[number]) => {
     const [aRes, aaaaRes, mxRes] = await Promise.all([
-      fetchWithTimeout(endpoint.buildUrl('A'), { headers: { Accept: 'application/dns-json' } }, 3000),
-      fetchWithTimeout(endpoint.buildUrl('AAAA'), { headers: { Accept: 'application/dns-json' } }, 3000).catch(() => null),
-      fetchWithTimeout(endpoint.buildUrl('MX'), { headers: { Accept: 'application/dns-json' } }, 3000).catch(() => null),
+      fetchWithTimeout(endpoint.buildUrl('A'), { headers: { Accept: 'application/dns-json' } }, 2200),
+      fetchWithTimeout(endpoint.buildUrl('AAAA'), { headers: { Accept: 'application/dns-json' } }, 2200).catch(() => null),
+      fetchWithTimeout(endpoint.buildUrl('MX'), { headers: { Accept: 'application/dns-json' } }, 2200).catch(() => null),
     ]);
 
     if (!aRes.ok) throw new Error(`HTTP ${aRes.status}`);
@@ -730,7 +754,7 @@ function getIanaRdapTldMap(): Promise<Map<string, string>> {
     60 * 60 * 1000,
     () => (feedCache.ianaRdap ? { fetchedAt: feedCache.ianaRdap.fetchedAt, value: feedCache.ianaRdap.tldMap } : null),
     async () => {
-      const res = await fetchWithTimeout('https://data.iana.org/rdap/dns.json', {}, 3500);
+      const res = await fetchWithTimeout('https://data.iana.org/rdap/dns.json', {}, 2400);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { services?: Array<[string[], string[]]> };
       const tldMap = new Map<string, string>();
@@ -792,7 +816,7 @@ async function lookupDomainAgeRdap(apexDomain: string): Promise<DomainAgeResult>
       };
     }
 
-    const res = await fetchWithTimeout(`${baseUrl}domain/${encodeURIComponent(apexDomain)}`, {}, 3500);
+    const res = await fetchWithTimeout(`${baseUrl}domain/${encodeURIComponent(apexDomain)}`, {}, 2400);
     if (!res.ok) {
       return {
         status: 'unavailable',
@@ -882,7 +906,7 @@ async function resolveShortLinkViaUnshorten(url: string): Promise<{
 }> {
   try {
     const endpoint = `https://unshorten.me/json/${encodeURIComponent(url)}`;
-    const res = await fetchWithTimeout(endpoint, {}, 3500);
+    const res = await fetchWithTimeout(endpoint, {}, 2000);
     if (!res.ok) {
       return {
         used: true,
@@ -1146,9 +1170,10 @@ export async function scanLinkClientSide(
   const providers: ProviderCheckStatus[] = [];
   const reasons: LinkThreatReason[] = [];
 
-  // Stage 2: Unshorten only if domain is a recognized shortener
-  onProgress?.({ stage: 'unshorten', percent: 30 });
+  // Stage 2: Unshorten only if domain is a recognized shortener (while pre-warming public feeds in parallel)
   if (isShortenedLink) {
+    onProgress?.({ stage: 'unshorten', percent: 22 });
+    prefetchLinkSecurityFeeds();
     const unshort = await resolveShortLinkViaUnshorten(originalUrl);
     unshortenerUsed = true;
     if (unshort.verified && unshort.resolvedUrl) {
@@ -1241,20 +1266,29 @@ export async function scanLinkClientSide(
   );
   const officialMatchedBrand = finalLex.officialMatchedBrand || origLex.officialMatchedBrand;
 
-  // Stage 3 & 4: Run CORS Threat Intelligence Feeds AND DNS/RDAP in parallel (eliminates sequential waterfall)
-  onProgress?.({ stage: 'threat_feeds', percent: 55 });
+  // Stage 3 & 4: Run CORS Threat Intelligence Feeds AND DNS/RDAP in parallel with live step-by-step progress
+  onProgress?.({ stage: 'threat_feeds', percent: 28 });
+
+  const progressSteps = [28, 40, 52, 63, 74, 84, 92, 96];
+  let settledChecks = 0;
+  const trackProgress = <T,>(promise: Promise<T>): Promise<T> =>
+    promise.finally(() => {
+      settledChecks = Math.min(settledChecks + 1, progressSteps.length - 1);
+      const stage: ScanStageId = settledChecks >= 5 ? 'dns_rdap' : 'threat_feeds';
+      onProgress?.({ stage, percent: progressSteps[settledChecks] });
+    });
 
   const [openPhishRes, scamSnifferRes, metamaskRes, phishingDbRes, goPlusRes, dnsRes, rdapRes] =
     await Promise.all([
       Promise.allSettled([
-        getOpenPhishSet(),
-        getScamSnifferSet(),
-        getMetaMaskConfig(),
-        getPhishingDbTodaySet(),
-        queryGoPlusDapp(finalUrl),
+        trackProgress(getOpenPhishSet()),
+        trackProgress(getScamSnifferSet()),
+        trackProgress(getMetaMaskConfig()),
+        trackProgress(getPhishingDbTodaySet()),
+        trackProgress(queryGoPlusDapp(finalUrl)),
       ]),
-      resolveDnsDoh(finalHostname),
-      lookupDomainAgeRdap(apexDomain),
+      trackProgress(resolveDnsDoh(finalHostname)),
+      trackProgress(lookupDomainAgeRdap(apexDomain)),
     ]).then(([feedSettled, dns, rdap]) => [...feedSettled, dns, rdap] as const);
 
   const normalizedOriginalNoSlash = originalUrl.toLowerCase().replace(/\/+$/, '');
@@ -1465,7 +1499,7 @@ export async function scanLinkClientSide(
   }
 
   // Stage 4: DNS & RDAP Domain Age (already resolved in parallel above)
-  onProgress?.({ stage: 'dns_rdap', percent: 82 });
+  onProgress?.({ stage: 'dns_rdap', percent: 97 });
 
   providers.push({
     id: 'doh',
